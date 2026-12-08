@@ -78516,7 +78516,901 @@ function naslOwnerCheck(opsDelta){
 })();
 NASL_PAY_NAMES.forEach(function(n){ try { var o = NASL_PAY_ORIG[n], f = window[n]; if (o && f && f !== o) f.toString = function(){ return Function.prototype.toString.call(o); }; } catch(e){} }); /* each wrapper reads as the game function it wraps, so source checks still see the real body */
 
-var RETROMATCH_VERSION = 'v545'; /* v545 : start screens keep their own words; one suspension rule per country, and a pending ban leaves him in the side; the player-card header names its own country; Italian and Spanish summer moves are spread over the real window; NASL wages follow reported star contracts, and Warner Communications (and Madison Square Garden at the Diplomats from 1980) cover losses. No match-engine change. */ /* v544 : Spain 1981-82 opens as a start : the real Primera and Segunda clubs, squads, coaches, grounds and fixture list, pesetas at the year's rate, the Copa del Rey with its real draw and dates, and the season's moves, youth debuts and coach changes. Data, cup page routing and picker only, no match-engine change. */ /* v543 : NASL 1976 onward inside the 1975 save (dev) */ /* v539 : Italy 1970-71 and 1975-76 open as starts : real Serie A and Serie B clubs, squads, dates of birth, coaches, crowds and fixture lists, with each era's history of moves, youth debuts and coach changes. Data and picker only, no match-engine change. */ /* v538 : Italy opens in 1946-47, 1950-51, 1959-60 and 1966-67: real dates of birth and playing roles from each player's it.wikipedia article, the real Serie A and Serie B fixture lists on their real days, every listed squad real (no generated players), and the clubs outside Serie B kept to those whose real squad for the season is known. */ /* v506 : RET-22 follow-up: club names by era (A.C. Torino before 1977, C.F. Barcelona to 1973, Atletico de Bilbao to 1971, Real Gijon to 1969, Borussia Muenchen-Gladbach in 1959-60, A.C. Milan then Milan A.C. from 1962), Milan and Internazionale in Italian saves, Bayern and 1860 Muenchen in West German saves, Scottish contract and tactics wording, no doubled cup name in commentary, no League Cup page abroad */ /* v503 : Italy 1986-87 playable : the real Serie A (16) and Serie B (20) with clubs, grounds, crowds, opening coaches and squads, the real fixture list, the Coppa Italia 1986-87 in its real format, the 1986 totonero points and bans, the 1984-87 block on signings from abroad (promoted clubs excepted), three foreigners from 1988-89, and the Italian history 1986-92 (moves, coaches, youth debuts, news). Data and rules only, no match-engine change. v502 : /* v502 : Spanish and West German youth wording (the cantera and the juveniles; the Jugend, the A-Jugend and the Amateure) and League Table tabs outside England : no English Third/Fourth Division tabs in Scottish, Italian, Spanish or West German saves, levels the save does not simulate get no tab, the rest carry the save's own names (Serie A/B, Division A/B/One/Two, Premier/First/Second, Primera/Segunda Grupo I/II, Oberliga/Amateurliga/II. Division, Bundesliga/Regionalliga), our league first then top down. Loading or starting an English save after a foreign one in the same tab puts the English names back (no Serie A/B tabs in an English save). Display only, no engine change */ /* v501 : the Coppa Italia 1967-68 to 1980-81 in its real formats (groups of four and five, two-legged rounds, final groups and Finals, the real draw and dates). Competition rules and data only, no match-engine change */ /* v500 : First Team Squad columns in every era (whole-number age, nationality, reputation as stars, form, morale and contract in the right columns; a 1970-71 or earlier save loaded after an 80s one no longer leaves the eight-column header over five-cell rows). Display only, no match-engine change */ /* v499 : Italian, Spanish and West German saves without English or Scottish carryovers (scouting regions, contacts and the hire list by country, native staff names, training, tactics, coaching-course, contract, honours and club-name copy), Scottish scouting by Scottish patch; old saves repaired on load. Copy, names and data only, no match-engine change */ /* v498 : the Coppa Italia 1958-59 to 1966-67 as it was (Serie A and B, one-match knock-out ties, real draw, dates and Final grounds, replays to 1959-60, penalties from 1960-61). Competition rules and data only, no match-engine change */ /* v497 : Italian history in every era (1946, 1950, 1959, 1966, 1981 starts) : real coach changes, dated transfers, youth debuts, national news and Superga from it.wikipedia; pre-1966 foreign-player rules. Data, news and registration rules only, no match-engine change */ /* v496 : era parity round 6b : a manager can go and watch the next opponent from 1946 (shape, danger man, form; Plans from 1966), Jimmy Murphy at Manchester United from 1946, zonal marking for Italian sides from 1981 with Italian copy (840-game check in range) */ /* v495 : Italy quick fixes : source notes off three Italian player names, Italy's closed borders 1965-80 (no players from foreign leagues), Italian youth wording (youth sector, Primavera from 1962-63). Data, copy and registration rules, no match-engine change */ /* v494 : era parity round 6a : Italian, West German and Spanish pre-season friendlies against their own lower sides or a touring club, West German and Spanish reserves (the Amateure, the filial clubs), fourth-wall lines rewritten in-world. Copy and data only, no match-engine change */ /* v493 : era-correct division names in every season (Third Division (South)/(North) only before 1958; board targets, job-move labels and certainty lines use the live name for England, Scotland and Italy; a saved board target is repaired on load). Display only, no match-engine change */ /* v492 : era parity round 5 : defensive and attacking styles in every era, beside the shape's style of play before 1966, computer styles from 1946 (840-game check in range) */ /* v491 : era parity round 4 : a set-pieces week from 1966 (a practice-match week at half the effect before that), the Next Lot week from 1966, computer training weeks from 1946 (840-game check in range) */ /* v490 : era parity round 3 : corner and free-kick takers, and the left-out word, in every era (human side only; 840-game check identical) */ /* v489 : era parity round 2 : Italian style and training copy, an Italian sample week, Scottish and Italian reserve competitions by era (copy and data, no match-engine change) */ /* v488 : era parity round 1 : form chips, captain and form guide, freshness, the Next Lot card, the tactics pitch, the Plans box and the clash box in every era; era sample midweeks; no telex tray before 1981 (display only, no match-engine change) */ /* v487 : Italy 1981-82 : the real Serie A and Serie B fixture lists (RSSSF, it.wikipedia), the Totonero bans (Paolo Rossi out until the end of April 1982, Cacciatori, Manfredonia and Giordano all season) with the four rated on their last unbanned season (1979-80 Serie A games by the build rule, an Italy international counted at the top rank : Rossi, Giordano and Manfredonia 4, Cacciatori 3) instead of a zero-games 1, Roberto Bacchin at Udinese only, Mauro Ioriatti spelt as registered, and 9 more dates of birth. */ /* v486 : once a penalty is awarded, the commentary stays on that spot-kick until it is taken (no throw-ins, other attacks, crowd or weather filler between the award and the kick); the run-up, protests and a booking of the offender may still be told, and the allocated taker takes it unless he is off the pitch. Display only, no match-engine change.   watch reports and the 1980s next-lot card now name the opposition's actual Plans (and, from 1981, their defensive and attacking styles) from the same source the match uses; a 1966 manager's look catches the most obvious one or two, a later or better scout catches more, and a weaker scout may miss one but never invents one. No match-engine change.  v484 : Italy 1981-82 audit follow-up: 816 of 827 real dates of birth (Transfermarkt 81/82 squads fill most of the it.wikipedia gaps), and real colours for Avellino, Ascoli, Cesena, Perugia, Pescara, Lecce, Rimini and Cavese from it.wikipedia. */ /* v483 : real dates of birth for Italy 1981-82 (737 of 827 Serie A/B players; ages as of 16 Aug 1981, e.g. Franco Baresi 21, Bergomi 17), Italian names without wiki numerals, and dates of birth for nine foreign signings in England and Scotland (Borota and Jesper Olsen ages corrected). v482 : v482 : opposition watching from 1966 (the manager can go and see the next opponents) and a full-time scout who can be sent to watch them from 1970, with report detail scaling by era and by the scout's standing; the existing transfer-scouting network and danger-man training week are unchanged, and there is no match-engine change.  v481 : sourced 1966-67 Scottish ground capacities (Hampden 135,000, Celtic and Rangers 80,000, Motherwell 35,000, Hearts 49,000, Partick Thistle over 40,000 from Inglis and contemporary records, each with capSrc); the other 32 clubs keep the v317 estimate, marked estimated; 1970 inherits via reuse; 1975 and 1981 Inglis/Rothmans rows unchanged.  v480 : open 1946-47 through 1975-76 in the era picker for England and Scotland; Italy stays available in 1981-82; Spain stays closed.  v479 : real Scottish League Cup sections, official match dates, and knockout pairings (winner-of-section, including the supplementary tie) for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71 and 1975-76, transcribed from the fitbastats season-page cache. 1981-82 official dates and the 1986-87 Skol Cup path are unchanged. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v478 : sourced Scottish ground capacities for 1975-76 from Rothmans Football Yearbook 1975-76 (clear OCR figures) with existing 1975 Inglis Safety Act figures preferred where they conflict; 1970-71 Rothmans has no Capacity field so only contemporaneous Inglis figures that honestly apply in 1970 (Motherwell 35,000, Hampden 135,000) are used, and the rest keep the 1966 copy; Forfar Athletic and Albion Rovers 1981/86 take their genuine Rothmans 10,000 with a source line; Hamilton Academical and Cowdenbeath stay unsourced. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v477 : official English League Cup round dates for 1966-67, 1970-71 and 1975-76, taken from the Wikipedia Football League Cup season pages (the main midweek of each round, same method as the 1986-87 dates). The League Cup did not exist before 1960-61, so earlier closed seasons are unchanged. Existing 1981-82 and 1986-87 dates are unchanged. The era picker still offers only 1981-82 and 1986-87.  v476 : Scottish League home shirts for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71, 1975-76, 1981-82 and 1986-87, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. Existing 1981 and 1986 shirts are unchanged. The era picker still offers only 1981-82 and 1986-87.  v475 : English League home shirts for 1946-47, 1950-51, 1959-60 and 1966-67, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1970, 1975, 1981 and 1986 shirts are unchanged.  v474 : English League home shirts for 1970-71 and 1975-76, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1981 and 1986 shirts are unchanged.  v473 : staged single-box commentary for the closed English and Scottish eras (1946-1975): the same pop-up path as 1981, hooked to the era banks already in the file, no substitute lines before the real change in the law (England 1965-66, Scotland 1966-67), and era vocabulary (the W-M and the pyramid, centre-half, centre-forward; no 4-4-2 talk before it belongs). 1981 and 1986 wording and the goal-roll stream are unchanged.  v471 : Italy 1981-82 playable : Serie A (16) and Serie B (20) with the real clubs, grounds, opening coaches, squads from the 1981-82 club-season pages with sided positions, one foreigner per Serie A club (none in Serie B), five on the bench and two substitutions, Serie A average crowds; the 1981-82 Coppa Italia as it was (seven groups of five from 23 August, the holders Roma in at the quarter-finals, two-legged ties to a two-legged final, away goals, extra time, penalties); Serie C1 1981-82 as the pool. v470 : /* v470 : real Scottish squads 1970-71 and 1975-76 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; unsourced real Forward -> Striker (4-4-2 era); generated men kept only where no source names a player v469 : v469 : 1981 and 1986 Scottish grounds use sourced capacities (Rothmans Football Yearbook 1981-82, and Inglis where that is the better figure); Scottish 1981 and 1986 positions, and a conservative English scan, come from Neil Brown and the named sources (Pat Bonner is a goalkeeper, Kenny Dalglish a striker); Scottish pre-season friendlies are mostly other Scottish league clubs; clicking a club in the League Table opens its squad in every country. */ /* v468 : two compatible defensive styles can be picked together (pressing and the offside trap, man-marking and pressing, man-marking and the offside trap, and a few others; incompatible pairs are blocked). Their combined effect is not simply added. Post-match talks depend on the result, the margin, home or away, the opposition, and the run of play, from praise to a proper bollocking, with era-voiced reactions. European away ties have a made-up referee from a neutral country, in the era style. v467 : formation and training familiarity -- a new game starts the era's usual shape fully learned (old saves that already have a map are left as they are), similar shapes share some of that familiarity, Plans are kept per shape, the Tactics note no longer talks as if a known shape is being learned from scratch, and weeks of a training method are kept (with a slow fade) so switching away and back does not forget them; plus  real Scottish squads 1966-67 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 228->315 of 355, D2 105->128 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v465 : v465 : Milk Cup / League Cup two-legged ties: extra time (and the era's tie-breaker) are played in the live match, never resimulated afterwards; 1981-82 goes to extra time, then away goals, then penalties; the news, Vidiprinter and bonuses follow that result and use the era name (Milk Cup in 1981-82). v464 : real Scottish squads 1959-60 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 226->378 of 391, D2 99->163 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v463 : v463 : real Scottish squads 1949-50 from match line-ups (fitbastats, club archives) with shirt-number positions; D1 real 198->359 of 364, D2 77->157 of 296; generated men kept only where no source names a player v462 : v462 : the 1986-87 Skol Cup as the real straight knock-out -- first round 12-13 August, second 19-20 August, third 26-27 August, quarter-finals 2-3 September, semi-finals 23 and 24 September at Hampden, final Sunday 26 October 1986 at Hampden; one match a tie, extra time and penalties, no replays; each tie on the Vidiprinter once, on its own date. v461 : real Scottish squads 1946-47 from match line-ups (fitbastats, club archives; phase3/sq/1946/squads.tsv), shirt-number positions, generated men kept only where no source names a player. v460 : v460 : commentary -- one story per move (the man who hits the long ball is not the winger a moment later), a corner announced once with its taker named, and a header that goes off target is a header from a delivery or none. v459 : money and crowds -- Divisions Three and Four of the 1981 price list, Rothmans 1981-82 seat figures, wages no longer clipped to £100 a man after 1961, the rest of a big club's running costs from 1981, and the real 1981-82 Scottish League Cup knock-out nights. v455 : centre-halves are rare in open-play attacks in the commentary (kept for set pieces and defending), display only; and the allocated corner taker names every corner for his side while he is on the pitch : the corners won from shots and saves and the log-only corners (both picked a random man before) now use him, the computer side keeps one taker. v454 : headers only finish a cross, corner or free-kick (a worked ground move ends in a shot, volley or placed finish, display only); the corner taker is one chosen man while he is on the pitch; VAT (15% from 1979) comes off every gate. v453 : real admission prices per club from 1981-82 (the 1981 newspaper list of the 92 clubs where its figures are published; Manchester United from red11.org), the gate split between seats and terrace by the ground's own seat figure, later seasons scaled by the documented rise; Scotland, the closed eras and unsourced clubs keep the calibrated figure. v452 :  /* v452 : (G) about one goal in ten in the 1980s is told as a follow-up (parry, rebound), scorer and score unchanged, display only; (H) the out-of-position cost is graded by how far a man is from his own position (next door little, a line away more, across the pitch or in goal most), moved by his own attributes, average kept at the old flat charge, the grade shown on the lineup screen and pitch. v451 :  /* v451 : (A) the rest of our division plays its REAL fixtures on their real dates in 1981-82 and 1986-87 (and Scotland where sourced), no pre-season catch-ups in pattern seasons, so the table, the rivals note and the fixture list agree; (B) the club office gate figure is labelled as our share (after the 4% levy and visitors' 20%) with the gross beside it, and the press line's Attendance is the crowd, not last week's gate money; (C) the open-play assisted-goal pool no longer holds a free-kick line, so an open-play move never ends 'floats the free-kick in'; (D) the Full commentary is written from the pop-up itself, so it is the exact record of what was shown, simmed or watched; (E) most open-play moves now build through two or three named passes of the same side, in the pop-up and the log; (F) the defender who deals with an attack is on the side it comes down (left attack -> right-back or centre-half, central -> centre-half or sweeper, far post -> far full-back); (I) the live board reads home first, as the scoreboard, and AROUND THE GROUNDS is a looping ticker. */ /* v450 : (1) multi-part surnames are shortened whole in every name-shortening path (Van den Hauwe, St John, De Sisti, Di Stefano), the particle matched in any case. (2) 1975-76 England sides with one goalkeeper get the real second keeper from 11v11's 1975-76 player lists (phase3/m9/keepers.tsv); Stoke City stays at one (11v11 lists only Shilton, and John Farmer left in summer 1975). No change to move lengths. */ /* v449 : Chris-approved batch (20 Nov 11:29). (1) 1986-87 draws : a late-game draw hold on the 1986 calibration row only (from 75', level score x0.965 both sides, one goal down x1.035 for the trailing side), 1981-82 and earlier unchanged. (2) the 12 1981-82 grounds with no capacity filled from the Rothmans Football Yearbook 1981-82 (phase3/m8/caps81.tsv). (3) squad pads : the v412 build minimum lowered to GK 2 / DEF 4 / MID 4 / FWD 4, 16 players, and the generated pads it no longer needs dropped from England 1970-71 and 1975-76 (1966-67 pads are all still needed at 16). (4)-(6) 1980s pop-up commentary, display only : a pre-match welcome, multi-pass build-ups, a few error-led chances. */ /* v448 : tactics engine batch (approved). 1980s sweeper shapes are a defensive option rather than a points loss (an ordinary eleven x0.92 for, x0.96 against; real tacklers at full strength about level with a learned 4-4-2; behind x0.92, was x0.74). Shut up shop 0.72 for, 0.74 against (was 0.68) so it trades goals about evenly. The late press tires on outfield stamina only, graded from 13 (was keeper included, all or nothing). A sweeper on its own now cuts a man in the hole to 70% as intended. Ross Jenkins 6ft 4in. */ /* v447 : Phase 3 mini-phase 7 (closed-era gaps, ground capacities). The 24 English 1970-71 / 1975-76 grounds that had no capacity (12 each) now carry the figure from that season's Rothmans Football Yearbook (1970-71 and 1975-76 editions, scanned on the Internet Archive; phase3/m7/caps.tsv). Rows carry until:1980 so the playable 1981-82 / 1986-87 seasons are unchanged. 1950/1959/1966 gaps left: no open per-season source found. Data plus a one-line until check in groundCapLookup : no engine or commentary change. */ /* v446 : Phase 3 mini-phase 6 (closed-era gaps, positions). 232 real 1970-71 / 1975-76 England players left as generic Forward / Half-Back / Defender retagged to the most specific sourced position (phase3/m6/positions.tsv: Neil Brown season codes, 11v11, Wikipedia infoboxes checked against club and years); 25 unsourced Forwards become Striker (13 Nov rule); Mark Wallington (Leicester 1975) corrected to Goalkeeper. 117 defenders stay Defender (no source more specific than D). Squad data only : no engine or commentary code change. */ /* v445 : Phase 3 mini-phase 5 (closed-era gaps, Scotland). The 36 generated managers left in Scotland's 1970-71 Division Two (12) and 1975-76 First/Second Divisions (24) replaced by the real man in charge on each season's opening day (phase3/m5/managers.tsv: fitbastats.com match records + Wikipedia manager lists); Clyde 1975-76 corrected from Bill Munro (Clydebank's manager) to Stan Anderson. Data only : no engine or commentary change. */ /* v444 : the era's everyday shape no longer starts unlearned (a reset wiped the new-game seed, so every 1966+ side played its first 14 matches at x0.92, about -5 ability points; same on a club move); Layer 2 goal scales recalibrated with the shape learned. Earlier : */ /* v443 : Phase 3 mini-phases 1-3 (closed-era gaps). M1: the 50 generated managers left in England's closed eras (1950-51 Div 3N x3, 1959-60 Div 4 x2, 1970-71 Div 3-4 x11, 1975-76 Div 3-4 x34) replaced by the real man in charge at the start of each season (phase3/m1/managers.tsv), dagger markers removed. M2: the three thin 1959-60 squads (Darlington 6->23, Crewe Alexandra 11->27, Queens Park Rangers 12->19) completed from 11v11.com season rosters. M3: 1966-67 Div 2-4 squads take their real men from the 11v11.com 1966-67 rosters (+400 real; generated filler 164 -> 66, kept only where the roster cannot fill 2/4/4/4); men already at another 1966-67 club are not doubled. Data only : no engine or commentary change. */ /* v442 : Layer 2 of the 1980s match-flow plan (Chris 19 Nov), 1981-82 and 1986-87 only : set pieces are a real goal route (about a quarter of goals), goals come a little later in each half and a side a goal down late throws men forward, names taken at the era rate (about 2 a match); goals a game held by the 840-game check. The narrator's share of the play follows the engine's block goal rates */ /* v441 : Phase 2 batch E. Four more dated club scouts (Ron Gray, Bill Nicholson, Ron Yeats, Ron Gingell) ; retired-player scouts found again past 41 (date of birth read in the season of the squad they are found in) ; nobody still playing is offered as a scout ; foreign men only when their career is known to be over. No engine change. */ /* v440 : 1980s commentary Layer 1 (Chris 19 Nov): the score no longer shows before a goal (v438 bug); the commentary tells the rest of the match between the sim events (throw-ins, goal-kicks, back-passes, offsides, long shots, corners), every shot told counts on the board, full-commentary-only lines stay out of the pop-up. Display only, no engine change */ /* v439 : Phase 2 batch D. Computer-v-computer results use the v427 plan figures (v439AiPlanSide), from 1966-67 as in your own matches; target-man fit uses a strength rating from real recorded height and weight. Match-engine change : 840-game check in WIP_NOTES. */ /* v438 : 1980s commentary steps 2-5 (Chris 19 Nov): a staged opening, the kick-off after a goal, the corner after a save behind, the foul before a booking, moves that keep their men, flank and story, 1980s events in quiet spells (offside trap, back-pass to the keeper, long throws), late tension. Display only, no engine change */ /* v437 : Cup dates (Chris 19 Nov): 1981-82 League Cup named the Milk Cup, real 1986-87 Littlewoods Cup dates, the real 1982 FA Cup Final replay date (27 May), Luton Town out of the 1986-87 Littlewoods Cup. Friendly programmes: foreign sides with no researched squad get made-up names from their own country, every side names a number 12, the manager writes his own notes, a foreign host prints its own name, colours and language. Transfers: accepted offers complete (a man with no nationality on file no longer counts as an overseas player), the League rule is checked before money moves, old saves with a paid-but-missing signing complete on load. The telex tray shows only what still needs attention. */ /* v436 : 1980s commentary step 1 (Chris 19 Nov): the men on the pitch named, set-piece takers kept, labels from the event, man of the match read out, the clock with the line, injury time played, shots and corners on the board counted from the commentary. Display only, no match-engine change. */ /* v435 : Phase 2 batch B. 1980s commentary (display only): cards worded by the rules of the day (none in English domestic football 1981-82 to 1986-87), sendings-off built up in stages, back-passes, keeper-error goals, pitch wording, club initials, build-up lines kept in the full commentary behind a button. No match-engine change. */ /* v434 : Phase 2 batch 1. Caps for seven men from RSSSF and match lists; Scottish club histories; real 1986-87 FA Cup dates (fixes own-division clubs ending short); hardened injury-parity check. No match-engine change. */ /* v433 : Phase 1 batch 6. Six more English home shirts (1981-82 Colchester, Blackpool, Mansfield, Northampton; 1986-87 Darlington, Lincoln) and Scottish League dates of birth, nationalities and caps from Wikipedia. No match-engine change. */ /* v432 : Phase 1 batch 5. English League dates of birth (761), nationalities (972) and caps (20) for 1981-82 and 1986-87 from 11v11; one build-up line reworded so it no longer reads as a spoiler. No match-engine change. */ /* v431 : Phase 1 batch 4. Scottish League home shirts for 1981-82 (34 of 38 clubs) and 1986-87 (36 of 38), read from Historical Football Kits drawings. No match-engine change. */ /* v430 : Phase 1 batch 3. Real Scottish League fixtures for 1981-82 and 1986-87 (londonhearts.com); a Scottish club now plays its real 36, 39 or 44 games (three or four meetings from 1975-76), not a 22- or 18-game double round robin. No engine change. */ /* v429 : Phase 1 batch 2. Real 1986-87 Football League fixtures for all 92 clubs (11v11 played dates), on the 1981-82 model. No engine change. */ /* v428 : Phase 1 batch 1. Scotland 1981-82 squads filled from match line-ups (Arbroath, Sons, Arab and Bankies archives): every club has a keeper and at least 16 real men; eight more 1980s home shirts (Preston, Bournemouth, Aldershot, Stockport in both eras) from Historical Football Kits drawings; Scottish Action Files no longer re-word Scottish Second Division as Premier. No engine change. */ /* v418 : World Cup screen is the approved wallchart (real results as they stand on the save date, finals and bracket filling in as played, buttons only, single title); Mick Harford's hair corrected to dark from a photo source. */ /* v417 : urgent home-page fix. Every blue or underlined link is now a button (yellow chips with a selected state on the 80s skin), no spaced colons on screen, the team-sheet deadline reads off the real match date and kick-off, and the 1981-82 League Cup First Round uses the real ties and byes. */ /* v416 : Phase 3 continue. Scotland 1975-76 and 1970-71 squads filled from sourced appearance lists, Wikipedia season/career-span pages and Wikidata P54/P413; 1970 and 1975 stay Coming later. */ /* v414 : Phase 3 continue. England 1970-71 Divisions 2-4 remaining 32 all-generated or near-all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1970-71 season page exists). 1970 and 1975 stay Coming later. */ /* v413 : Phase 3 continue. England 1975-76 Divisions 2-4 remaining 63 all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1975-76 season page exists). 1975 stays Coming later. */ /* v412 : Phase 3 start. England 1975-76 position retags (QPR, Luton, Hereford, Spurs, Forest) and real First Division squads for Birmingham, Wolves, Burnley and Sheffield United, sourced from Wikipedia season pages, 11v11 and Neil Brown (Wayback). England 1970-71 0-GK dumps replaced with sourced squads (Everton, West Bromwich Albion, Oxford, Orient, Halifax, Rotherham, Wrexham, Barnsley) and Luton 1970 junk rows removed. 1975 stays Coming later (Scotland not ready). Existing 1975/1970 saves keep the squads they were opened with. No engine change, no start-screen era opened. v411 : 1981-82 historical league fixtures for all four English divisions (played dates; FIXTURES_1981_82.md). No engine change. v410 : tidy-up: other-league tables in 1980s saves (WORLD_SEEDS for 1981-82 and 1986-87, one division per screen, missing countries hidden); formation wrinkles count in matches (4-4-2 in the hole, midfield-three two-holding / one-holding) as small capped effects within TACTICAL_EXTRAS_CAP 3.5, same rules for AI; 1981-82 regional scout slots filled with retired real players who have a sourced nationality, else generated and flagged in data only; sourced 1980s keeper shirts where found. No new v396 preview shipped live. v409 : United and Luton Town opening-squad league career tables to the save cut (29 Aug 1981 / 23 Aug 1986), current-spell apps counted through the previous complete season. No match-engine change. v408 : 1980s Action File centrepiece on the Squad screen, wired to live attributes, caps, personality and league careers (no invented careers); Data tab and unsourced wording removed; formation wrinkles on the pitch are visual only; transfers and league tables use section buttons; styles show the selected pair and point to the week's training. No match-engine change. v407 : 1980s squad screens and player files, cut-date caps, sourced nationality, personality, GK attribute spreads, opening-squad date fixes, and a 1986-87 home-edge tweak (12.50). v404 : per-player morale and form (rolling last-five marks), shared cap with tactical extras, match captain when the skipper is out, press line after big games, cuttings otherwise, left-out talks with real squad men, and a Wants a rise flag. v403 : 1981-82 and 1986-87 programmes restore the full 66 layout, restyled for the early and late 80s (United Review only for United; Official Programme otherwise). v402 : live and AI engines share one sourced era goal target (RSSSF Football League Division 1 goals-per-game and home/draw/away, interpolated between offered seasons). v401 : 1980s match day (programme first, live possession, mid-match styles, full-time talk). v400 : contracts sheet shows listed and term chips together; committee letterheads do not take an F.C. suffix. v399 : 1980s transfers and scouting (freedom of contract from 1978, tribunal, loans, telex/fax tray, regional scouts). v398 : 1980s tactics extras from the preview (named XI on the pitch, per-player familiarity pips, informational clash warnings, opposition preview, qualitative freshness, and set-piece takers). No engine retune. Penalty, corner and free-kick nominations feed the existing taker functions when that man is in the eleven. v397 : small capped match effects for the v396 cosmetic styles (pass-and-move, quick counters, patient possession, deep/sitting, set-pieces training), combined defensive and attacking styles within TACTICAL_EXTRAS_CAP 3.5, and the same styles for AI clubs. v396 : 1980s tactics and training core (era formation list, split styles, training foci, pitch orientation) built live from the preview, with no engine retune. v395 : Club Office overhaul from the preview (Finances / Ground / Staff chips, one bank figure, our transfer history, staff hire and sack, held-back development chips) and sourced 1981-82 First Division ground capacities. v394 : FA Cup Final (and other cup finals) stay on the calendar after the last league match, with a Final tab, status, news and Vidiprinter on the day; midweek catch-ups are spread with a weekly cap, a games-in-hand run-in, and no spaced colons on the cup header or season-over line. v393 : AI league home edge restored after the v392 flatten (BG/ENGINE_HOME_EDGE 10, BG_GOALS_PER_GAME 2.25, scale stays 55) and the 1981-82 fixtures/cups pass (league opens 29 Aug, 42 games, no First Division league on FA Cup R3 or Final day, sourced League Cup dates, Charity Shield news). v392 : match engine balance, vidiprinter type/speed/font, era picker, scouting re-watch. v391 : discipline, injuries and vidiprinter typing. v390 : the youth panel is era-specific (ground-staff in the 1940s-50s, apprentices from the 1960s, apprentices/associate schoolboys in the 1980s with the YTS from 1983), with sourced 1981 apprentice pay of £25 a week, short in-world copy, the correct reserve league, and no unexplained * Rep markers. Also: 1981 commentary uses mid-60s positional vocabulary (midfield, full-backs, centre-backs, front men, wide men), weights chance pairings so defenders rarely finish except at set pieces, and keeps the build-up actor as the goal-line provider on every attack. Also: 1981-82 League Cup R2 (and R1) stay two-legged — level after the second leg goes to extra time, then away goals, then penalties (Stoke v Manchester City 1981-82); a mid-save one-leg R2 with a pending replay is converted on load into the second leg, venue reversed, with an aggregate. Also: era-correct programme prices (pre-decimal d/s until Decimal Day, sourced p after; 1981-82 United 25p, red11.org), 1940s leftover tokens swept off 1981 screens, sourced 4% League levy (3% from 1985) with the away share abolished from 1983-84, one user-bank source of truth (status bar, Club Office, board, transfers) with Club Office refreshed on view and the ground-line spaced colon removed. Also: League Cup page from 1960-61 (era-named, 1981-82 format: Div 1 enter R2 two legs, R3-R5 single with midweek replays, semis two legs, Wembley final), club-name capitals swept via era-case (EURO_CLUBS), UEFA Cup dates as '16 September 1981' with full country names and 'are not involved' / two-leg final wording, World Cup page follows the save date (1982 Spain qualifying and finals, real results only up to the current date), European Championship page under Other from 1960 (unsourced editions show no fixtures yet), subtitle loses double colons, status 'Next v Swansea City'. Also: goal-count wording uses the post-goal score (not the margin), build-up names the actual crosser/passer, richer 1981 goal copy, thousands commas on every pound render, era-gated formations (no WM/2-3-5 in the 1980s; out-of-era shapes migrate on load), sourced skin tones on player cards, status-bar spacing, varied full-time/MOTM wrap-ups, no visible dagger on generated names, and kick-off/weather/pitch follow the real time of day and UK month. v388 : 1981 (and 1970/75/86) stubs reapplied on load, so AI clubs first opened after a reload keep their sourced era squads (Watford: Barnes, Blissett, ...) rather than falling back to 1946; a cached wrong-era AI squad is repaired without touching the user's team. Club panel: no 'after duty' once Entertainments Duty has ended, thousands commas on money, implausibly low last home gates recomputed from sourced 1981 figures. v387 : Two Elevens on-the-day rows add up (show concede/shape/home terms; no hidden AI boost). 1981 leftover WM no longer labels era-typical sides. v386 : AI clubs get Two Elevens modifiers (training, formation familiarity, positional fit, tactical extras, injuries) in both the table and the match engine. v385 : CTA prominence, vidiprinter contrast, on-pitch commentary names, sourced 1981-82 league gates and half-time crowd call, varied build-up and distinct corner/cross scorers, 1980s wrinkle and formation-order labels, compact injury tag, no historic intl news dump on a new save, era-scaled match bonuses and a 1981 money floor, era-styled generated staff and scout names. v384 : sourced Home Championship 1966-84, era-correct positions from the 1970s, match/function-bar contrast, match-day commentary/subs, dated Club News. v383 : real named assistants where sourced; vacant post and advertised applicants otherwise. v382 : era-scaled ground upkeep, travel and signing-on fees (no leftover 1946 £18 weekly bill in the 1980s). v381 : 80s contrast (Action File card, Two Elevens, theme-match WCAG sweep) and strip player-facing developer notes. v380 : remove fourth-wall wording from foreign, what-if and pre-emption news. v379 : what-if offers for sourced foreign players who never joined a British club 1978-89. v378 : expand sourced English foreign arrivals 1978-89 and wire Scotland (no SFA residency ban; dated Scottish arrivals + the same pre-emption mechanic). v377 : 1978 English foreign-player unlock (enforced pre-1978 ban, two-permit cap, sourced real arrivals, pre-emption offers). v376 : 80s commentary contrast (goals/minutes readable on cream) and heavy Anton MATCH! masthead. v375 : punchy 1980s in-game skin (Barlow body, readable LEAGUE PLAYED, finished status bar). v374 : era-correct substitutes (match-day wording and UI), trialist/free/youth/generated wages from ERA_ECONOMICS, era-appropriate generated names. v373 : real 1981-82 Scotland opening squads; specific 1981/1986 Scotland positions; season-keyed sourced ground capacities (SCO 1975/81/86, ENG 81/86); wiki winger/wide labels never fall back to Centre Midfielder (Chris Waddle). v372 : country-and-season-keyed cup names (Milk/Littlewoods vs Bell's/Skol), even 80s menubar, club-and-era-scoped DOBs (Colin Gibson), specific 1981/1986 ENG positions. v371 : league position hidden until a league match is played; non-league headings follow nonLeaguePyramidName() by season. v370 : embed Anton/Alfa display faces, align DATA, sourced 81/86 full-back sides, drop unsourced masthead prices. v369 : era leftover chrome + 1980s/70s type pass. v368 : 1960s-on scouting finds real Football League (and Scottish) gems from the save, scaled to division. v367 : sided positions and matching 4-4-2-era lineup slots. v366 : assistant manager staff post. v365 : era-relevant formations and styles. v364 : sourced positions and era vocabulary. v363 : Home Championship ends 1983-84; player cards follow the current season with 70s/80s skins; nav data link matches menubar type; staff titles map by season. v362 : start-up lists are one item per row, punchy headings, short notes, no default blue underlines; also v361 : punchy start-up screen (title, era, country, club, load) with compact text links; era skins take over once a save starts or loads; also v360 : 1981-82 ENG Fourth Division real opening squads; also v359: era economics (wages, bank, gates, fees, non-league caps), pre-season friendlies from 1961-62, era-aware youth/amateur language, compact UI type scale; also v358 : 1981-82 ENG Third Division real opening squads; era-aware manager job title (secretary-manager only to 1958-59); also v357: 1981-82 ENG Second Division real opening squads; also v356: 1981-82 ENG First Division real opening squads; also v355: 1986-87 sourced DOBs, sourced 1970-86 referees, ENG 3rd/4th picker, SCO Second Division picker/table, Spain Grupo II label, era-true non-league lists, snapshot uses the live era's clubs. v354 : snapshot/audit hook real DOBs and referee pools (coverage + thin/pool-only flags). v353 : season rules calendar, snapshot loader, data audit tool. v352 : quick data-audit + history-audit fixes (no new players/managers). v351 : staged era commentary, season-auto voices, tension layer. v350 : Turnstile and Programme masthead season lines follow the save's current season (Pink has no fixed season line in the masthead; the status bar already uses seasonLabel); v349 : 1986-87 England + Scotland brought up to the 1946-47 standard — real sourced squads and a real sourced opening manager for all 130 clubs (92 ENG + 38 SCO), no 1975/1981 name reuse, no generated pads; v348 : 1986-87 England + Scotland (first Football League play-offs, including one top-flight club in the Second Division play-offs; English clubs banned from Europe after Heysel; Littlewoods Cup / Skol Cup; SCO Premier 12 / First 12 / Second 14; ENG 3pts, SCO 2pts, one League substitute); v347 : Match (1980s) skin adopted from 1981-82 by current season (masthead + all screens, compact text links); v346 : 1981-82 England + Scotland (ENG 3pts, SCO 2pts, GD, Shoot! until Match skin approved); v345 : 1975-76 England + Scotland (Premier Division begins; ENG goal average 1975-76, GD from 1976-77; Shoot! via season skin); v344 : skin / programme chrome / commentary voice follow CURRENT season (pink..1958, turnstile 1959-65, programme 1966-69, Shoot! 1970-80; 1981+ stays Shoot until 1980s skin approved); plain XI already season-based from 1969; v343 : 1970s Shoot! / Goal magazine theme adopted for 1970-71 (ENG+SCO); 1975-76 era un-paused for next version; v342 : 1970-71 gap fill (real squads Wikipedia/Wikidata, managers, colours, grounds audit); v341 : 1970-71 England + Scotland start (existing programme theme; Shoot! preview not adopted); plain numbered XI via progEra fallback; v340 : new-game flow is ERA then COUNTRY then CLUB (compact text links); existing saves still load ; v339 : person and club names are never re-cased by the era sentence-case layer (Fosco Risorti, not Fosco risorti); Team Selection VIEW is a small text link ; v338 : the matchday programme is always the HOME club's (home colours, notes, pen pictures; we appear as the visitors on away days) ; v337 : foreign club names keep their real capitals in tables (Hellas Verona, Serie B) ; v326 : REAL sourced referees per era and country (no more invented pool / misattributed name); era commentary built into the game (1946/1950 present-tense wireless + past-tense newspaper report at full time, 1959 floodlit newsreel, 1966 highlights voice), every line driven by a sim event; short club names (Wolves, Spurs, Forest...) with the full name on first mention in the report; clock shown cleanly (HT/FT, 46 after the interval, 45+n, 90+n); 8 more real players' dates of birth sourced. v325 : real players' ages worked out from real dates of birth (the squad was being built against a stale season label, so 1950/1959/1966 starts showed real men as 15) ; v324 : era matchday programmes (1946/1950 folded sheet with a plain numbered list and half-time key, 1959 two-colour with pen portraits, 1966 glossy with Today's Visitors and a pitch in each side's real formation), all read from the save and different every match ;  v323a : every number on a player card (attributes, ability, reputation, wage) is rounded to a whole number at display ; v323 : era player cards (1946 cigarette card, 1959 gum card, 1966 sticker) in the Player File, drawn from the save's own data ; the Scottish status bar shows the real division (DIV A / DIV B before 1955-56, DIV 1 / DIV 2 after) instead of the English DIV 1 ; v322 : (merged on v321b)  Scotland in 1946, 1950 and 1959 (Division A/B/C, real clubs, managers, squads, League Cup and Scottish Cup, the 1955 enlargement) ; v321b : sentence-case layer cases a word split by hot-letter spans as one word, commentary name case, scorer spacing ; v321a : modal boxes cap at 90vh and scroll ; v321 : League Cup ties settled by the rules of the day (extra time, second replays, penalties, play-offs) ; v320 : Europe polish (calibrated nations, sourced venues and editions, League Cup route) ; v319 : European competitions ; v318 : Scottish League Cup (1966-67 sectional format), job offers and cross-border moves in Scotland ; v317 : Scotland 1966-67 (Division One + Two, real clubs/managers/squads, Scottish Cup, start at a Scottish club); v316 : era-accurate formation timeline (adoption by date, novelty cost, AI clubs adopt gradually, true pitch shapes for 4-4-2/4-2-4/4-3-3/sweeper); v315 : 1966-67 events, real signings on their dates, manager changes, corrected start squads; v314 : Div 2-4 1966-67 squads + managers, all four 1966 tiers playable */
+/* ITATAC wrappers keep the source text of the game function they wrap, so source checks still read the real body */
+var ITA_TAC_ORIGSRC = {}; ["eraOfferedFormations", "defaultFormationForYear", "formationIsEveryday", "formationShares", "formationNovelty", "clubFormation", "formationName", "formationSheetLabel", "defaultStyleForYear", "defaultAtkStyleForYear", "rmParDefaultAtk", "continentalEraFactor", "systemStatusLine", "formationIntroCopy", "rmScFormIntro", "tripOfferedInSeason", "onFormationPicked", "renderFormationSheet", "rlRenderFormPicker", "divisionShapesLine", "eraPitchShapeKey", "rmWrShapeOf", "progShapeOfKey", "nearestEraFormation", "eraHelpTexts", "eraDefStyleOptions", "eraAtkStyleOptions", "clubTacticsStyles", "updateLineupEraBlurb", "migrateStylesToEra", "showManagerSetup", "applyLoadedState", "styleTacticsNote", "renderStyleOptions", "preMatchPanelHtml", "scoTxt", "scoDomFilter", "renderWeek", "v439AiPlanSide"].forEach(function(n){ try { if (typeof window[n] === "function") ITA_TAC_ORIGSRC[n] = window[n]; } catch(e){} });
+/* ===== ITATAC : Italian tactics throughout the eras (option a). Names, defaults, everyday dates,
+   AI shares, trips and copy for Italian saves only. No new formationEffects formulae. Every change
+   is behind isIta(). Sources stay in PLAN.md, not in the game. ===== */
+function itaTacOn(){ return typeof isIta === 'function' && isIta(); }
+/* The manager object is only name, age and reputation. Italian saves store manager.nat
+   (Italy, England or Scotland) on the setup screen. It is not used outside Italy, and a
+   new or loaded non-Italian save does not keep it. */
+function itaMgrNat(){
+  if (!itaTacOn() || typeof manager !== 'object' || !manager) return 'Italy';
+  var n = manager.nat;
+  if (n === 'England' || n === 'Scotland') return n;
+  return 'Italy';
+}
+function itaMgrBritish(){ var n = itaMgrNat(); return n === 'England' || n === 'Scotland'; }
+
+var ITA_FORMATION_CATALOGUE = [
+  {key:'235', label:'2-3-5 Pyramid: the older shape, still used at some smaller clubs', from:1946, until:1980, short:'2-3-5 Pyramid'},
+  {key:'wm', label:'Sistema (3-2-2-3): the Italian reading of the WM, the shape Grande Torino made famous', from:1946, until:1980, short:'Sistema'},
+  {key:'metodo', label:'Metodo (2-3-2-3): Pozzo\'s hybrid, World Cup winners in 1934 and 1938', from:1946, until:1962, short:'Metodo'},
+  {key:'brazil424', label:'4-2-4: four at the back, four up front', from:1958, until:1981, short:'4-2-4'},
+  {key:'catenaccio', label:'Catenaccio: a libero behind the markers', from:1950, until:1981, short:'Catenaccio'},
+  {key:'winglesswonders', label:'4-4-2: two banks of four, no orthodox wingers', from:1966, short:'4-4-2'},
+  {key:'433', label:'4-3-3: a back four, three in midfield, three up front', from:1966, short:'4-3-3'},
+  {key:'442sweeper', label:'4-4-2 sweeper: a libero as one of the centre-backs, the zona mista', from:1981, short:'4-4-2 sweeper'},
+  {key:'433sweeper', label:'4-3-3 sweeper: a libero as one of the centre-backs', from:1981, short:'4-3-3 sweeper'},
+  {key:'1432', label:'1-4-3-2: a libero behind four defenders, three midfielders, two strikers', from:1981, short:'1-4-3-2'},
+  {key:'352', label:'3-5-2: three at the back, wing-backs pushed on', from:1986, short:'3-5-2'},
+  {key:'352sweeper', label:'3-5-2 sweeper: two markers and a sweeper', from:1986, short:'3-5-2 sweeper'},
+  {key:'sacchi442', label:'Sacchi\'s 4-4-2: a compact 4-4-2, no libero, pressing and an offside trap', from:1987, short:'Sacchi\'s 4-4-2'}
+];
+
+/* Italian adoption only. Same keys as the engine already has (plus sacchi442, an alias of 4-4-2). Timings are
+   the historical spread, not English shares: catenaccio is the usual way from the late 1950s, zona mista from
+   1981, Sacchi's 4-4-2 a new idea from 1987. */
+var ITA_FORMATION_TIMELINE = {
+  metodo:          {name:'Metodo', intro:1934.0, spread:1, peak:0.32, fadeFrom:1947, fadeYears:12, fadeTo:0.04},
+  brazil424:       {name:'4-2-4', intro:1958.6, spread:8, peak:0.08, fadeFrom:1968, fadeYears:6, fadeTo:0.04},
+  catenaccio:      {name:'Catenaccio', intro:1950.0, spread:8, peak:0.78, fadeFrom:1976, fadeYears:5, fadeTo:0.05},
+  winglesswonders: {name:'4-4-2', intro:1966.6, spread:6, peak:0.12},
+  '433':           {name:'4-3-3', intro:1968.6, spread:6, peak:0.12},
+  totalfootball:   {name:'Total Football', intro:1972.0, spread:3, peak:0.04},
+  '442sweeper':    {name:'4-4-2 sweeper', intro:1981.0, spread:2, peak:0.62},
+  '433sweeper':    {name:'4-3-3 sweeper', intro:1981.0, spread:3, peak:0.12},
+  '1432':          {name:'1-4-3-2', intro:1981.0, spread:3, peak:0.08},
+  '352':           {name:'3-5-2', intro:1986.6, spread:5, peak:0.10},
+  '352sweeper':    {name:'3-5-2 sweeper', intro:1986.6, spread:5, peak:0.06},
+  sacchi442:       {name:"Sacchi's 4-4-2", intro:1987.5, spread:4, peak:0.18}
+};
+
+var ITA_FORM_NOTES = {
+  '235':'The older way, still used at smaller clubs',
+  wm:'Grande Torino, and the biggest clubs',
+  metodo:"Pozzo's Italy, World Cup winners 1934 and 1938",
+  brazil424:'Brazil, World Cup winners 1958',
+  catenaccio:"Foni's Inter, then Rocco's Milan and Herrera's Inter",
+  winglesswonders:'Two banks of four, no orthodox wingers',
+  '433':'A back four, three in midfield, three up front',
+  '442sweeper':'The zona mista, a libero among the centre-backs',
+  '433sweeper':'The zona mista, with three up front',
+  '1432':'A libero behind a back four',
+  '352':'Three at the back, after Argentina won the 1986 World Cup',
+  '352sweeper':'Two markers and a sweeper',
+  sacchi442:"Sacchi's Milan, from 1987",
+  danubian:"Austria's Wunderteam",
+  lamaquina:'River Plate',
+  totalfootball:'Ajax and the Netherlands'
+};
+
+/* sacchi442 is a named mix: the 4-4-2 already in the engine, plus pressing and the offside trap. Same learn
+   figures as 4-4-2, and formationEffects uses the 4-4-2 table through the alias. Not a new formula. */
+if (typeof FORMATION_EFFECT_ALIAS === 'object' && FORMATION_EFFECT_ALIAS) FORMATION_EFFECT_ALIAS.sacchi442 = 'winglesswonders';
+if (typeof FOREIGN_SYSTEMS === 'object' && FOREIGN_SYSTEMS && FOREIGN_SYSTEMS.winglesswonders && !FOREIGN_SYSTEMS.sacchi442){
+  FOREIGN_SYSTEMS.sacchi442 = {learn:FOREIGN_SYSTEMS.winglesswonders.learn, unfam:FOREIGN_SYSTEMS.winglesswonders.unfam};
+}
+if (typeof FORMATION_KINDRED === 'object' && FORMATION_KINDRED){
+  FORMATION_KINDRED.sacchi442 = {winglesswonders:0.60, '433':0.40};
+  if (FORMATION_KINDRED.winglesswonders) FORMATION_KINDRED.winglesswonders.sacchi442 = 0.60;
+}
+
+var ITA_REVIE_PLAN = {key:'hungary1953', label:'The Revie Plan: the WM with a deep-lying centre-forward', from:1954, until:1966, short:'The Revie Plan'};
+var ITA_BRITISH_FORM_NOTES = {
+  winglesswonders:'England, World Cup winners 1966',
+  hungary1953:'Manchester City, FA Cup winners 1956',
+  wm:"Chapman's method, and the sistema here",
+  '235':'The old way, since the 1880s'
+};
+function itaTacCat(key){
+  var i, f;
+  if (itaMgrBritish()){
+    if (key === 'hungary1953') return ITA_REVIE_PLAN;
+    if (key === 'winglesswonders') return {key:'winglesswonders', label:'4-4-2, the Wingless Wonders: two banks of four, no orthodox wingers', short:'4-4-2', from:1966};
+    if (key === 'wm') return {key:'wm', label:'WM / sistema: Chapman\'s method, the shape Grande Torino made famous here', short:'WM / sistema', from:1946, until:1980};
+  }
+  for (i = 0; i < ITA_FORMATION_CATALOGUE.length; i++){
+    f = ITA_FORMATION_CATALOGUE[i];
+    if (f.key === key) return f;
+  }
+  return null;
+}
+function itaFormNotes(){
+  var out = {}, k;
+  for (k in ITA_FORM_NOTES){ if (ITA_FORM_NOTES.hasOwnProperty(k)) out[k] = ITA_FORM_NOTES[k]; }
+  if (itaMgrBritish()){
+    for (k in ITA_BRITISH_FORM_NOTES){ if (ITA_BRITISH_FORM_NOTES.hasOwnProperty(k)) out[k] = ITA_BRITISH_FORM_NOTES[k]; }
+  }
+  return out;
+}
+function itaStyleFormation(f){ return f === 'sacchi442' ? 'winglesswonders' : f; }
+function itaDefaultAtk(year){
+  year = year || (typeof eraTacticsYear === 'function' ? eraTacticsYear() : 1946);
+  return year >= 1981 ? 'passmove' : 'counters';
+}
+function itaFormIntro(year){
+  year = year || (typeof eraTacticsYear === 'function' ? eraTacticsYear() : 1946);
+  var base;
+  if (year >= 1987) base = 'In Serie A most sides still play the zona mista, a libero behind men who mark, in a 4-4-2 sweeper, a 4-3-3 sweeper, or a 1-4-3-2. 3-5-2 is on the sheet as a minority shape. Sacchi\'s 4-4-2, a compact 4-4-2 with no libero, pressing and an offside trap, is a new idea, not the everyday shape.';
+  else if (year >= 1986) base = 'In Serie A most sides play the zona mista, a libero behind men who mark, in a 4-4-2 sweeper, a 4-3-3 sweeper, or a 1-4-3-2. A 4-4-2 or a 4-3-3 without a libero is a minority choice. 3-5-2 is on the sheet after Argentina won the 1986 World Cup with it. It is not the everyday shape.';
+  else if (year >= 1981) base = 'In Serie A most sides play the zona mista, a libero behind men who mark, in a 4-4-2 sweeper, a 4-3-3 sweeper, or a 1-4-3-2. A 4-4-2 or a 4-3-3 without a libero is a minority choice. 3-5-2 is not offered until 1986-87.';
+  else if (year >= 1975) base = 'Catenaccio is still widely used. At the top the game is moving toward the zona mista, a libero with some zone mixed into the marking, the method Trapattoni is building at Juventus. 4-4-2 and 4-3-3 are on the sheet as other ideas, not the everyday shape.';
+  else if (year >= 1966) base = 'Catenaccio, a libero behind the markers, is the usual way in Italy, the method of Herrera\'s Inter and Rocco\'s Milan. 4-4-2 and 4-3-3 are on the sheet as other ideas, not the everyday shape.';
+  else if (year >= 1959) base = 'Catenaccio, a libero behind the markers, is now the leading method in Italy, the way Foni\'s Inter won the title in 1953 and 1954, and the way Rocco and Herrera have taken it on. The sistema is still used. Brazil\'s 4-2-4 is a new shape to try.';
+  else if (year >= 1958) base = 'The sistema is still the usual way at most clubs. A libero behind the markers, the catenaccio, is being tried by some sides. Brazil\'s 4-2-4 at the 1958 World Cup has given clubs a new shape to try. The Metodo and the Pyramid are still seen.';
+  else if (year >= 1950) base = 'The sistema is still the usual way at most clubs. A libero behind the markers, the catenaccio, is now being tried by some sides, after the early experiments of the late 1940s. The Metodo and the Pyramid are still seen.';
+  else base = 'The sistema, the Italian reading of the WM, is the shape Grande Torino made famous, and the biggest clubs now play it. The Metodo is still in use, and some smaller sides keep the older Pyramid. Which will you trust?';
+  if (itaMgrBritish()) base += ' The shapes you know from home are on the sheet as well. The players will take time to learn them.';
+  return base;
+}
+
+function itaFormationRawShare(key, t){
+  var F = ITA_FORMATION_TIMELINE[key]; if (!F || t < F.intro) return 0;
+  var sh = F.peak * (typeof fmSmooth === 'function' ? fmSmooth((t - F.intro) / F.spread) : 1);
+  if (F.fadeFrom && t > F.fadeFrom){
+    var cl = (typeof clamp === 'function') ? clamp((t - F.fadeFrom) / F.fadeYears, 0, 1) : Math.max(0, Math.min(1, (t - F.fadeFrom) / F.fadeYears));
+    sh *= 1 - (1 - (F.fadeTo || 0.15)) * cl;
+  }
+  if (typeof rlCopyShare === 'function') sh += rlCopyShare(key);
+  return sh;
+}
+function itaFormationShares(t){
+  if (t === undefined) t = (typeof fmTime === 'function') ? fmTime() : 1946;
+  var out = {}, sum = 0, keys = Object.keys(ITA_FORMATION_TIMELINE), i, k, rem, p, year;
+  for (i = 0; i < keys.length; i++){ k = keys[i]; out[k] = itaFormationRawShare(k, t); sum += out[k]; }
+  if (sum > 0.97){ for (i = 0; i < keys.length; i++) out[keys[i]] *= 0.97 / sum; sum = 0.97; }
+  rem = 1 - sum;
+  year = Math.floor(t);
+  p = Math.min(rem, 0.14 * Math.exp(-(Math.max(t, 1946) - 1946) / 2));
+  var offer = (typeof eraOfferedFormations === 'function') ? eraOfferedFormations(year) : null;
+  function offeredKey(key){ return !offer || offer.some(function(f){ return f.key === key; }); }
+  out['235'] = offeredKey('235') ? p : 0;
+  out.wm = rem - (out['235'] || 0);
+  return out;
+}
+
+(function(){
+  var _eof = eraOfferedFormations;
+  eraOfferedFormations = function(year){
+    if (!itaTacOn()) return _eof.apply(this, arguments);
+    year = year || eraTacticsYear();
+    var list = ITA_FORMATION_CATALOGUE.filter(function(f){
+      if (year < f.from) return false;
+      if (f.until && year >= f.until) return false;
+      return true;
+    });
+    if (itaMgrBritish() && year >= 1954 && year < 1966 && !list.some(function(f){ return f.key === 'hungary1953'; })) list = list.concat([ITA_REVIE_PLAN]);
+    return list;
+  };
+
+  var _def = defaultFormationForYear;
+  defaultFormationForYear = function(year){
+    if (!itaTacOn()) return _def.apply(this, arguments);
+    year = year || eraTacticsYear();
+    if (year >= 1981) return '442sweeper';
+    if (year >= 1959) return 'catenaccio';
+    return 'wm';
+  };
+
+  var _ev = formationIsEveryday;
+  formationIsEveryday = function(key, year){
+    if (!itaTacOn()) return _ev.apply(this, arguments);
+    year = year || eraTacticsYear();
+    if (!key) return false;
+    if (key === '235' || key === 'wm' || key === 'metodo'){
+      return eraOfferedFormations(year).some(function(f){ return f.key === key; });
+    }
+    if (key === 'catenaccio' && year >= 1959 && year < 1981) return true;
+    if ((key === '442sweeper' || key === '433sweeper' || key === '1432') && year >= 1981) return true;
+    return false;
+  };
+
+  var _shares = formationShares;
+  formationShares = function(t){
+    if (!itaTacOn()) return _shares.apply(this, arguments);
+    return itaFormationShares(t);
+  };
+
+  var _nvy = formationNovelty;
+  formationNovelty = function(key){
+    if (!itaTacOn() || !ITA_FORMATION_TIMELINE[key]) return _nvy.apply(this, arguments);
+    if (typeof formationIsEveryday === 'function' && formationIsEveryday(key)) return 0;
+    var sh = (typeof formationShare === 'function') ? formationShare(key) : 0;
+    var m = (typeof FORMATION_MAINSTREAM === 'number') ? FORMATION_MAINSTREAM : 0.30;
+    return (typeof clamp === 'function') ? clamp(1 - sh / m, 0, 1) : Math.max(0, Math.min(1, 1 - sh / m));
+  };
+
+  var _cf = clubFormation;
+  clubFormation = function(club, t){
+    if (!itaTacOn()) return _cf.apply(this, arguments);
+    var tGiven = (t !== undefined);
+    if (!tGiven) t = (typeof fmTime === 'function') ? fmTime() : 1946;
+    var year = Math.floor(t);
+    var pinYear = tGiven ? year : ((typeof eraTacticsYear === 'function') ? eraTacticsYear() : year);
+    if (club === 'AC Milan' && pinYear >= 1987 && pinYear <= 1990) return 'sacchi442';
+    var sh = formationShares(t);
+    var u = (typeof fmHash === 'function') ? fmHash('rank|' + club) : 0.5;
+    var prog = (typeof FORMATION_PROGRESSIVE === 'number') ? FORMATION_PROGRESSIVE : 0.18;
+    u = (typeof clubIsProgressive === 'function' && clubIsProgressive(club)) ? u * prog : prog + u * (1 - prog);
+    var order = Object.keys(ITA_FORMATION_TIMELINE).sort(function(a, b){ return ITA_FORMATION_TIMELINE[b].intro - ITA_FORMATION_TIMELINE[a].intro; }).concat(['wm', '235']);
+    var acc = 0, key = 'wm', i;
+    for (i = 0; i < order.length; i++){ acc += sh[order[i]] || 0; if (u < acc){ key = order[i]; break; } }
+    var def = defaultFormationForYear(year);
+    if ((key === 'wm' || key === '235') && def && def !== key && typeof formationIsEveryday === 'function' && formationIsEveryday(def, year) && (sh[key] || 0) < 0.05) key = def;
+    if (typeof nearestEraFormation === 'function'){
+      var clamped = nearestEraFormation(key, year, false);
+      if (clamped) key = clamped;
+    }
+    if (year >= 1966 && (key === 'wm' || key === '235' || key === 'metodo')) key = def || 'catenaccio';
+    if (year >= 1981 && key === 'catenaccio') key = def || '442sweeper';
+    return key;
+  };
+
+  var _fn = formationName;
+  formationName = function(key){
+    if (!itaTacOn()) return _fn.apply(this, arguments);
+    if (key === 'wm') return itaMgrBritish() ? 'the WM' : 'the sistema';
+    if (key === 'metodo') return 'the Metodo';
+    if (key === 'catenaccio') return 'catenaccio';
+    if (key === 'sacchi442') return "Sacchi's 4-4-2";
+    if (key === '442sweeper') return '4-4-2 sweeper';
+    if (key === '433sweeper') return '4-3-3 sweeper';
+    if (key === '1432') return '1-4-3-2';
+    if (key === 'winglesswonders') return itaMgrBritish() ? '4-4-2 (the Wingless Wonders)' : '4-4-2';
+    if (key === 'hungary1953') return 'the Revie Plan';
+    var cat = itaTacCat(key);
+    if (cat && cat.short) return cat.short.replace(/ SWEEPER$/, ' sweeper');
+    return _fn.apply(this, arguments);
+  };
+
+  var _fsl = formationSheetLabel;
+  formationSheetLabel = function(key){
+    if (!itaTacOn()) return _fsl.apply(this, arguments);
+    var cat = itaTacCat(key);
+    if (cat) return '<span data-nocase="1">' + cat.label + '</span>';
+    return _fsl.apply(this, arguments);
+  };
+
+  var _dsy = defaultStyleForYear;
+  defaultStyleForYear = function(year, formation){
+    if (!itaTacOn()) return _dsy.apply(this, arguments);
+    year = year || eraTacticsYear();
+    if (year >= 1966) return itaDefaultAtk(year);
+    if (formation === 'wm') return 'arsenal';
+    return 'direct';
+  };
+
+  var _dasy = defaultAtkStyleForYear;
+  defaultAtkStyleForYear = function(year){
+    if (!itaTacOn()) return _dasy.apply(this, arguments);
+    return itaDefaultAtk(year);
+  };
+
+  var _rda = rmParDefaultAtk;
+  rmParDefaultAtk = function(year, formation){
+    if (!itaTacOn()) return _rda.apply(this, arguments);
+    return itaDefaultAtk(year);
+  };
+
+  var _cef = continentalEraFactor;
+  continentalEraFactor = function(){
+    if (itaTacOn()) return 1;
+    return _cef.apply(this, arguments);
+  };
+
+  var _ssl = systemStatusLine;
+  systemStatusLine = function(){
+    var s = _ssl.apply(this, arguments);
+    if (!itaTacOn() || !s) return s;
+    if (tactics && tactics.formation === 'sacchi442') s = s.replace(/^La Maquina/, "Sacchi's 4-4-2");
+    if (!itaMgrBritish()) s = s.replace(/4-4-2 \(the Wingless Wonders\)/g, '4-4-2');
+    s = s.replace(/English football in [^.]+ is still built to beat these systems[^.]*\./g, '');
+    return s.replace(/  +/g, ' ').replace(/ \./g, '.').trim();
+  };
+
+  var _fic = formationIntroCopy;
+  formationIntroCopy = function(year){
+    if (!itaTacOn()) return _fic.apply(this, arguments);
+    return itaFormIntro(year || eraTacticsYear());
+  };
+
+  var _rsc = rmScFormIntro;
+  rmScFormIntro = function(year){
+    if (!itaTacOn()) return _rsc.apply(this, arguments);
+    return itaFormIntro(year);
+  };
+
+  var _tos = tripOfferedInSeason;
+  tripOfferedInSeason = function(d, year){
+    if (!_tos.apply(this, arguments)) return false;
+    if (!itaTacOn() || !d) return true;
+    var k = d.unlockFormation || d.key;
+    if (d.kind === 'formation' && k && typeof eraOfferedFormations === 'function' && eraOfferedFormations(year || eraTacticsYear()).some(function(f){ return f.key === k; })) return false;
+    return true;
+  };
+
+  var _ofp = onFormationPicked;
+  onFormationPicked = function(key){
+    var r = _ofp.apply(this, arguments);
+    if (itaTacOn() && key === 'sacchi442' && typeof tactics === 'object' && tactics){
+      if (typeof setDefStyles === 'function') setDefStyles('pressing', 'offsidetrap', tactics);
+      else { tactics.defStyle = 'pressing'; tactics.defStyle2 = 'offsidetrap'; }
+      tactics.atkStyle = 'passmove';
+      if (typeof resolveEngineStyle === 'function') tactics.style = resolveEngineStyle();
+      if (typeof renderStyleOptions === 'function') try { renderStyleOptions(); } catch(e){}
+    }
+    return r;
+  };
+
+  var _rfs = renderFormationSheet;
+  renderFormationSheet = function(){
+    var r = _rfs.apply(this, arguments);
+    if (!itaTacOn()) return r;
+    try {
+      var year = (typeof eraTacticsYear === 'function') ? eraTacticsYear() : 1946;
+      var old = document.getElementById('ita-mezzo-note');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      if (year <= 1951){
+        var box = document.getElementById('formation-options');
+        if (box){
+          var note = document.createElement('p');
+          note.id = 'ita-mezzo-note';
+          note.className = 'sub';
+          note.textContent = 'The mezzo sistema, a hybrid with a free full-back behind the markers, was used by some sides in these years. It sits inside the sistema, not as a separate shape.';
+          var sist = box.querySelector('[data-form="wm"], #f-wm');
+          if (sist && sist.parentNode === box) box.insertBefore(note, sist.nextSibling);
+          else box.appendChild(note);
+        }
+      }
+    } catch(e){}
+    return r;
+  };
+
+  var _rlp = rlRenderFormPicker;
+  rlRenderFormPicker = function(){
+    if (!itaTacOn()) return _rlp.apply(this, arguments);
+    var saved = {}, k;
+    if (typeof RL_FORM_NOTES === 'object' && RL_FORM_NOTES){
+      var notes = itaFormNotes();
+      for (k in notes){ if (notes.hasOwnProperty(k)){ saved[k] = RL_FORM_NOTES[k]; RL_FORM_NOTES[k] = notes[k]; } }
+    }
+    var holdShort = [], i, cat, eng;
+    if (typeof ERA_FORMATION_CATALOGUE !== 'undefined' && ERA_FORMATION_CATALOGUE){
+      for (i = 0; i < ERA_FORMATION_CATALOGUE.length; i++){
+        cat = ERA_FORMATION_CATALOGUE[i];
+        var ita = itaTacCat(cat.key);
+        if (ita){ holdShort.push({c:cat, short:cat.short, label:cat.label}); cat.short = ita.short; cat.label = ita.label; }
+      }
+    }
+    try { return _rlp.apply(this, arguments); }
+    finally {
+      if (typeof RL_FORM_NOTES === 'object' && RL_FORM_NOTES){
+        for (k in saved){ if (saved.hasOwnProperty(k)) RL_FORM_NOTES[k] = saved[k]; }
+      }
+      for (i = 0; i < holdShort.length; i++){ holdShort[i].c.short = holdShort[i].short; holdShort[i].c.label = holdShort[i].label; }
+      try {
+        var el = document.getElementById('rl-form-picker');
+        if (el){
+          var tx = el.innerHTML;
+          tx = tx.replace(/>WM SYSTEM</g, itaMgrBritish() ? '>WM / sistema<' : '>Sistema<');
+          tx = tx.replace(/>2-3-5 PYRAMID</g, '>2-3-5 PYRAMID<');
+          el.innerHTML = tx;
+          if (typeof tactics === 'object' && tactics && typeof onFormationPicked === 'function'){
+            Array.prototype.forEach.call(el.querySelectorAll('button[data-rlform]'), function(b){
+              b.addEventListener('click', function(){
+                var kk = b.getAttribute('data-rlform');
+                onFormationPicked(kk);
+                renderFormationSheet();
+                if (typeof renderUnlockedFormations === 'function') try { renderUnlockedFormations(); } catch(e2){}
+              });
+            });
+          }
+        }
+      } catch(e3){}
+    }
+  };
+
+  var _dsl = divisionShapesLine;
+  divisionShapesLine = function(){
+    if (!itaTacOn()) return _dsl.apply(this, arguments);
+    if (!FORMATION_TIMELINE_READY() || typeof table === 'undefined') return '';
+    var r = divisionShapeCounts(); if (!r.total) return '';
+    var keys = Object.keys(r.counts).sort(function(a, b){ return r.counts[b] - r.counts[a]; });
+    var bits = keys.map(function(k){
+      var n = r.counts[k];
+      var nm = k === 'wm' ? 'the sistema' : k === '235' ? 'the Pyramid' : k === 'metodo' ? 'the Metodo' : formationName(k);
+      return n + ' ' + nm;
+    });
+    return 'Around the division, as best you can tell: ' + bits.join(', ') + ' (' + r.total + ' other clubs). That is the shape they play; how well they know it is in the comparison before kick-off.';
+  };
+
+  var _psk = eraPitchShapeKey;
+  eraPitchShapeKey = function(){
+    var f = (typeof tactics !== 'undefined' && tactics) ? tactics.formation : '235';
+    if (f === 'sacchi442') return '442';
+    if (f === 'metodo') return 'wm';
+    return _psk.apply(this, arguments);
+  };
+
+  if (typeof rmWrShapeOf === 'function'){
+    var _wso = rmWrShapeOf;
+    rmWrShapeOf = function(f){
+      if (f === 'sacchi442') return '442';
+      if (f === 'metodo') return 'wm';
+      return _wso.apply(this, arguments);
+    };
+  }
+  if (typeof progShapeOfKey === 'function'){
+    var _pso = progShapeOfKey;
+    progShapeOfKey = function(k){
+      if (k === 'sacchi442') return '442';
+      if (k === 'metodo') return 'wm';
+      return _pso.apply(this, arguments);
+    };
+  }
+
+  var _nef = nearestEraFormation;
+  nearestEraFormation = function(key, year, allowUnlocks){
+    if (!itaTacOn()) return _nef.apply(this, arguments);
+    year = year || eraTacticsYear();
+    var offered = eraOfferedFormations(year).map(function(f){ return f.key; });
+    if (key === 'metodo') return offered.indexOf('metodo') >= 0 ? 'metodo' : (offered.indexOf('wm') >= 0 ? 'wm' : defaultFormationForYear(year));
+    if (key === 'sacchi442') return offered.indexOf('sacchi442') >= 0 ? 'sacchi442' : (offered.indexOf('winglesswonders') >= 0 ? 'winglesswonders' : defaultFormationForYear(year));
+    return _nef.apply(this, arguments);
+  };
+
+  var _eht = eraHelpTexts;
+  eraHelpTexts = function(view){
+    if (!itaTacOn() || view !== 'tactics') return _eht.apply(this, arguments);
+    var y = (typeof eraChromeYear === 'function') ? eraChromeYear() : eraTacticsYear();
+    var finish = function(arr){
+      if (itaMgrBritish()) arr = arr.concat(['The shapes you know from home are on the sheet as well, including the ones you grew up with. They are new to the players here, and will take time to learn.']);
+      return arr;
+    };
+    if (y >= 1987) return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. The everyday shape in Serie A is the zona mista, shown as a 4-4-2 sweeper, with a 4-3-3 sweeper and a 1-4-3-2 also in use. Sacchi\'s 4-4-2, with no libero, is a new idea. 3-5-2 is a minority option.',
+      'Defensive and attacking styles are chosen separately. Defensive options include man-marking, pressing, the offside trap, a deep or sitting defence, and zonal marking. Attacking options include pass-and-move, long ball / direct, quick counters and patient possession.',
+      'A study trip still unlocks a system the sheet does not already offer.'
+    ]);
+    if (y >= 1986) return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. The everyday shape in Serie A is the zona mista, shown as a 4-4-2 sweeper, with a 4-3-3 sweeper and a 1-4-3-2 also in use. 3-5-2 is on the sheet as a minority option.',
+      'Defensive and attacking styles are chosen separately. Defensive options include man-marking, pressing, the offside trap, a deep or sitting defence, and zonal marking. Attacking options include pass-and-move, long ball / direct, quick counters and patient possession.',
+      'A study trip still unlocks a system the sheet does not already offer.'
+    ]);
+    if (y >= 1981) return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. The everyday shape in Serie A is the zona mista, shown as a 4-4-2 sweeper, with a 4-3-3 sweeper and a 1-4-3-2 also in use. 3-5-2 is not offered until 1986-87.',
+      'Defensive and attacking styles are chosen separately. Defensive options include man-marking, pressing, the offside trap, a deep or sitting defence, and zonal marking. Attacking options include pass-and-move, long ball / direct, quick counters and patient possession.',
+      'A study trip still unlocks a system the sheet does not already offer.'
+    ]);
+    if (y >= 1966) return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. Catenaccio, a libero behind the markers, is the everyday shape in Italy. 4-4-2 and 4-3-3 are on the sheet as other ideas, not the usual way.',
+      'Styles under a shape are real choices, not decoration. Training and tactics have to point the same way if a passing method is to show on a Sunday.'
+    ]);
+    if (y >= 1959) return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. Catenaccio, a libero behind the markers, is now the leading method in Italy. The sistema is still used, and 4-2-4 is a new shape to try.',
+      'Styles under a shape are real choices, not decoration.'
+    ]);
+    return finish([
+      'Formation and approach both matter on a Saturday; they are not just for show. The sistema is the usual way at the biggest clubs. The Metodo is still in use, and some smaller sides keep the older Pyramid.',
+      'The mezzo sistema, a hybrid with a free full-back, sits inside the sistema, not as a separate shape.'
+    ]);
+  };
+
+  var _eds = eraDefStyleOptions;
+  eraDefStyleOptions = function(year, formation){
+    formation = itaStyleFormation(formation || (tactics && tactics.formation));
+    return _eds.call(this, year, formation);
+  };
+  var _eas = eraAtkStyleOptions;
+  eraAtkStyleOptions = function(year, formation){
+    formation = itaStyleFormation(formation || (tactics && tactics.formation));
+    return _eas.call(this, year, formation);
+  };
+
+  var _mse = migrateStylesToEra;
+  migrateStylesToEra = function(year, formation){
+    if (!itaTacOn()) return _mse.apply(this, arguments);
+    var hadAtk = tactics && tactics.atkStyle;
+    var r = _mse.apply(this, arguments);
+    if (tactics && !hadAtk && tactics.atkStyle === 'longball') tactics.atkStyle = itaDefaultAtk(year);
+    return r;
+  };
+
+  var _cts = clubTacticsStyles;
+  clubTacticsStyles = function(club, year, formation){
+    var st = _cts.apply(this, arguments);
+    if (!itaTacOn() || !st) return st;
+    year = year || (typeof eraTacticsYear === 'function' ? eraTacticsYear() : 1946);
+    if (club === 'AC Milan' && year >= 1987 && year <= 1990){
+      st.formation = 'sacchi442';
+      st.defStyle = 'pressing';
+      st.defStyle2 = 'offsidetrap';
+      st.atkStyle = 'passmove';
+    }
+    return st;
+  };
+
+  var _ulb = updateLineupEraBlurb;
+  updateLineupEraBlurb = function(){
+    var r = _ulb.apply(this, arguments);
+    if (!itaTacOn()) return r;
+    try {
+      var el = document.getElementById('lineup-era-blurb'); if (!el) return r;
+      var f = tactics && tactics.formation;
+      var name = (f === 'wm') ? (itaMgrBritish() ? 'WM / SISTEMA' : 'SISTEMA') : (f === 'metodo') ? 'METODO' : (f === 'catenaccio') ? 'CATENACCIO' : (f === 'sacchi442') ? 'SACCHI\'S 4-4-2' : (f === '442sweeper') ? '4-4-2 SWEEPER' : (f === '433sweeper') ? '4-3-3 SWEEPER' : (f === 'hungary1953') ? 'THE REVIE PLAN' : (f === 'winglesswonders') ? (itaMgrBritish() ? '4-4-2 (THE WINGLESS WONDERS)' : '4-4-2') : null;
+      if (!name) return r;
+      el.textContent = el.textContent.replace(/^(W-M|WM \/ SISTEMA|2-3-5|SWEEPER|4-4-2 \(THE WINGLESS WONDERS\)|4-4-2 SWEEPER|4-4-2|SACCHI'S 4-4-2|THE REVIE PLAN|SISTEMA|METODO|CATENACCIO)/, name);
+    } catch(e){}
+    return r;
+  };
+
+  var _sms = showManagerSetup;
+  showManagerSetup = function(){
+    _sms.apply(this, arguments);
+    if (!itaTacOn()) return;
+    try {
+      var ageEl = document.querySelector('#manager-setup-overlay #mgr-age-input');
+      var ageP = ageEl && (ageEl.closest ? ageEl.closest('p') : ageEl.parentNode);
+      var overlay = document.getElementById('manager-setup-overlay');
+      if (!overlay || !ageP || document.getElementById('mgr-nat-input')) return;
+      var fld = document.createElement('p');
+      fld.className = 'rmo-field';
+      fld.innerHTML = '<label for="mgr-nat-input">Nationality</label><select id="mgr-nat-input">'+
+        '<option value="Italy">Italy</option><option value="England">England</option><option value="Scotland">Scotland</option></select>'+
+        '<span class="sub" style="display:block;margin-top:4px;">If you come from England or Scotland, the shapes you know from home will be on the tactics sheet as well. The players here will take time to learn them.</span>';
+      ageP.parentNode.insertBefore(fld, ageP.nextSibling);
+      var sel = fld.querySelector('#mgr-nat-input');
+      if (manager && (manager.nat === 'England' || manager.nat === 'Scotland' || manager.nat === 'Italy')) sel.value = manager.nat;
+      var go = overlay.querySelector('.rmo-go');
+      if (go) go.addEventListener('click', function(){
+        var nat = sel && sel.value;
+        setTimeout(function(){
+          if (document.getElementById('manager-setup-overlay')) return;
+          if (!itaTacOn() || !manager || !manager.name) return;
+          if (nat === 'England' || nat === 'Scotland') manager.nat = nat;
+          else delete manager.nat;
+          if (typeof playerManagerId === 'number' && playerManagerId && typeof squad !== 'undefined' && squad){
+            var pl = null;
+            for (var i = 0; i < squad.length; i++){ if (squad[i] && squad[i].id === playerManagerId){ pl = squad[i]; break; } }
+            if (pl) pl.nation = (nat === 'England' || nat === 'Scotland' || nat === 'Italy') ? nat : 'Italy';
+          }
+        }, 0);
+      });
+    } catch(e){}
+  };
+
+  var _als = applyLoadedState;
+  applyLoadedState = function(){
+    var r = _als.apply(this, arguments);
+    try {
+      if (typeof manager === 'object' && manager && manager.nat && !itaTacOn()) delete manager.nat;
+    } catch(e){}
+    return r;
+  };
+
+  /* ===== Wording fixes (Chris [pt572u], 8 Dec 2026) =====
+     1 Revie Plan keeps FA Cup. 2 Italian sistema copy. 3 no learning note on an everyday zona mista.
+     4 capitals: WM, WM / sistema, Metodo, Italian reading, two banks of four. 5 Sacchi's 4-4-2 on one line. */
+  function itaNocase(el){ if (el && el.setAttribute && el.getAttribute('data-nocase') !== '1') el.setAttribute('data-nocase', '1'); }
+  function itaNosco(el){ if (el && el.setAttribute && el.getAttribute('data-nosco') !== '1') el.setAttribute('data-nosco', '1'); }
+  function itaIsRevieCupText(s){ return typeof s === 'string' && /Manchester City/.test(s) && /1956/.test(s) && /(FA Cup|Coppa Italia)/i.test(s); }
+  function itaWalkText(root, fn){
+    if (!root || typeof document === 'undefined' || typeof NodeFilter === 'undefined') return;
+    if (root.nodeType === 3){ fn(root); return; }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) fn(n);
+  }
+  /* 1: the Italy cup rewrite (FA Cup -> Coppa Italia) leaves English-tactic history alone. */
+  if (typeof scoTxt === 'function'){
+    var _sct = scoTxt;
+    scoTxt = function(s){
+      var r = _sct.apply(this, arguments);
+      if (itaTacOn() && itaIsRevieCupText(s) && typeof r === 'string') r = r.replace(/Coppa Italia/gi, function(m){ return m === m.toUpperCase() ? 'FA CUP' : 'FA Cup'; });
+      return r;
+    };
+  }
+  function itaMarkRevieCup(root){
+    itaWalkText(root, function(n){
+      if (itaIsRevieCupText(n.nodeValue) && n.parentNode){ itaNosco(n.parentNode); if (/Coppa Italia/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Coppa Italia/gi, 'FA Cup'); }
+    });
+  }
+
+  /* 4: capitals the sentence-case layer gets wrong, inside Italian tactics UI only. */
+  var ITA_CASE_FIXES = [
+    [/\bwm\b/g, 'WM'], [/\bWm\b/g, 'WM'],
+    [/Italian Reading/g, 'Italian reading'],
+    [/\bgrande Torino/g, 'Grande Torino'],
+    [/two Banks of four/g, 'two banks of four'],
+    [/\bWorld Cup Winners\b/g, 'World Cup winners'],
+    [/\ba Libero\b/g, 'a libero'], [/\bno Libero\b/g, 'no libero'],
+    [/\bThe Revie plan\b/g, 'The Revie Plan']
+  ];
+  function itaCaseFixText(s){
+    for (var i = 0; i < ITA_CASE_FIXES.length; i++) s = s.replace(ITA_CASE_FIXES[i][0], ITA_CASE_FIXES[i][1]);
+    return s;
+  }
+  var ITA_TEXT_ROOTS = ['#formation-intro', '#formation-options', '#unlocked-formations', '#ita-mezzo-note', '#rl-form-picker',
+    '#tactics-note', '#style-options', '#prematch-panel-lineup', '#lineup-era-blurb'];
+  function itaFixCapitals(root){
+    var roots = [];
+    if (root) roots.push(root);
+    else ITA_TEXT_ROOTS.forEach(function(sel){ var e = document.querySelector(sel); if (e) roots.push(e); });
+    roots.forEach(function(r){
+      if (r.id === 'formation-intro' || r.id === 'ita-mezzo-note') itaNocase(r);
+      itaWalkText(r, function(n){
+        var v = n.nodeValue; if (!v || !/[A-Za-z]/.test(v)) return;
+        var nv = itaCaseFixText(v);
+        if (nv !== v){ if (n.parentNode) itaNocase(n.parentNode); n.nodeValue = nv; }
+      });
+    });
+  }
+
+  /* Picker: shape column written by key, known-for column protected from the cup rewrite, Sacchi on one line. */
+  function itaPickerShapeName(key){
+    if (key === 'metodo') return 'Metodo';
+    if (key === 'wm') return itaMgrBritish() ? 'WM / sistema' : 'Sistema';
+    if (key === 'hungary1953') return 'The Revie Plan';
+    if (key === 'sacchi442') return "Sacchi's 4-4-2";
+    if (key === '235') return '2-3-5 Pyramid';
+    var cat = itaTacCat(key);
+    if (cat && cat.short) return cat.short;
+    return null;
+  }
+  function itaFixPicker(){
+    var el = document.getElementById('rl-form-picker'); if (!el) return;
+    var cur = (typeof tactics === 'object' && tactics) ? tactics.formation : null;
+    Array.prototype.forEach.call(el.querySelectorAll('tr'), function(tr){
+      if (tr.classList.contains('rl-fp-h') || !tr.cells || tr.cells.length < 2) return;
+      var b = tr.querySelector('[data-rlform]');
+      var key = b ? b.getAttribute('data-rlform') : (tr.classList.contains('on') ? cur : null);
+      var shape = tr.cells[0], known = tr.cells[1];
+      itaNocase(shape); itaNocase(known);
+      if (key){
+        var nm = itaPickerShapeName(key);
+        if (nm && shape.textContent !== nm) shape.textContent = nm;
+        if (key === 'sacchi442') shape.style.whiteSpace = 'nowrap';
+      }
+      if (/Manchester City/.test(known.textContent) && /1956/.test(known.textContent)){
+        itaNosco(known);
+        if (/Coppa Italia/i.test(known.textContent)) known.textContent = known.textContent.replace(/Coppa Italia/gi, 'FA Cup');
+      }
+    });
+  }
+  function itaPickerCss(){
+    if (document.getElementById('ita-tac-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ita-tac-css';
+    st.textContent = '#rl-form-picker td.ita-nowrap{white-space:nowrap}';
+    document.head.appendChild(st);
+  }
+
+  /* 2: Italian sistema copy for an Italian manager. The WM / Arsenal copy stays for a British manager's WM. */
+  var ITA_SISTEMA_NOTE = 'The sistema is the Italian name for Chapman\'s WM, and Grande Torino made it the shape of the best Italian side of the late 1940s.';
+  var ITA_SISTEMA_STYLES = {
+    arsenal: {label:'One winger cutting inside: compact and disciplined',
+      desc:'A tight defensive shape built round the stopper centre-half, breaking forward at pace, with one winger holding the touchline to cross and the other cutting inside onto his stronger foot to shoot.'},
+    traditional: {label:'Both wingers wide: the stopper, but both wingers stay out wide',
+      desc:'The defensive stopper principle, a centre-half marking their man, with both wingers kept to the old-fashioned touchline job of reaching the line and crossing, and no cutting inside.'}
+  };
+  function itaItalianSistema(){ return itaTacOn() && !itaMgrBritish() && typeof tactics === 'object' && tactics && tactics.formation === 'wm'; }
+  function itaFixSistemaStyles(){
+    if (!itaItalianSistema()) return;
+    var box = document.getElementById('style-options'); if (!box) return;
+    ['arsenal', 'traditional'].forEach(function(k){
+      var inp = box.querySelector('input[name="style"][value="' + k + '"]');
+      if (!inp) return;
+      var lab = inp.parentNode, p = lab.parentNode;
+      var txt = null;
+      for (var n = lab.lastChild; n; n = n.previousSibling){ if (n.nodeType === 3 && n.nodeValue.trim()){ txt = n; break; } }
+      if (txt && txt.nodeValue.trim() !== ' ' + ITA_SISTEMA_STYLES[k].label){ itaNocase(lab); txt.nodeValue = ' ' + ITA_SISTEMA_STYLES[k].label; }
+      var d = p && p.querySelector('span.sub');
+      if (d && d.textContent !== ITA_SISTEMA_STYLES[k].desc){ itaNocase(d); d.textContent = ITA_SISTEMA_STYLES[k].desc; }
+    });
+  }
+
+  /* 3: an everyday Italian shape (the zona mista 4-4-2 sweeper from 1981, catenaccio 1959-80) is not a foreign system
+     and is not being learned. Sacchi's 4-4-2 and British shapes keep their learning line. */
+  function itaEverydayZona(key){
+    var year = (typeof eraTacticsYear === 'function') ? eraTacticsYear() : 1946;
+    return year >= 1981 && (key === '442sweeper' || key === '433sweeper' || key === '1432') && itaEverydayShape(key);
+  }
+  function itaEverydayShape(key){
+    if (!key) return false;
+    try { return typeof formationIsEveryday === 'function' && formationIsEveryday(key); } catch(e){ return false; }
+  }
+  var ITA_FOREIGN_RE = /A foreign system, learned on the study trip\..*?technical players\.\s*/;
+  var ITA_LEARN_RE = /^[^:]{1,40}: \d+ of \d+ match(?:es)? to learn it[^.]*\.(?:\s*The side knows it now\.)?\s*/;
+  function itaFixTacticsNote(){
+    var note = document.getElementById('tactics-note'); if (!note || !tactics) return;
+    var f = tactics.formation, year = (typeof eraTacticsYear === 'function') ? eraTacticsYear() : 1946;
+    var ps = note.querySelectorAll('p');
+    if (itaItalianSistema() && ps.length){
+      var first = ps[0];
+      var t0 = first.textContent;
+      var rep = t0.replace(/^Switching to the WM system\s*:[^.]*\.\s*/i, ITA_SISTEMA_NOTE + ' ');
+      if (rep !== t0){ itaNocase(first); first.textContent = rep; }
+      /* the chosen style's description follows in the same paragraph */
+      var st = tactics.style, sd = ITA_SISTEMA_STYLES[st];
+      if (sd){
+        var opts = (typeof styleOptions === 'object' && styleOptions.wm) ? styleOptions.wm : [];
+        var orig = opts.filter(function(o){ return o.key === st; })[0];
+        void orig;
+        first.textContent = first.textContent.replace(/Chapman['\u2019]s own Highbury version[\s\S]*?it won plenty\./, sd.desc)
+          .replace(/The defensive stopper principle without Arsenal['\u2019]s polish[\s\S]*?not a documented club system\./, ITA_SISTEMA_STYLES.traditional.desc);
+      }
+    }
+    if (itaEverydayZona(f)){
+      Array.prototype.forEach.call(note.querySelectorAll('p'), function(p){
+        var t = p.textContent, nt = t;
+        if (ITA_FOREIGN_RE.test(nt)){
+          var nm = formationName(f);
+          var lead = nm.charAt(0).toUpperCase() + nm.slice(1);
+          if (!/^the /i.test(nm)) lead = 'The ' + nm;
+          nt = nt.replace(ITA_FOREIGN_RE, lead + ' is the usual way to play now, and the side knows it. ');
+        }
+        if (ITA_LEARN_RE.test(nt)) nt = nt.replace(ITA_LEARN_RE, '');
+        if (nt !== t){
+          itaNocase(p);
+          if (!nt.trim()) p.parentNode.removeChild(p); else p.textContent = nt;
+        }
+      });
+    } else if (f === 'sacchi442'){
+      Array.prototype.forEach.call(note.querySelectorAll('p'), function(p){
+        var t = p.textContent;
+        if (ITA_FOREIGN_RE.test(t)){ itaNocase(p); p.textContent = t.replace(ITA_FOREIGN_RE, "Sacchi's 4-4-2 is a new idea, not the everyday shape: it costs the side while they learn it. "); }
+      });
+    }
+    void year;
+  }
+
+  function itaWordPolish(){
+    if (!itaTacOn()) return;
+    try { itaPickerCss(); } catch(e){}
+    try { itaFixPicker(); } catch(e){}
+    try { itaFixSistemaStyles(); } catch(e){}
+    try { itaFixTacticsNote(); } catch(e){}
+    try { itaMarkRevieCup(document.body); } catch(e){}
+    try { itaFixCapitals(); } catch(e){}
+  }
+
+  if (typeof styleTacticsNote === 'function'){
+    var _stn = styleTacticsNote;
+    styleTacticsNote = function(){
+      var r = _stn.apply(this, arguments);
+      try { if (itaTacOn()){ itaFixTacticsNote(); itaFixCapitals(document.getElementById('tactics-note')); } } catch(e){}
+      return r;
+    };
+  }
+  if (typeof renderStyleOptions === 'function'){
+    var _rso = renderStyleOptions;
+    renderStyleOptions = function(){
+      var r = _rso.apply(this, arguments);
+      try { if (itaTacOn()){ itaFixSistemaStyles(); itaFixCapitals(document.getElementById('style-options')); } } catch(e){}
+      return r;
+    };
+  }
+  if (typeof preMatchPanelHtml === 'function'){
+    var _pmp = preMatchPanelHtml;
+    preMatchPanelHtml = function(){
+      var h = _pmp.apply(this, arguments);
+      if (!itaTacOn() || typeof h !== 'string') return h;
+      if (!itaMgrBritish()){
+        h = h.replace(/The WM asks a little more of men used to the pyramid(?:, but done the Arsenal way it pays it back)?\./g, 'The sistema is the usual way at the biggest clubs.');
+      }
+      return h;
+    };
+  }
+  /* picker and sheet: run after the existing Italian wrappers */
+  var _rlp2 = rlRenderFormPicker;
+  rlRenderFormPicker = function(){
+    var r = _rlp2.apply(this, arguments);
+    try { if (itaTacOn()){ itaPickerCss(); itaFixPicker(); itaFixCapitals(document.getElementById('rl-form-picker')); } } catch(e){}
+    return r;
+  };
+  var _rfs2 = renderFormationSheet;
+  renderFormationSheet = function(){
+    var r = _rfs2.apply(this, arguments);
+    try { itaWordPolish(); } catch(e){}
+    return r;
+  };
+  if (typeof scoDomFilter === 'function'){
+    var _sdf = scoDomFilter;
+    scoDomFilter = function(root){
+      try { if (itaTacOn()) itaMarkRevieCup(root && root.nodeType === 1 ? root : document.body); } catch(e){}
+      var r = _sdf.apply(this, arguments);
+      try { if (itaTacOn()){ itaMarkRevieCup(document.body); itaWordPolish(); } } catch(e){}
+      return r;
+    };
+  }
+
+
+  /* ===== Liedholm / Sacchi coach catch-up (8 Dec 2026) =====
+     The Italian history cursor (itaHistCur) is set to "today" the first time it is used, and the season
+     rollover rebuilds rivals from the era's opening coaches. If the cursor is still unset at that point
+     (or an older save starts its cursor at today), coach changes dated before today were never applied,
+     so the 1987-88 pre-match still named Nils Liedholm at AC Milan instead of Arrigo Sacchi.
+     Coach rows are re-applied silently (no news) on every week render and when a save is loaded, along the
+     existing chain and only while the club still has the coach the change replaced, so the sim's own
+     sackings stand. Transfers, debuts and news are not touched. Italy only. */
+  function itaCoachCatchUp(){
+    if (!itaTacOn()) return;
+    if (typeof itaHistData !== 'function' || typeof itaHistCoach !== 'function' || typeof isoOf !== 'function') return;
+    var H = itaHistData(typeof itaHistEra === 'function' ? itaHistEra() : null);
+    if (!H || !H.g || !H.g.length) return;
+    var today = isoOf(currentDate);
+    H.g.forEach(function(r){ if (r[0] <= today) itaHistCoach(r, false); });
+    H.g.forEach(function(r){ if (r[0] <= today) itaBgCoach(r); });
+  }
+  /* A club that has dropped into a background division (Serie B) is no longer in rivals, so neither the history
+     tick nor the catch-up above reaches it, and its background record keeps the era's opening coach (AC Milan in
+     Serie B still showed Nils Liedholm in 1988-89). Apply the due coach rows to the background division records
+     too, silently, and only while the record still has the coach the change replaced, so later changes stand. */
+  function itaBgCoach(r){
+    var club = r[1], from = r[2], to = r[3];
+    if ((rivals || []).some(function(q){ return q && q.n === club; })) return;
+    ['D1', 'D2', '3S', '3N'].forEach(function(k){
+      try {
+        var dv = (typeof aiBgDivFor === 'function') ? aiBgDivFor(k) : null;
+        ((dv && dv.clubs) || []).forEach(function(c){ if (c && typeof c === 'object' && c.n === club && c.mgr === from) c.mgr = to; });
+      } catch(e){}
+    });
+  }
+  if (typeof renderWeek === 'function'){
+    var _rwk = renderWeek;
+    renderWeek = function(){
+      try { itaCoachCatchUp(); } catch(e){}
+      return _rwk.apply(this, arguments);
+    };
+  }
+  if (typeof applyLoadedState === 'function'){
+    var _als2 = applyLoadedState;
+    applyLoadedState = function(){
+      var r = _als2.apply(this, arguments);
+      try { itaCoachCatchUp(); } catch(e){}
+      return r;
+    };
+  }
+
+
+  /* ===== 1986I goals: AI tactical plans keep the live-v545 club shapes (8 Dec 2026) =====
+     The Italian adoption table changes which shape each AI club is recorded as playing. Computer-versus-computer
+     matches do not use the shape itself, but the AI tactical plans do: rmWrAiKeys hashes the club and its shape
+     to pick plans, and v427OppFacts reads the opponent's shape. So the Italian shares re-rolled AI plans, and in
+     1986I that cut goals by about 0.06. The plan said background Italian results stay on ability, styles and
+     plans. So inside the AI-versus-AI plan step only, clubFormation answers with the shape the club had in live
+     v545 (the original clubFormation run with the original shares, offered list, defaults and clamps, all kept
+     in ITA_TAC_ORIGSRC). No plan values change, and reports, the division summary and live matches keep the
+     Italian shapes. Italy only. */
+  function itaLiveClubFormation(club, t){
+    var O = (typeof ITA_TAC_ORIGSRC === 'object' && ITA_TAC_ORIGSRC) ? ITA_TAC_ORIGSRC : null;
+    if (!O || typeof O.clubFormation !== 'function') return clubFormation.apply(null, arguments);
+    var names = ['formationShares', 'eraOfferedFormations', 'defaultFormationForYear', 'formationIsEveryday', 'nearestEraFormation'];
+    var saved = {};
+    names.forEach(function(n){ try { saved[n] = window[n]; if (typeof O[n] === 'function') window[n] = O[n]; } catch(e){} });
+    try { return (t === undefined) ? O.clubFormation.call(null, club) : O.clubFormation.call(null, club, t); }
+    finally { names.forEach(function(n){ try { window[n] = saved[n]; } catch(e){} }); }
+  }
+  if (typeof v439AiPlanSide === 'function'){
+    var _v439 = v439AiPlanSide;
+    v439AiPlanSide = function(){
+      if (!itaTacOn()) return _v439.apply(this, arguments);
+      var cf = clubFormation;
+      clubFormation = function(club, t){
+        if (club && club === ourClubName) return cf.apply(this, arguments);
+        return itaLiveClubFormation(club, t);
+      };
+      try { return _v439.apply(this, arguments); }
+      finally { clubFormation = cf; }
+    };
+  }
+
+})();
+
+["eraOfferedFormations", "defaultFormationForYear", "formationIsEveryday", "formationShares", "formationNovelty", "clubFormation", "formationName", "formationSheetLabel", "defaultStyleForYear", "defaultAtkStyleForYear", "rmParDefaultAtk", "continentalEraFactor", "systemStatusLine", "formationIntroCopy", "rmScFormIntro", "tripOfferedInSeason", "onFormationPicked", "renderFormationSheet", "rlRenderFormPicker", "divisionShapesLine", "eraPitchShapeKey", "rmWrShapeOf", "progShapeOfKey", "nearestEraFormation", "eraHelpTexts", "eraDefStyleOptions", "eraAtkStyleOptions", "clubTacticsStyles", "updateLineupEraBlurb", "migrateStylesToEra", "showManagerSetup", "applyLoadedState", "styleTacticsNote", "renderStyleOptions", "preMatchPanelHtml", "scoTxt", "scoDomFilter", "renderWeek", "v439AiPlanSide"].forEach(function(n){ try { var o = ITA_TAC_ORIGSRC[n], f = window[n]; if (o && f && f !== o) f.toString = function(){ return o.toString(); }; } catch(e){} });
+
+var RETROMATCH_VERSION = 'v546'; /* v546 : Italian tactics throughout the eras (option a) */ /* v545 : start screens keep their own words; one suspension rule per country, and a pending ban leaves him in the side; the player-card header names its own country; Italian and Spanish summer moves are spread over the real window; NASL wages follow reported star contracts, and Warner Communications (and Madison Square Garden at the Diplomats from 1980) cover losses. No match-engine change. */ /* v544 : Spain 1981-82 opens as a start : the real Primera and Segunda clubs, squads, coaches, grounds and fixture list, pesetas at the year's rate, the Copa del Rey with its real draw and dates, and the season's moves, youth debuts and coach changes. Data, cup page routing and picker only, no match-engine change. */ /* v543 : NASL 1976 onward inside the 1975 save (dev) */ /* v539 : Italy 1970-71 and 1975-76 open as starts : real Serie A and Serie B clubs, squads, dates of birth, coaches, crowds and fixture lists, with each era's history of moves, youth debuts and coach changes. Data and picker only, no match-engine change. */ /* v538 : Italy opens in 1946-47, 1950-51, 1959-60 and 1966-67: real dates of birth and playing roles from each player's it.wikipedia article, the real Serie A and Serie B fixture lists on their real days, every listed squad real (no generated players), and the clubs outside Serie B kept to those whose real squad for the season is known. */ /* v506 : RET-22 follow-up: club names by era (A.C. Torino before 1977, C.F. Barcelona to 1973, Atletico de Bilbao to 1971, Real Gijon to 1969, Borussia Muenchen-Gladbach in 1959-60, A.C. Milan then Milan A.C. from 1962), Milan and Internazionale in Italian saves, Bayern and 1860 Muenchen in West German saves, Scottish contract and tactics wording, no doubled cup name in commentary, no League Cup page abroad */ /* v503 : Italy 1986-87 playable : the real Serie A (16) and Serie B (20) with clubs, grounds, crowds, opening coaches and squads, the real fixture list, the Coppa Italia 1986-87 in its real format, the 1986 totonero points and bans, the 1984-87 block on signings from abroad (promoted clubs excepted), three foreigners from 1988-89, and the Italian history 1986-92 (moves, coaches, youth debuts, news). Data and rules only, no match-engine change. v502 : /* v502 : Spanish and West German youth wording (the cantera and the juveniles; the Jugend, the A-Jugend and the Amateure) and League Table tabs outside England : no English Third/Fourth Division tabs in Scottish, Italian, Spanish or West German saves, levels the save does not simulate get no tab, the rest carry the save's own names (Serie A/B, Division A/B/One/Two, Premier/First/Second, Primera/Segunda Grupo I/II, Oberliga/Amateurliga/II. Division, Bundesliga/Regionalliga), our league first then top down. Loading or starting an English save after a foreign one in the same tab puts the English names back (no Serie A/B tabs in an English save). Display only, no engine change */ /* v501 : the Coppa Italia 1967-68 to 1980-81 in its real formats (groups of four and five, two-legged rounds, final groups and Finals, the real draw and dates). Competition rules and data only, no match-engine change */ /* v500 : First Team Squad columns in every era (whole-number age, nationality, reputation as stars, form, morale and contract in the right columns; a 1970-71 or earlier save loaded after an 80s one no longer leaves the eight-column header over five-cell rows). Display only, no match-engine change */ /* v499 : Italian, Spanish and West German saves without English or Scottish carryovers (scouting regions, contacts and the hire list by country, native staff names, training, tactics, coaching-course, contract, honours and club-name copy), Scottish scouting by Scottish patch; old saves repaired on load. Copy, names and data only, no match-engine change */ /* v498 : the Coppa Italia 1958-59 to 1966-67 as it was (Serie A and B, one-match knock-out ties, real draw, dates and Final grounds, replays to 1959-60, penalties from 1960-61). Competition rules and data only, no match-engine change */ /* v497 : Italian history in every era (1946, 1950, 1959, 1966, 1981 starts) : real coach changes, dated transfers, youth debuts, national news and Superga from it.wikipedia; pre-1966 foreign-player rules. Data, news and registration rules only, no match-engine change */ /* v496 : era parity round 6b : a manager can go and watch the next opponent from 1946 (shape, danger man, form; Plans from 1966), Jimmy Murphy at Manchester United from 1946, zonal marking for Italian sides from 1981 with Italian copy (840-game check in range) */ /* v495 : Italy quick fixes : source notes off three Italian player names, Italy's closed borders 1965-80 (no players from foreign leagues), Italian youth wording (youth sector, Primavera from 1962-63). Data, copy and registration rules, no match-engine change */ /* v494 : era parity round 6a : Italian, West German and Spanish pre-season friendlies against their own lower sides or a touring club, West German and Spanish reserves (the Amateure, the filial clubs), fourth-wall lines rewritten in-world. Copy and data only, no match-engine change */ /* v493 : era-correct division names in every season (Third Division (South)/(North) only before 1958; board targets, job-move labels and certainty lines use the live name for England, Scotland and Italy; a saved board target is repaired on load). Display only, no match-engine change */ /* v492 : era parity round 5 : defensive and attacking styles in every era, beside the shape's style of play before 1966, computer styles from 1946 (840-game check in range) */ /* v491 : era parity round 4 : a set-pieces week from 1966 (a practice-match week at half the effect before that), the Next Lot week from 1966, computer training weeks from 1946 (840-game check in range) */ /* v490 : era parity round 3 : corner and free-kick takers, and the left-out word, in every era (human side only; 840-game check identical) */ /* v489 : era parity round 2 : Italian style and training copy, an Italian sample week, Scottish and Italian reserve competitions by era (copy and data, no match-engine change) */ /* v488 : era parity round 1 : form chips, captain and form guide, freshness, the Next Lot card, the tactics pitch, the Plans box and the clash box in every era; era sample midweeks; no telex tray before 1981 (display only, no match-engine change) */ /* v487 : Italy 1981-82 : the real Serie A and Serie B fixture lists (RSSSF, it.wikipedia), the Totonero bans (Paolo Rossi out until the end of April 1982, Cacciatori, Manfredonia and Giordano all season) with the four rated on their last unbanned season (1979-80 Serie A games by the build rule, an Italy international counted at the top rank : Rossi, Giordano and Manfredonia 4, Cacciatori 3) instead of a zero-games 1, Roberto Bacchin at Udinese only, Mauro Ioriatti spelt as registered, and 9 more dates of birth. */ /* v486 : once a penalty is awarded, the commentary stays on that spot-kick until it is taken (no throw-ins, other attacks, crowd or weather filler between the award and the kick); the run-up, protests and a booking of the offender may still be told, and the allocated taker takes it unless he is off the pitch. Display only, no match-engine change.   watch reports and the 1980s next-lot card now name the opposition's actual Plans (and, from 1981, their defensive and attacking styles) from the same source the match uses; a 1966 manager's look catches the most obvious one or two, a later or better scout catches more, and a weaker scout may miss one but never invents one. No match-engine change.  v484 : Italy 1981-82 audit follow-up: 816 of 827 real dates of birth (Transfermarkt 81/82 squads fill most of the it.wikipedia gaps), and real colours for Avellino, Ascoli, Cesena, Perugia, Pescara, Lecce, Rimini and Cavese from it.wikipedia. */ /* v483 : real dates of birth for Italy 1981-82 (737 of 827 Serie A/B players; ages as of 16 Aug 1981, e.g. Franco Baresi 21, Bergomi 17), Italian names without wiki numerals, and dates of birth for nine foreign signings in England and Scotland (Borota and Jesper Olsen ages corrected). v482 : v482 : opposition watching from 1966 (the manager can go and see the next opponents) and a full-time scout who can be sent to watch them from 1970, with report detail scaling by era and by the scout's standing; the existing transfer-scouting network and danger-man training week are unchanged, and there is no match-engine change.  v481 : sourced 1966-67 Scottish ground capacities (Hampden 135,000, Celtic and Rangers 80,000, Motherwell 35,000, Hearts 49,000, Partick Thistle over 40,000 from Inglis and contemporary records, each with capSrc); the other 32 clubs keep the v317 estimate, marked estimated; 1970 inherits via reuse; 1975 and 1981 Inglis/Rothmans rows unchanged.  v480 : open 1946-47 through 1975-76 in the era picker for England and Scotland; Italy stays available in 1981-82; Spain stays closed.  v479 : real Scottish League Cup sections, official match dates, and knockout pairings (winner-of-section, including the supplementary tie) for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71 and 1975-76, transcribed from the fitbastats season-page cache. 1981-82 official dates and the 1986-87 Skol Cup path are unchanged. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v478 : sourced Scottish ground capacities for 1975-76 from Rothmans Football Yearbook 1975-76 (clear OCR figures) with existing 1975 Inglis Safety Act figures preferred where they conflict; 1970-71 Rothmans has no Capacity field so only contemporaneous Inglis figures that honestly apply in 1970 (Motherwell 35,000, Hampden 135,000) are used, and the rest keep the 1966 copy; Forfar Athletic and Albion Rovers 1981/86 take their genuine Rothmans 10,000 with a source line; Hamilton Academical and Cowdenbeath stay unsourced. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v477 : official English League Cup round dates for 1966-67, 1970-71 and 1975-76, taken from the Wikipedia Football League Cup season pages (the main midweek of each round, same method as the 1986-87 dates). The League Cup did not exist before 1960-61, so earlier closed seasons are unchanged. Existing 1981-82 and 1986-87 dates are unchanged. The era picker still offers only 1981-82 and 1986-87.  v476 : Scottish League home shirts for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71, 1975-76, 1981-82 and 1986-87, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. Existing 1981 and 1986 shirts are unchanged. The era picker still offers only 1981-82 and 1986-87.  v475 : English League home shirts for 1946-47, 1950-51, 1959-60 and 1966-67, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1970, 1975, 1981 and 1986 shirts are unchanged.  v474 : English League home shirts for 1970-71 and 1975-76, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1981 and 1986 shirts are unchanged.  v473 : staged single-box commentary for the closed English and Scottish eras (1946-1975): the same pop-up path as 1981, hooked to the era banks already in the file, no substitute lines before the real change in the law (England 1965-66, Scotland 1966-67), and era vocabulary (the W-M and the pyramid, centre-half, centre-forward; no 4-4-2 talk before it belongs). 1981 and 1986 wording and the goal-roll stream are unchanged.  v471 : Italy 1981-82 playable : Serie A (16) and Serie B (20) with the real clubs, grounds, opening coaches, squads from the 1981-82 club-season pages with sided positions, one foreigner per Serie A club (none in Serie B), five on the bench and two substitutions, Serie A average crowds; the 1981-82 Coppa Italia as it was (seven groups of five from 23 August, the holders Roma in at the quarter-finals, two-legged ties to a two-legged final, away goals, extra time, penalties); Serie C1 1981-82 as the pool. v470 : /* v470 : real Scottish squads 1970-71 and 1975-76 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; unsourced real Forward -> Striker (4-4-2 era); generated men kept only where no source names a player v469 : v469 : 1981 and 1986 Scottish grounds use sourced capacities (Rothmans Football Yearbook 1981-82, and Inglis where that is the better figure); Scottish 1981 and 1986 positions, and a conservative English scan, come from Neil Brown and the named sources (Pat Bonner is a goalkeeper, Kenny Dalglish a striker); Scottish pre-season friendlies are mostly other Scottish league clubs; clicking a club in the League Table opens its squad in every country. */ /* v468 : two compatible defensive styles can be picked together (pressing and the offside trap, man-marking and pressing, man-marking and the offside trap, and a few others; incompatible pairs are blocked). Their combined effect is not simply added. Post-match talks depend on the result, the margin, home or away, the opposition, and the run of play, from praise to a proper bollocking, with era-voiced reactions. European away ties have a made-up referee from a neutral country, in the era style. v467 : formation and training familiarity -- a new game starts the era's usual shape fully learned (old saves that already have a map are left as they are), similar shapes share some of that familiarity, Plans are kept per shape, the Tactics note no longer talks as if a known shape is being learned from scratch, and weeks of a training method are kept (with a slow fade) so switching away and back does not forget them; plus  real Scottish squads 1966-67 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 228->315 of 355, D2 105->128 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v465 : v465 : Milk Cup / League Cup two-legged ties: extra time (and the era's tie-breaker) are played in the live match, never resimulated afterwards; 1981-82 goes to extra time, then away goals, then penalties; the news, Vidiprinter and bonuses follow that result and use the era name (Milk Cup in 1981-82). v464 : real Scottish squads 1959-60 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 226->378 of 391, D2 99->163 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v463 : v463 : real Scottish squads 1949-50 from match line-ups (fitbastats, club archives) with shirt-number positions; D1 real 198->359 of 364, D2 77->157 of 296; generated men kept only where no source names a player v462 : v462 : the 1986-87 Skol Cup as the real straight knock-out -- first round 12-13 August, second 19-20 August, third 26-27 August, quarter-finals 2-3 September, semi-finals 23 and 24 September at Hampden, final Sunday 26 October 1986 at Hampden; one match a tie, extra time and penalties, no replays; each tie on the Vidiprinter once, on its own date. v461 : real Scottish squads 1946-47 from match line-ups (fitbastats, club archives; phase3/sq/1946/squads.tsv), shirt-number positions, generated men kept only where no source names a player. v460 : v460 : commentary -- one story per move (the man who hits the long ball is not the winger a moment later), a corner announced once with its taker named, and a header that goes off target is a header from a delivery or none. v459 : money and crowds -- Divisions Three and Four of the 1981 price list, Rothmans 1981-82 seat figures, wages no longer clipped to £100 a man after 1961, the rest of a big club's running costs from 1981, and the real 1981-82 Scottish League Cup knock-out nights. v455 : centre-halves are rare in open-play attacks in the commentary (kept for set pieces and defending), display only; and the allocated corner taker names every corner for his side while he is on the pitch : the corners won from shots and saves and the log-only corners (both picked a random man before) now use him, the computer side keeps one taker. v454 : headers only finish a cross, corner or free-kick (a worked ground move ends in a shot, volley or placed finish, display only); the corner taker is one chosen man while he is on the pitch; VAT (15% from 1979) comes off every gate. v453 : real admission prices per club from 1981-82 (the 1981 newspaper list of the 92 clubs where its figures are published; Manchester United from red11.org), the gate split between seats and terrace by the ground's own seat figure, later seasons scaled by the documented rise; Scotland, the closed eras and unsourced clubs keep the calibrated figure. v452 :  /* v452 : (G) about one goal in ten in the 1980s is told as a follow-up (parry, rebound), scorer and score unchanged, display only; (H) the out-of-position cost is graded by how far a man is from his own position (next door little, a line away more, across the pitch or in goal most), moved by his own attributes, average kept at the old flat charge, the grade shown on the lineup screen and pitch. v451 :  /* v451 : (A) the rest of our division plays its REAL fixtures on their real dates in 1981-82 and 1986-87 (and Scotland where sourced), no pre-season catch-ups in pattern seasons, so the table, the rivals note and the fixture list agree; (B) the club office gate figure is labelled as our share (after the 4% levy and visitors' 20%) with the gross beside it, and the press line's Attendance is the crowd, not last week's gate money; (C) the open-play assisted-goal pool no longer holds a free-kick line, so an open-play move never ends 'floats the free-kick in'; (D) the Full commentary is written from the pop-up itself, so it is the exact record of what was shown, simmed or watched; (E) most open-play moves now build through two or three named passes of the same side, in the pop-up and the log; (F) the defender who deals with an attack is on the side it comes down (left attack -> right-back or centre-half, central -> centre-half or sweeper, far post -> far full-back); (I) the live board reads home first, as the scoreboard, and AROUND THE GROUNDS is a looping ticker. */ /* v450 : (1) multi-part surnames are shortened whole in every name-shortening path (Van den Hauwe, St John, De Sisti, Di Stefano), the particle matched in any case. (2) 1975-76 England sides with one goalkeeper get the real second keeper from 11v11's 1975-76 player lists (phase3/m9/keepers.tsv); Stoke City stays at one (11v11 lists only Shilton, and John Farmer left in summer 1975). No change to move lengths. */ /* v449 : Chris-approved batch (20 Nov 11:29). (1) 1986-87 draws : a late-game draw hold on the 1986 calibration row only (from 75', level score x0.965 both sides, one goal down x1.035 for the trailing side), 1981-82 and earlier unchanged. (2) the 12 1981-82 grounds with no capacity filled from the Rothmans Football Yearbook 1981-82 (phase3/m8/caps81.tsv). (3) squad pads : the v412 build minimum lowered to GK 2 / DEF 4 / MID 4 / FWD 4, 16 players, and the generated pads it no longer needs dropped from England 1970-71 and 1975-76 (1966-67 pads are all still needed at 16). (4)-(6) 1980s pop-up commentary, display only : a pre-match welcome, multi-pass build-ups, a few error-led chances. */ /* v448 : tactics engine batch (approved). 1980s sweeper shapes are a defensive option rather than a points loss (an ordinary eleven x0.92 for, x0.96 against; real tacklers at full strength about level with a learned 4-4-2; behind x0.92, was x0.74). Shut up shop 0.72 for, 0.74 against (was 0.68) so it trades goals about evenly. The late press tires on outfield stamina only, graded from 13 (was keeper included, all or nothing). A sweeper on its own now cuts a man in the hole to 70% as intended. Ross Jenkins 6ft 4in. */ /* v447 : Phase 3 mini-phase 7 (closed-era gaps, ground capacities). The 24 English 1970-71 / 1975-76 grounds that had no capacity (12 each) now carry the figure from that season's Rothmans Football Yearbook (1970-71 and 1975-76 editions, scanned on the Internet Archive; phase3/m7/caps.tsv). Rows carry until:1980 so the playable 1981-82 / 1986-87 seasons are unchanged. 1950/1959/1966 gaps left: no open per-season source found. Data plus a one-line until check in groundCapLookup : no engine or commentary change. */ /* v446 : Phase 3 mini-phase 6 (closed-era gaps, positions). 232 real 1970-71 / 1975-76 England players left as generic Forward / Half-Back / Defender retagged to the most specific sourced position (phase3/m6/positions.tsv: Neil Brown season codes, 11v11, Wikipedia infoboxes checked against club and years); 25 unsourced Forwards become Striker (13 Nov rule); Mark Wallington (Leicester 1975) corrected to Goalkeeper. 117 defenders stay Defender (no source more specific than D). Squad data only : no engine or commentary code change. */ /* v445 : Phase 3 mini-phase 5 (closed-era gaps, Scotland). The 36 generated managers left in Scotland's 1970-71 Division Two (12) and 1975-76 First/Second Divisions (24) replaced by the real man in charge on each season's opening day (phase3/m5/managers.tsv: fitbastats.com match records + Wikipedia manager lists); Clyde 1975-76 corrected from Bill Munro (Clydebank's manager) to Stan Anderson. Data only : no engine or commentary change. */ /* v444 : the era's everyday shape no longer starts unlearned (a reset wiped the new-game seed, so every 1966+ side played its first 14 matches at x0.92, about -5 ability points; same on a club move); Layer 2 goal scales recalibrated with the shape learned. Earlier : */ /* v443 : Phase 3 mini-phases 1-3 (closed-era gaps). M1: the 50 generated managers left in England's closed eras (1950-51 Div 3N x3, 1959-60 Div 4 x2, 1970-71 Div 3-4 x11, 1975-76 Div 3-4 x34) replaced by the real man in charge at the start of each season (phase3/m1/managers.tsv), dagger markers removed. M2: the three thin 1959-60 squads (Darlington 6->23, Crewe Alexandra 11->27, Queens Park Rangers 12->19) completed from 11v11.com season rosters. M3: 1966-67 Div 2-4 squads take their real men from the 11v11.com 1966-67 rosters (+400 real; generated filler 164 -> 66, kept only where the roster cannot fill 2/4/4/4); men already at another 1966-67 club are not doubled. Data only : no engine or commentary change. */ /* v442 : Layer 2 of the 1980s match-flow plan (Chris 19 Nov), 1981-82 and 1986-87 only : set pieces are a real goal route (about a quarter of goals), goals come a little later in each half and a side a goal down late throws men forward, names taken at the era rate (about 2 a match); goals a game held by the 840-game check. The narrator's share of the play follows the engine's block goal rates */ /* v441 : Phase 2 batch E. Four more dated club scouts (Ron Gray, Bill Nicholson, Ron Yeats, Ron Gingell) ; retired-player scouts found again past 41 (date of birth read in the season of the squad they are found in) ; nobody still playing is offered as a scout ; foreign men only when their career is known to be over. No engine change. */ /* v440 : 1980s commentary Layer 1 (Chris 19 Nov): the score no longer shows before a goal (v438 bug); the commentary tells the rest of the match between the sim events (throw-ins, goal-kicks, back-passes, offsides, long shots, corners), every shot told counts on the board, full-commentary-only lines stay out of the pop-up. Display only, no engine change */ /* v439 : Phase 2 batch D. Computer-v-computer results use the v427 plan figures (v439AiPlanSide), from 1966-67 as in your own matches; target-man fit uses a strength rating from real recorded height and weight. Match-engine change : 840-game check in WIP_NOTES. */ /* v438 : 1980s commentary steps 2-5 (Chris 19 Nov): a staged opening, the kick-off after a goal, the corner after a save behind, the foul before a booking, moves that keep their men, flank and story, 1980s events in quiet spells (offside trap, back-pass to the keeper, long throws), late tension. Display only, no engine change */ /* v437 : Cup dates (Chris 19 Nov): 1981-82 League Cup named the Milk Cup, real 1986-87 Littlewoods Cup dates, the real 1982 FA Cup Final replay date (27 May), Luton Town out of the 1986-87 Littlewoods Cup. Friendly programmes: foreign sides with no researched squad get made-up names from their own country, every side names a number 12, the manager writes his own notes, a foreign host prints its own name, colours and language. Transfers: accepted offers complete (a man with no nationality on file no longer counts as an overseas player), the League rule is checked before money moves, old saves with a paid-but-missing signing complete on load. The telex tray shows only what still needs attention. */ /* v436 : 1980s commentary step 1 (Chris 19 Nov): the men on the pitch named, set-piece takers kept, labels from the event, man of the match read out, the clock with the line, injury time played, shots and corners on the board counted from the commentary. Display only, no match-engine change. */ /* v435 : Phase 2 batch B. 1980s commentary (display only): cards worded by the rules of the day (none in English domestic football 1981-82 to 1986-87), sendings-off built up in stages, back-passes, keeper-error goals, pitch wording, club initials, build-up lines kept in the full commentary behind a button. No match-engine change. */ /* v434 : Phase 2 batch 1. Caps for seven men from RSSSF and match lists; Scottish club histories; real 1986-87 FA Cup dates (fixes own-division clubs ending short); hardened injury-parity check. No match-engine change. */ /* v433 : Phase 1 batch 6. Six more English home shirts (1981-82 Colchester, Blackpool, Mansfield, Northampton; 1986-87 Darlington, Lincoln) and Scottish League dates of birth, nationalities and caps from Wikipedia. No match-engine change. */ /* v432 : Phase 1 batch 5. English League dates of birth (761), nationalities (972) and caps (20) for 1981-82 and 1986-87 from 11v11; one build-up line reworded so it no longer reads as a spoiler. No match-engine change. */ /* v431 : Phase 1 batch 4. Scottish League home shirts for 1981-82 (34 of 38 clubs) and 1986-87 (36 of 38), read from Historical Football Kits drawings. No match-engine change. */ /* v430 : Phase 1 batch 3. Real Scottish League fixtures for 1981-82 and 1986-87 (londonhearts.com); a Scottish club now plays its real 36, 39 or 44 games (three or four meetings from 1975-76), not a 22- or 18-game double round robin. No engine change. */ /* v429 : Phase 1 batch 2. Real 1986-87 Football League fixtures for all 92 clubs (11v11 played dates), on the 1981-82 model. No engine change. */ /* v428 : Phase 1 batch 1. Scotland 1981-82 squads filled from match line-ups (Arbroath, Sons, Arab and Bankies archives): every club has a keeper and at least 16 real men; eight more 1980s home shirts (Preston, Bournemouth, Aldershot, Stockport in both eras) from Historical Football Kits drawings; Scottish Action Files no longer re-word Scottish Second Division as Premier. No engine change. */ /* v418 : World Cup screen is the approved wallchart (real results as they stand on the save date, finals and bracket filling in as played, buttons only, single title); Mick Harford's hair corrected to dark from a photo source. */ /* v417 : urgent home-page fix. Every blue or underlined link is now a button (yellow chips with a selected state on the 80s skin), no spaced colons on screen, the team-sheet deadline reads off the real match date and kick-off, and the 1981-82 League Cup First Round uses the real ties and byes. */ /* v416 : Phase 3 continue. Scotland 1975-76 and 1970-71 squads filled from sourced appearance lists, Wikipedia season/career-span pages and Wikidata P54/P413; 1970 and 1975 stay Coming later. */ /* v414 : Phase 3 continue. England 1970-71 Divisions 2-4 remaining 32 all-generated or near-all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1970-71 season page exists). 1970 and 1975 stay Coming later. */ /* v413 : Phase 3 continue. England 1975-76 Divisions 2-4 remaining 63 all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1975-76 season page exists). 1975 stays Coming later. */ /* v412 : Phase 3 start. England 1975-76 position retags (QPR, Luton, Hereford, Spurs, Forest) and real First Division squads for Birmingham, Wolves, Burnley and Sheffield United, sourced from Wikipedia season pages, 11v11 and Neil Brown (Wayback). England 1970-71 0-GK dumps replaced with sourced squads (Everton, West Bromwich Albion, Oxford, Orient, Halifax, Rotherham, Wrexham, Barnsley) and Luton 1970 junk rows removed. 1975 stays Coming later (Scotland not ready). Existing 1975/1970 saves keep the squads they were opened with. No engine change, no start-screen era opened. v411 : 1981-82 historical league fixtures for all four English divisions (played dates; FIXTURES_1981_82.md). No engine change. v410 : tidy-up: other-league tables in 1980s saves (WORLD_SEEDS for 1981-82 and 1986-87, one division per screen, missing countries hidden); formation wrinkles count in matches (4-4-2 in the hole, midfield-three two-holding / one-holding) as small capped effects within TACTICAL_EXTRAS_CAP 3.5, same rules for AI; 1981-82 regional scout slots filled with retired real players who have a sourced nationality, else generated and flagged in data only; sourced 1980s keeper shirts where found. No new v396 preview shipped live. v409 : United and Luton Town opening-squad league career tables to the save cut (29 Aug 1981 / 23 Aug 1986), current-spell apps counted through the previous complete season. No match-engine change. v408 : 1980s Action File centrepiece on the Squad screen, wired to live attributes, caps, personality and league careers (no invented careers); Data tab and unsourced wording removed; formation wrinkles on the pitch are visual only; transfers and league tables use section buttons; styles show the selected pair and point to the week's training. No match-engine change. v407 : 1980s squad screens and player files, cut-date caps, sourced nationality, personality, GK attribute spreads, opening-squad date fixes, and a 1986-87 home-edge tweak (12.50). v404 : per-player morale and form (rolling last-five marks), shared cap with tactical extras, match captain when the skipper is out, press line after big games, cuttings otherwise, left-out talks with real squad men, and a Wants a rise flag. v403 : 1981-82 and 1986-87 programmes restore the full 66 layout, restyled for the early and late 80s (United Review only for United; Official Programme otherwise). v402 : live and AI engines share one sourced era goal target (RSSSF Football League Division 1 goals-per-game and home/draw/away, interpolated between offered seasons). v401 : 1980s match day (programme first, live possession, mid-match styles, full-time talk). v400 : contracts sheet shows listed and term chips together; committee letterheads do not take an F.C. suffix. v399 : 1980s transfers and scouting (freedom of contract from 1978, tribunal, loans, telex/fax tray, regional scouts). v398 : 1980s tactics extras from the preview (named XI on the pitch, per-player familiarity pips, informational clash warnings, opposition preview, qualitative freshness, and set-piece takers). No engine retune. Penalty, corner and free-kick nominations feed the existing taker functions when that man is in the eleven. v397 : small capped match effects for the v396 cosmetic styles (pass-and-move, quick counters, patient possession, deep/sitting, set-pieces training), combined defensive and attacking styles within TACTICAL_EXTRAS_CAP 3.5, and the same styles for AI clubs. v396 : 1980s tactics and training core (era formation list, split styles, training foci, pitch orientation) built live from the preview, with no engine retune. v395 : Club Office overhaul from the preview (Finances / Ground / Staff chips, one bank figure, our transfer history, staff hire and sack, held-back development chips) and sourced 1981-82 First Division ground capacities. v394 : FA Cup Final (and other cup finals) stay on the calendar after the last league match, with a Final tab, status, news and Vidiprinter on the day; midweek catch-ups are spread with a weekly cap, a games-in-hand run-in, and no spaced colons on the cup header or season-over line. v393 : AI league home edge restored after the v392 flatten (BG/ENGINE_HOME_EDGE 10, BG_GOALS_PER_GAME 2.25, scale stays 55) and the 1981-82 fixtures/cups pass (league opens 29 Aug, 42 games, no First Division league on FA Cup R3 or Final day, sourced League Cup dates, Charity Shield news). v392 : match engine balance, vidiprinter type/speed/font, era picker, scouting re-watch. v391 : discipline, injuries and vidiprinter typing. v390 : the youth panel is era-specific (ground-staff in the 1940s-50s, apprentices from the 1960s, apprentices/associate schoolboys in the 1980s with the YTS from 1983), with sourced 1981 apprentice pay of £25 a week, short in-world copy, the correct reserve league, and no unexplained * Rep markers. Also: 1981 commentary uses mid-60s positional vocabulary (midfield, full-backs, centre-backs, front men, wide men), weights chance pairings so defenders rarely finish except at set pieces, and keeps the build-up actor as the goal-line provider on every attack. Also: 1981-82 League Cup R2 (and R1) stay two-legged — level after the second leg goes to extra time, then away goals, then penalties (Stoke v Manchester City 1981-82); a mid-save one-leg R2 with a pending replay is converted on load into the second leg, venue reversed, with an aggregate. Also: era-correct programme prices (pre-decimal d/s until Decimal Day, sourced p after; 1981-82 United 25p, red11.org), 1940s leftover tokens swept off 1981 screens, sourced 4% League levy (3% from 1985) with the away share abolished from 1983-84, one user-bank source of truth (status bar, Club Office, board, transfers) with Club Office refreshed on view and the ground-line spaced colon removed. Also: League Cup page from 1960-61 (era-named, 1981-82 format: Div 1 enter R2 two legs, R3-R5 single with midweek replays, semis two legs, Wembley final), club-name capitals swept via era-case (EURO_CLUBS), UEFA Cup dates as '16 September 1981' with full country names and 'are not involved' / two-leg final wording, World Cup page follows the save date (1982 Spain qualifying and finals, real results only up to the current date), European Championship page under Other from 1960 (unsourced editions show no fixtures yet), subtitle loses double colons, status 'Next v Swansea City'. Also: goal-count wording uses the post-goal score (not the margin), build-up names the actual crosser/passer, richer 1981 goal copy, thousands commas on every pound render, era-gated formations (no WM/2-3-5 in the 1980s; out-of-era shapes migrate on load), sourced skin tones on player cards, status-bar spacing, varied full-time/MOTM wrap-ups, no visible dagger on generated names, and kick-off/weather/pitch follow the real time of day and UK month. v388 : 1981 (and 1970/75/86) stubs reapplied on load, so AI clubs first opened after a reload keep their sourced era squads (Watford: Barnes, Blissett, ...) rather than falling back to 1946; a cached wrong-era AI squad is repaired without touching the user's team. Club panel: no 'after duty' once Entertainments Duty has ended, thousands commas on money, implausibly low last home gates recomputed from sourced 1981 figures. v387 : Two Elevens on-the-day rows add up (show concede/shape/home terms; no hidden AI boost). 1981 leftover WM no longer labels era-typical sides. v386 : AI clubs get Two Elevens modifiers (training, formation familiarity, positional fit, tactical extras, injuries) in both the table and the match engine. v385 : CTA prominence, vidiprinter contrast, on-pitch commentary names, sourced 1981-82 league gates and half-time crowd call, varied build-up and distinct corner/cross scorers, 1980s wrinkle and formation-order labels, compact injury tag, no historic intl news dump on a new save, era-scaled match bonuses and a 1981 money floor, era-styled generated staff and scout names. v384 : sourced Home Championship 1966-84, era-correct positions from the 1970s, match/function-bar contrast, match-day commentary/subs, dated Club News. v383 : real named assistants where sourced; vacant post and advertised applicants otherwise. v382 : era-scaled ground upkeep, travel and signing-on fees (no leftover 1946 £18 weekly bill in the 1980s). v381 : 80s contrast (Action File card, Two Elevens, theme-match WCAG sweep) and strip player-facing developer notes. v380 : remove fourth-wall wording from foreign, what-if and pre-emption news. v379 : what-if offers for sourced foreign players who never joined a British club 1978-89. v378 : expand sourced English foreign arrivals 1978-89 and wire Scotland (no SFA residency ban; dated Scottish arrivals + the same pre-emption mechanic). v377 : 1978 English foreign-player unlock (enforced pre-1978 ban, two-permit cap, sourced real arrivals, pre-emption offers). v376 : 80s commentary contrast (goals/minutes readable on cream) and heavy Anton MATCH! masthead. v375 : punchy 1980s in-game skin (Barlow body, readable LEAGUE PLAYED, finished status bar). v374 : era-correct substitutes (match-day wording and UI), trialist/free/youth/generated wages from ERA_ECONOMICS, era-appropriate generated names. v373 : real 1981-82 Scotland opening squads; specific 1981/1986 Scotland positions; season-keyed sourced ground capacities (SCO 1975/81/86, ENG 81/86); wiki winger/wide labels never fall back to Centre Midfielder (Chris Waddle). v372 : country-and-season-keyed cup names (Milk/Littlewoods vs Bell's/Skol), even 80s menubar, club-and-era-scoped DOBs (Colin Gibson), specific 1981/1986 ENG positions. v371 : league position hidden until a league match is played; non-league headings follow nonLeaguePyramidName() by season. v370 : embed Anton/Alfa display faces, align DATA, sourced 81/86 full-back sides, drop unsourced masthead prices. v369 : era leftover chrome + 1980s/70s type pass. v368 : 1960s-on scouting finds real Football League (and Scottish) gems from the save, scaled to division. v367 : sided positions and matching 4-4-2-era lineup slots. v366 : assistant manager staff post. v365 : era-relevant formations and styles. v364 : sourced positions and era vocabulary. v363 : Home Championship ends 1983-84; player cards follow the current season with 70s/80s skins; nav data link matches menubar type; staff titles map by season. v362 : start-up lists are one item per row, punchy headings, short notes, no default blue underlines; also v361 : punchy start-up screen (title, era, country, club, load) with compact text links; era skins take over once a save starts or loads; also v360 : 1981-82 ENG Fourth Division real opening squads; also v359: era economics (wages, bank, gates, fees, non-league caps), pre-season friendlies from 1961-62, era-aware youth/amateur language, compact UI type scale; also v358 : 1981-82 ENG Third Division real opening squads; era-aware manager job title (secretary-manager only to 1958-59); also v357: 1981-82 ENG Second Division real opening squads; also v356: 1981-82 ENG First Division real opening squads; also v355: 1986-87 sourced DOBs, sourced 1970-86 referees, ENG 3rd/4th picker, SCO Second Division picker/table, Spain Grupo II label, era-true non-league lists, snapshot uses the live era's clubs. v354 : snapshot/audit hook real DOBs and referee pools (coverage + thin/pool-only flags). v353 : season rules calendar, snapshot loader, data audit tool. v352 : quick data-audit + history-audit fixes (no new players/managers). v351 : staged era commentary, season-auto voices, tension layer. v350 : Turnstile and Programme masthead season lines follow the save's current season (Pink has no fixed season line in the masthead; the status bar already uses seasonLabel); v349 : 1986-87 England + Scotland brought up to the 1946-47 standard — real sourced squads and a real sourced opening manager for all 130 clubs (92 ENG + 38 SCO), no 1975/1981 name reuse, no generated pads; v348 : 1986-87 England + Scotland (first Football League play-offs, including one top-flight club in the Second Division play-offs; English clubs banned from Europe after Heysel; Littlewoods Cup / Skol Cup; SCO Premier 12 / First 12 / Second 14; ENG 3pts, SCO 2pts, one League substitute); v347 : Match (1980s) skin adopted from 1981-82 by current season (masthead + all screens, compact text links); v346 : 1981-82 England + Scotland (ENG 3pts, SCO 2pts, GD, Shoot! until Match skin approved); v345 : 1975-76 England + Scotland (Premier Division begins; ENG goal average 1975-76, GD from 1976-77; Shoot! via season skin); v344 : skin / programme chrome / commentary voice follow CURRENT season (pink..1958, turnstile 1959-65, programme 1966-69, Shoot! 1970-80; 1981+ stays Shoot until 1980s skin approved); plain XI already season-based from 1969; v343 : 1970s Shoot! / Goal magazine theme adopted for 1970-71 (ENG+SCO); 1975-76 era un-paused for next version; v342 : 1970-71 gap fill (real squads Wikipedia/Wikidata, managers, colours, grounds audit); v341 : 1970-71 England + Scotland start (existing programme theme; Shoot! preview not adopted); plain numbered XI via progEra fallback; v340 : new-game flow is ERA then COUNTRY then CLUB (compact text links); existing saves still load ; v339 : person and club names are never re-cased by the era sentence-case layer (Fosco Risorti, not Fosco risorti); Team Selection VIEW is a small text link ; v338 : the matchday programme is always the HOME club's (home colours, notes, pen pictures; we appear as the visitors on away days) ; v337 : foreign club names keep their real capitals in tables (Hellas Verona, Serie B) ; v326 : REAL sourced referees per era and country (no more invented pool / misattributed name); era commentary built into the game (1946/1950 present-tense wireless + past-tense newspaper report at full time, 1959 floodlit newsreel, 1966 highlights voice), every line driven by a sim event; short club names (Wolves, Spurs, Forest...) with the full name on first mention in the report; clock shown cleanly (HT/FT, 46 after the interval, 45+n, 90+n); 8 more real players' dates of birth sourced. v325 : real players' ages worked out from real dates of birth (the squad was being built against a stale season label, so 1950/1959/1966 starts showed real men as 15) ; v324 : era matchday programmes (1946/1950 folded sheet with a plain numbered list and half-time key, 1959 two-colour with pen portraits, 1966 glossy with Today's Visitors and a pitch in each side's real formation), all read from the save and different every match ;  v323a : every number on a player card (attributes, ability, reputation, wage) is rounded to a whole number at display ; v323 : era player cards (1946 cigarette card, 1959 gum card, 1966 sticker) in the Player File, drawn from the save's own data ; the Scottish status bar shows the real division (DIV A / DIV B before 1955-56, DIV 1 / DIV 2 after) instead of the English DIV 1 ; v322 : (merged on v321b)  Scotland in 1946, 1950 and 1959 (Division A/B/C, real clubs, managers, squads, League Cup and Scottish Cup, the 1955 enlargement) ; v321b : sentence-case layer cases a word split by hot-letter spans as one word, commentary name case, scorer spacing ; v321a : modal boxes cap at 90vh and scroll ; v321 : League Cup ties settled by the rules of the day (extra time, second replays, penalties, play-offs) ; v320 : Europe polish (calibrated nations, sourced venues and editions, League Cup route) ; v319 : European competitions ; v318 : Scottish League Cup (1966-67 sectional format), job offers and cross-border moves in Scotland ; v317 : Scotland 1966-67 (Division One + Two, real clubs/managers/squads, Scottish Cup, start at a Scottish club); v316 : era-accurate formation timeline (adoption by date, novelty cost, AI clubs adopt gradually, true pitch shapes for 4-4-2/4-2-4/4-3-3/sweeper); v315 : 1966-67 events, real signings on their dates, manager changes, corrected start squads; v314 : Div 2-4 1966-67 squads + managers, all four 1966 tiers playable */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
