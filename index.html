@@ -81632,7 +81632,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v600'; /* v547 : Spain opens in every era : 1946-47, 1950-51, 1959-60, 1966-67, 1970-71, 1975-76 and 1986-87 beside 1981-82, with the real clubs, squads, coaches, grounds and fixture lists, and 1986-87 played in its real two phases. Data, season-end rules, tables and picker only, no match-engine change. */ /* v546 : Italian tactics throughout the eras (option a) */ /* v545 : start screens keep their own words; one suspension rule per country, and a pending ban leaves him in the side; the player-card header names its own country; Italian and Spanish summer moves are spread over the real window; NASL wages follow reported star contracts, and Warner Communications (and Madison Square Garden at the Diplomats from 1980) cover losses. No match-engine change. */ /* v544 : Spain 1981-82 opens as a start : the real Primera and Segunda clubs, squads, coaches, grounds and fixture list, pesetas at the year's rate, the Copa del Rey with its real draw and dates, and the season's moves, youth debuts and coach changes. Data, cup page routing and picker only, no match-engine change. */ /* v543 : NASL 1976 onward inside the 1975 save (dev) */ /* v539 : Italy 1970-71 and 1975-76 open as starts : real Serie A and Serie B clubs, squads, dates of birth, coaches, crowds and fixture lists, with each era's history of moves, youth debuts and coach changes. Data and picker only, no match-engine change. */ /* v538 : Italy opens in 1946-47, 1950-51, 1959-60 and 1966-67: real dates of birth and playing roles from each player's it.wikipedia article, the real Serie A and Serie B fixture lists on their real days, every listed squad real (no generated players), and the clubs outside Serie B kept to those whose real squad for the season is known. */ /* v506 : RET-22 follow-up: club names by era (A.C. Torino before 1977, C.F. Barcelona to 1973, Atletico de Bilbao to 1971, Real Gijon to 1969, Borussia Muenchen-Gladbach in 1959-60, A.C. Milan then Milan A.C. from 1962), Milan and Internazionale in Italian saves, Bayern and 1860 Muenchen in West German saves, Scottish contract and tactics wording, no doubled cup name in commentary, no League Cup page abroad */ /* v503 : Italy 1986-87 playable : the real Serie A (16) and Serie B (20) with clubs, grounds, crowds, opening coaches and squads, the real fixture list, the Coppa Italia 1986-87 in its real format, the 1986 totonero points and bans, the 1984-87 block on signings from abroad (promoted clubs excepted), three foreigners from 1988-89, and the Italian history 1986-92 (moves, coaches, youth debuts, news). Data and rules only, no match-engine change. v502 : /* v502 : Spanish and West German youth wording (the cantera and the juveniles; the Jugend, the A-Jugend and the Amateure) and League Table tabs outside England : no English Third/Fourth Division tabs in Scottish, Italian, Spanish or West German saves, levels the save does not simulate get no tab, the rest carry the save's own names (Serie A/B, Division A/B/One/Two, Premier/First/Second, Primera/Segunda Grupo I/II, Oberliga/Amateurliga/II. Division, Bundesliga/Regionalliga), our league first then top down. Loading or starting an English save after a foreign one in the same tab puts the English names back (no Serie A/B tabs in an English save). Display only, no engine change */ /* v501 : the Coppa Italia 1967-68 to 1980-81 in its real formats (groups of four and five, two-legged rounds, final groups and Finals, the real draw and dates). Competition rules and data only, no match-engine change */ /* v500 : First Team Squad columns in every era (whole-number age, nationality, reputation as stars, form, morale and contract in the right columns; a 1970-71 or earlier save loaded after an 80s one no longer leaves the eight-column header over five-cell rows). Display only, no match-engine change */ /* v499 : Italian, Spanish and West German saves without English or Scottish carryovers (scouting regions, contacts and the hire list by country, native staff names, training, tactics, coaching-course, contract, honours and club-name copy), Scottish scouting by Scottish patch; old saves repaired on load. Copy, names and data only, no match-engine change */ /* v498 : the Coppa Italia 1958-59 to 1966-67 as it was (Serie A and B, one-match knock-out ties, real draw, dates and Final grounds, replays to 1959-60, penalties from 1960-61). Competition rules and data only, no match-engine change */ /* v497 : Italian history in every era (1946, 1950, 1959, 1966, 1981 starts) : real coach changes, dated transfers, youth debuts, national news and Superga from it.wikipedia; pre-1966 foreign-player rules. Data, news and registration rules only, no match-engine change */ /* v496 : era parity round 6b : a manager can go and watch the next opponent from 1946 (shape, danger man, form; Plans from 1966), Jimmy Murphy at Manchester United from 1946, zonal marking for Italian sides from 1981 with Italian copy (840-game check in range) */ /* v495 : Italy quick fixes : source notes off three Italian player names, Italy's closed borders 1965-80 (no players from foreign leagues), Italian youth wording (youth sector, Primavera from 1962-63). Data, copy and registration rules, no match-engine change */ /* v494 : era parity round 6a : Italian, West German and Spanish pre-season friendlies against their own lower sides or a touring club, West German and Spanish reserves (the Amateure, the filial clubs), fourth-wall lines rewritten in-world. Copy and data only, no match-engine change */ /* v493 : era-correct division names in every season (Third Division (South)/(North) only before 1958; board targets, job-move labels and certainty lines use the live name for England, Scotland and Italy; a saved board target is repaired on load). Display only, no match-engine change */ /* v492 : era parity round 5 : defensive and attacking styles in every era, beside the shape's style of play before 1966, computer styles from 1946 (840-game check in range) */ /* v491 : era parity round 4 : a set-pieces week from 1966 (a practice-match week at half the effect before that), the Next Lot week from 1966, computer training weeks from 1946 (840-game check in range) */ /* v490 : era parity round 3 : corner and free-kick takers, and the left-out word, in every era (human side only; 840-game check identical) */ /* v489 : era parity round 2 : Italian style and training copy, an Italian sample week, Scottish and Italian reserve competitions by era (copy and data, no match-engine change) */ /* v488 : era parity round 1 : form chips, captain and form guide, freshness, the Next Lot card, the tactics pitch, the Plans box and the clash box in every era; era sample midweeks; no telex tray before 1981 (display only, no match-engine change) */ /* v487 : Italy 1981-82 : the real Serie A and Serie B fixture lists (RSSSF, it.wikipedia), the Totonero bans (Paolo Rossi out until the end of April 1982, Cacciatori, Manfredonia and Giordano all season) with the four rated on their last unbanned season (1979-80 Serie A games by the build rule, an Italy international counted at the top rank : Rossi, Giordano and Manfredonia 4, Cacciatori 3) instead of a zero-games 1, Roberto Bacchin at Udinese only, Mauro Ioriatti spelt as registered, and 9 more dates of birth. */ /* v486 : once a penalty is awarded, the commentary stays on that spot-kick until it is taken (no throw-ins, other attacks, crowd or weather filler between the award and the kick); the run-up, protests and a booking of the offender may still be told, and the allocated taker takes it unless he is off the pitch. Display only, no match-engine change.   watch reports and the 1980s next-lot card now name the opposition's actual Plans (and, from 1981, their defensive and attacking styles) from the same source the match uses; a 1966 manager's look catches the most obvious one or two, a later or better scout catches more, and a weaker scout may miss one but never invents one. No match-engine change.  v484 : Italy 1981-82 audit follow-up: 816 of 827 real dates of birth (Transfermarkt 81/82 squads fill most of the it.wikipedia gaps), and real colours for Avellino, Ascoli, Cesena, Perugia, Pescara, Lecce, Rimini and Cavese from it.wikipedia. */ /* v483 : real dates of birth for Italy 1981-82 (737 of 827 Serie A/B players; ages as of 16 Aug 1981, e.g. Franco Baresi 21, Bergomi 17), Italian names without wiki numerals, and dates of birth for nine foreign signings in England and Scotland (Borota and Jesper Olsen ages corrected). v482 : v482 : opposition watching from 1966 (the manager can go and see the next opponents) and a full-time scout who can be sent to watch them from 1970, with report detail scaling by era and by the scout's standing; the existing transfer-scouting network and danger-man training week are unchanged, and there is no match-engine change.  v481 : sourced 1966-67 Scottish ground capacities (Hampden 135,000, Celtic and Rangers 80,000, Motherwell 35,000, Hearts 49,000, Partick Thistle over 40,000 from Inglis and contemporary records, each with capSrc); the other 32 clubs keep the v317 estimate, marked estimated; 1970 inherits via reuse; 1975 and 1981 Inglis/Rothmans rows unchanged.  v480 : open 1946-47 through 1975-76 in the era picker for England and Scotland; Italy stays available in 1981-82; Spain stays closed.  v479 : real Scottish League Cup sections, official match dates, and knockout pairings (winner-of-section, including the supplementary tie) for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71 and 1975-76, transcribed from the fitbastats season-page cache. 1981-82 official dates and the 1986-87 Skol Cup path are unchanged. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v478 : sourced Scottish ground capacities for 1975-76 from Rothmans Football Yearbook 1975-76 (clear OCR figures) with existing 1975 Inglis Safety Act figures preferred where they conflict; 1970-71 Rothmans has no Capacity field so only contemporaneous Inglis figures that honestly apply in 1970 (Motherwell 35,000, Hampden 135,000) are used, and the rest keep the 1966 copy; Forfar Athletic and Albion Rovers 1981/86 take their genuine Rothmans 10,000 with a source line; Hamilton Academical and Cowdenbeath stay unsourced. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v477 : official English League Cup round dates for 1966-67, 1970-71 and 1975-76, taken from the Wikipedia Football League Cup season pages (the main midweek of each round, same method as the 1986-87 dates). The League Cup did not exist before 1960-61, so earlier closed seasons are unchanged. Existing 1981-82 and 1986-87 dates are unchanged. The era picker still offers only 1981-82 and 1986-87.  v476 : Scottish League home shirts for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71, 1975-76, 1981-82 and 1986-87, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. Existing 1981 and 1986 shirts are unchanged. The era picker still offers only 1981-82 and 1986-87.  v475 : English League home shirts for 1946-47, 1950-51, 1959-60 and 1966-67, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1970, 1975, 1981 and 1986 shirts are unchanged.  v474 : English League home shirts for 1970-71 and 1975-76, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1981 and 1986 shirts are unchanged.  v473 : staged single-box commentary for the closed English and Scottish eras (1946-1975): the same pop-up path as 1981, hooked to the era banks already in the file, no substitute lines before the real change in the law (England 1965-66, Scotland 1966-67), and era vocabulary (the W-M and the pyramid, centre-half, centre-forward; no 4-4-2 talk before it belongs). 1981 and 1986 wording and the goal-roll stream are unchanged.  v471 : Italy 1981-82 playable : Serie A (16) and Serie B (20) with the real clubs, grounds, opening coaches, squads from the 1981-82 club-season pages with sided positions, one foreigner per Serie A club (none in Serie B), five on the bench and two substitutions, Serie A average crowds; the 1981-82 Coppa Italia as it was (seven groups of five from 23 August, the holders Roma in at the quarter-finals, two-legged ties to a two-legged final, away goals, extra time, penalties); Serie C1 1981-82 as the pool. v470 : /* v470 : real Scottish squads 1970-71 and 1975-76 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; unsourced real Forward -> Striker (4-4-2 era); generated men kept only where no source names a player v469 : v469 : 1981 and 1986 Scottish grounds use sourced capacities (Rothmans Football Yearbook 1981-82, and Inglis where that is the better figure); Scottish 1981 and 1986 positions, and a conservative English scan, come from Neil Brown and the named sources (Pat Bonner is a goalkeeper, Kenny Dalglish a striker); Scottish pre-season friendlies are mostly other Scottish league clubs; clicking a club in the League Table opens its squad in every country. */ /* v468 : two compatible defensive styles can be picked together (pressing and the offside trap, man-marking and pressing, man-marking and the offside trap, and a few others; incompatible pairs are blocked). Their combined effect is not simply added. Post-match talks depend on the result, the margin, home or away, the opposition, and the run of play, from praise to a proper bollocking, with era-voiced reactions. European away ties have a made-up referee from a neutral country, in the era style. v467 : formation and training familiarity -- a new game starts the era's usual shape fully learned (old saves that already have a map are left as they are), similar shapes share some of that familiarity, Plans are kept per shape, the Tactics note no longer talks as if a known shape is being learned from scratch, and weeks of a training method are kept (with a slow fade) so switching away and back does not forget them; plus  real Scottish squads 1966-67 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 228->315 of 355, D2 105->128 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v465 : v465 : Milk Cup / League Cup two-legged ties: extra time (and the era's tie-breaker) are played in the live match, never resimulated afterwards; 1981-82 goes to extra time, then away goals, then penalties; the news, Vidiprinter and bonuses follow that result and use the era name (Milk Cup in 1981-82). v464 : real Scottish squads 1959-60 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 226->378 of 391, D2 99->163 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v463 : v463 : real Scottish squads 1949-50 from match line-ups (fitbastats, club archives) with shirt-number positions; D1 real 198->359 of 364, D2 77->157 of 296; generated men kept only where no source names a player v462 : v462 : the 1986-87 Skol Cup as the real straight knock-out -- first round 12-13 August, second 19-20 August, third 26-27 August, quarter-finals 2-3 September, semi-finals 23 and 24 September at Hampden, final Sunday 26 October 1986 at Hampden; one match a tie, extra time and penalties, no replays; each tie on the Vidiprinter once, on its own date. v461 : real Scottish squads 1946-47 from match line-ups (fitbastats, club archives; phase3/sq/1946/squads.tsv), shirt-number positions, generated men kept only where no source names a player. v460 : v460 : commentary -- one story per move (the man who hits the long ball is not the winger a moment later), a corner announced once with its taker named, and a header that goes off target is a header from a delivery or none. v459 : money and crowds -- Divisions Three and Four of the 1981 price list, Rothmans 1981-82 seat figures, wages no longer clipped to £100 a man after 1961, the rest of a big club's running costs from 1981, and the real 1981-82 Scottish League Cup knock-out nights. v455 : centre-halves are rare in open-play attacks in the commentary (kept for set pieces and defending), display only; and the allocated corner taker names every corner for his side while he is on the pitch : the corners won from shots and saves and the log-only corners (both picked a random man before) now use him, the computer side keeps one taker. v454 : headers only finish a cross, corner or free-kick (a worked ground move ends in a shot, volley or placed finish, display only); the corner taker is one chosen man while he is on the pitch; VAT (15% from 1979) comes off every gate. v453 : real admission prices per club from 1981-82 (the 1981 newspaper list of the 92 clubs where its figures are published; Manchester United from red11.org), the gate split between seats and terrace by the ground's own seat figure, later seasons scaled by the documented rise; Scotland, the closed eras and unsourced clubs keep the calibrated figure. v452 :  /* v452 : (G) about one goal in ten in the 1980s is told as a follow-up (parry, rebound), scorer and score unchanged, display only; (H) the out-of-position cost is graded by how far a man is from his own position (next door little, a line away more, across the pitch or in goal most), moved by his own attributes, average kept at the old flat charge, the grade shown on the lineup screen and pitch. v451 :  /* v451 : (A) the rest of our division plays its REAL fixtures on their real dates in 1981-82 and 1986-87 (and Scotland where sourced), no pre-season catch-ups in pattern seasons, so the table, the rivals note and the fixture list agree; (B) the club office gate figure is labelled as our share (after the 4% levy and visitors' 20%) with the gross beside it, and the press line's Attendance is the crowd, not last week's gate money; (C) the open-play assisted-goal pool no longer holds a free-kick line, so an open-play move never ends 'floats the free-kick in'; (D) the Full commentary is written from the pop-up itself, so it is the exact record of what was shown, simmed or watched; (E) most open-play moves now build through two or three named passes of the same side, in the pop-up and the log; (F) the defender who deals with an attack is on the side it comes down (left attack -> right-back or centre-half, central -> centre-half or sweeper, far post -> far full-back); (I) the live board reads home first, as the scoreboard, and AROUND THE GROUNDS is a looping ticker. */ /* v450 : (1) multi-part surnames are shortened whole in every name-shortening path (Van den Hauwe, St John, De Sisti, Di Stefano), the particle matched in any case. (2) 1975-76 England sides with one goalkeeper get the real second keeper from 11v11's 1975-76 player lists (phase3/m9/keepers.tsv); Stoke City stays at one (11v11 lists only Shilton, and John Farmer left in summer 1975). No change to move lengths. */ /* v449 : Chris-approved batch (20 Nov 11:29). (1) 1986-87 draws : a late-game draw hold on the 1986 calibration row only (from 75', level score x0.965 both sides, one goal down x1.035 for the trailing side), 1981-82 and earlier unchanged. (2) the 12 1981-82 grounds with no capacity filled from the Rothmans Football Yearbook 1981-82 (phase3/m8/caps81.tsv). (3) squad pads : the v412 build minimum lowered to GK 2 / DEF 4 / MID 4 / FWD 4, 16 players, and the generated pads it no longer needs dropped from England 1970-71 and 1975-76 (1966-67 pads are all still needed at 16). (4)-(6) 1980s pop-up commentary, display only : a pre-match welcome, multi-pass build-ups, a few error-led chances. */ /* v448 : tactics engine batch (approved). 1980s sweeper shapes are a defensive option rather than a points loss (an ordinary eleven x0.92 for, x0.96 against; real tacklers at full strength about level with a learned 4-4-2; behind x0.92, was x0.74). Shut up shop 0.72 for, 0.74 against (was 0.68) so it trades goals about evenly. The late press tires on outfield stamina only, graded from 13 (was keeper included, all or nothing). A sweeper on its own now cuts a man in the hole to 70% as intended. Ross Jenkins 6ft 4in. */ /* v447 : Phase 3 mini-phase 7 (closed-era gaps, ground capacities). The 24 English 1970-71 / 1975-76 grounds that had no capacity (12 each) now carry the figure from that season's Rothmans Football Yearbook (1970-71 and 1975-76 editions, scanned on the Internet Archive; phase3/m7/caps.tsv). Rows carry until:1980 so the playable 1981-82 / 1986-87 seasons are unchanged. 1950/1959/1966 gaps left: no open per-season source found. Data plus a one-line until check in groundCapLookup : no engine or commentary change. */ /* v446 : Phase 3 mini-phase 6 (closed-era gaps, positions). 232 real 1970-71 / 1975-76 England players left as generic Forward / Half-Back / Defender retagged to the most specific sourced position (phase3/m6/positions.tsv: Neil Brown season codes, 11v11, Wikipedia infoboxes checked against club and years); 25 unsourced Forwards become Striker (13 Nov rule); Mark Wallington (Leicester 1975) corrected to Goalkeeper. 117 defenders stay Defender (no source more specific than D). Squad data only : no engine or commentary code change. */ /* v445 : Phase 3 mini-phase 5 (closed-era gaps, Scotland). The 36 generated managers left in Scotland's 1970-71 Division Two (12) and 1975-76 First/Second Divisions (24) replaced by the real man in charge on each season's opening day (phase3/m5/managers.tsv: fitbastats.com match records + Wikipedia manager lists); Clyde 1975-76 corrected from Bill Munro (Clydebank's manager) to Stan Anderson. Data only : no engine or commentary change. */ /* v444 : the era's everyday shape no longer starts unlearned (a reset wiped the new-game seed, so every 1966+ side played its first 14 matches at x0.92, about -5 ability points; same on a club move); Layer 2 goal scales recalibrated with the shape learned. Earlier : */ /* v443 : Phase 3 mini-phases 1-3 (closed-era gaps). M1: the 50 generated managers left in England's closed eras (1950-51 Div 3N x3, 1959-60 Div 4 x2, 1970-71 Div 3-4 x11, 1975-76 Div 3-4 x34) replaced by the real man in charge at the start of each season (phase3/m1/managers.tsv), dagger markers removed. M2: the three thin 1959-60 squads (Darlington 6->23, Crewe Alexandra 11->27, Queens Park Rangers 12->19) completed from 11v11.com season rosters. M3: 1966-67 Div 2-4 squads take their real men from the 11v11.com 1966-67 rosters (+400 real; generated filler 164 -> 66, kept only where the roster cannot fill 2/4/4/4); men already at another 1966-67 club are not doubled. Data only : no engine or commentary change. */ /* v442 : Layer 2 of the 1980s match-flow plan (Chris 19 Nov), 1981-82 and 1986-87 only : set pieces are a real goal route (about a quarter of goals), goals come a little later in each half and a side a goal down late throws men forward, names taken at the era rate (about 2 a match); goals a game held by the 840-game check. The narrator's share of the play follows the engine's block goal rates */ /* v441 : Phase 2 batch E. Four more dated club scouts (Ron Gray, Bill Nicholson, Ron Yeats, Ron Gingell) ; retired-player scouts found again past 41 (date of birth read in the season of the squad they are found in) ; nobody still playing is offered as a scout ; foreign men only when their career is known to be over. No engine change. */ /* v440 : 1980s commentary Layer 1 (Chris 19 Nov): the score no longer shows before a goal (v438 bug); the commentary tells the rest of the match between the sim events (throw-ins, goal-kicks, back-passes, offsides, long shots, corners), every shot told counts on the board, full-commentary-only lines stay out of the pop-up. Display only, no engine change */ /* v439 : Phase 2 batch D. Computer-v-computer results use the v427 plan figures (v439AiPlanSide), from 1966-67 as in your own matches; target-man fit uses a strength rating from real recorded height and weight. Match-engine change : 840-game check in WIP_NOTES. */ /* v438 : 1980s commentary steps 2-5 (Chris 19 Nov): a staged opening, the kick-off after a goal, the corner after a save behind, the foul before a booking, moves that keep their men, flank and story, 1980s events in quiet spells (offside trap, back-pass to the keeper, long throws), late tension. Display only, no engine change */ /* v437 : Cup dates (Chris 19 Nov): 1981-82 League Cup named the Milk Cup, real 1986-87 Littlewoods Cup dates, the real 1982 FA Cup Final replay date (27 May), Luton Town out of the 1986-87 Littlewoods Cup. Friendly programmes: foreign sides with no researched squad get made-up names from their own country, every side names a number 12, the manager writes his own notes, a foreign host prints its own name, colours and language. Transfers: accepted offers complete (a man with no nationality on file no longer counts as an overseas player), the League rule is checked before money moves, old saves with a paid-but-missing signing complete on load. The telex tray shows only what still needs attention. */ /* v436 : 1980s commentary step 1 (Chris 19 Nov): the men on the pitch named, set-piece takers kept, labels from the event, man of the match read out, the clock with the line, injury time played, shots and corners on the board counted from the commentary. Display only, no match-engine change. */ /* v435 : Phase 2 batch B. 1980s commentary (display only): cards worded by the rules of the day (none in English domestic football 1981-82 to 1986-87), sendings-off built up in stages, back-passes, keeper-error goals, pitch wording, club initials, build-up lines kept in the full commentary behind a button. No match-engine change. */ /* v434 : Phase 2 batch 1. Caps for seven men from RSSSF and match lists; Scottish club histories; real 1986-87 FA Cup dates (fixes own-division clubs ending short); hardened injury-parity check. No match-engine change. */ /* v433 : Phase 1 batch 6. Six more English home shirts (1981-82 Colchester, Blackpool, Mansfield, Northampton; 1986-87 Darlington, Lincoln) and Scottish League dates of birth, nationalities and caps from Wikipedia. No match-engine change. */ /* v432 : Phase 1 batch 5. English League dates of birth (761), nationalities (972) and caps (20) for 1981-82 and 1986-87 from 11v11; one build-up line reworded so it no longer reads as a spoiler. No match-engine change. */ /* v431 : Phase 1 batch 4. Scottish League home shirts for 1981-82 (34 of 38 clubs) and 1986-87 (36 of 38), read from Historical Football Kits drawings. No match-engine change. */ /* v430 : Phase 1 batch 3. Real Scottish League fixtures for 1981-82 and 1986-87 (londonhearts.com); a Scottish club now plays its real 36, 39 or 44 games (three or four meetings from 1975-76), not a 22- or 18-game double round robin. No engine change. */ /* v429 : Phase 1 batch 2. Real 1986-87 Football League fixtures for all 92 clubs (11v11 played dates), on the 1981-82 model. No engine change. */ /* v428 : Phase 1 batch 1. Scotland 1981-82 squads filled from match line-ups (Arbroath, Sons, Arab and Bankies archives): every club has a keeper and at least 16 real men; eight more 1980s home shirts (Preston, Bournemouth, Aldershot, Stockport in both eras) from Historical Football Kits drawings; Scottish Action Files no longer re-word Scottish Second Division as Premier. No engine change. */ /* v418 : World Cup screen is the approved wallchart (real results as they stand on the save date, finals and bracket filling in as played, buttons only, single title); Mick Harford's hair corrected to dark from a photo source. */ /* v417 : urgent home-page fix. Every blue or underlined link is now a button (yellow chips with a selected state on the 80s skin), no spaced colons on screen, the team-sheet deadline reads off the real match date and kick-off, and the 1981-82 League Cup First Round uses the real ties and byes. */ /* v416 : Phase 3 continue. Scotland 1975-76 and 1970-71 squads filled from sourced appearance lists, Wikipedia season/career-span pages and Wikidata P54/P413; 1970 and 1975 stay Coming later. */ /* v414 : Phase 3 continue. England 1970-71 Divisions 2-4 remaining 32 all-generated or near-all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1970-71 season page exists). 1970 and 1975 stay Coming later. */ /* v413 : Phase 3 continue. England 1975-76 Divisions 2-4 remaining 63 all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1975-76 season page exists). 1975 stays Coming later. */ /* v412 : Phase 3 start. England 1975-76 position retags (QPR, Luton, Hereford, Spurs, Forest) and real First Division squads for Birmingham, Wolves, Burnley and Sheffield United, sourced from Wikipedia season pages, 11v11 and Neil Brown (Wayback). England 1970-71 0-GK dumps replaced with sourced squads (Everton, West Bromwich Albion, Oxford, Orient, Halifax, Rotherham, Wrexham, Barnsley) and Luton 1970 junk rows removed. 1975 stays Coming later (Scotland not ready). Existing 1975/1970 saves keep the squads they were opened with. No engine change, no start-screen era opened. v411 : 1981-82 historical league fixtures for all four English divisions (played dates; FIXTURES_1981_82.md). No engine change. v410 : tidy-up: other-league tables in 1980s saves (WORLD_SEEDS for 1981-82 and 1986-87, one division per screen, missing countries hidden); formation wrinkles count in matches (4-4-2 in the hole, midfield-three two-holding / one-holding) as small capped effects within TACTICAL_EXTRAS_CAP 3.5, same rules for AI; 1981-82 regional scout slots filled with retired real players who have a sourced nationality, else generated and flagged in data only; sourced 1980s keeper shirts where found. No new v396 preview shipped live. v409 : United and Luton Town opening-squad league career tables to the save cut (29 Aug 1981 / 23 Aug 1986), current-spell apps counted through the previous complete season. No match-engine change. v408 : 1980s Action File centrepiece on the Squad screen, wired to live attributes, caps, personality and league careers (no invented careers); Data tab and unsourced wording removed; formation wrinkles on the pitch are visual only; transfers and league tables use section buttons; styles show the selected pair and point to the week's training. No match-engine change. v407 : 1980s squad screens and player files, cut-date caps, sourced nationality, personality, GK attribute spreads, opening-squad date fixes, and a 1986-87 home-edge tweak (12.50). v404 : per-player morale and form (rolling last-five marks), shared cap with tactical extras, match captain when the skipper is out, press line after big games, cuttings otherwise, left-out talks with real squad men, and a Wants a rise flag. v403 : 1981-82 and 1986-87 programmes restore the full 66 layout, restyled for the early and late 80s (United Review only for United; Official Programme otherwise). v402 : live and AI engines share one sourced era goal target (RSSSF Football League Division 1 goals-per-game and home/draw/away, interpolated between offered seasons). v401 : 1980s match day (programme first, live possession, mid-match styles, full-time talk). v400 : contracts sheet shows listed and term chips together; committee letterheads do not take an F.C. suffix. v399 : 1980s transfers and scouting (freedom of contract from 1978, tribunal, loans, telex/fax tray, regional scouts). v398 : 1980s tactics extras from the preview (named XI on the pitch, per-player familiarity pips, informational clash warnings, opposition preview, qualitative freshness, and set-piece takers). No engine retune. Penalty, corner and free-kick nominations feed the existing taker functions when that man is in the eleven. v397 : small capped match effects for the v396 cosmetic styles (pass-and-move, quick counters, patient possession, deep/sitting, set-pieces training), combined defensive and attacking styles within TACTICAL_EXTRAS_CAP 3.5, and the same styles for AI clubs. v396 : 1980s tactics and training core (era formation list, split styles, training foci, pitch orientation) built live from the preview, with no engine retune. v395 : Club Office overhaul from the preview (Finances / Ground / Staff chips, one bank figure, our transfer history, staff hire and sack, held-back development chips) and sourced 1981-82 First Division ground capacities. v394 : FA Cup Final (and other cup finals) stay on the calendar after the last league match, with a Final tab, status, news and Vidiprinter on the day; midweek catch-ups are spread with a weekly cap, a games-in-hand run-in, and no spaced colons on the cup header or season-over line. v393 : AI league home edge restored after the v392 flatten (BG/ENGINE_HOME_EDGE 10, BG_GOALS_PER_GAME 2.25, scale stays 55) and the 1981-82 fixtures/cups pass (league opens 29 Aug, 42 games, no First Division league on FA Cup R3 or Final day, sourced League Cup dates, Charity Shield news). v392 : match engine balance, vidiprinter type/speed/font, era picker, scouting re-watch. v391 : discipline, injuries and vidiprinter typing. v390 : the youth panel is era-specific (ground-staff in the 1940s-50s, apprentices from the 1960s, apprentices/associate schoolboys in the 1980s with the YTS from 1983), with sourced 1981 apprentice pay of £25 a week, short in-world copy, the correct reserve league, and no unexplained * Rep markers. Also: 1981 commentary uses mid-60s positional vocabulary (midfield, full-backs, centre-backs, front men, wide men), weights chance pairings so defenders rarely finish except at set pieces, and keeps the build-up actor as the goal-line provider on every attack. Also: 1981-82 League Cup R2 (and R1) stay two-legged — level after the second leg goes to extra time, then away goals, then penalties (Stoke v Manchester City 1981-82); a mid-save one-leg R2 with a pending replay is converted on load into the second leg, venue reversed, with an aggregate. Also: era-correct programme prices (pre-decimal d/s until Decimal Day, sourced p after; 1981-82 United 25p, red11.org), 1940s leftover tokens swept off 1981 screens, sourced 4% League levy (3% from 1985) with the away share abolished from 1983-84, one user-bank source of truth (status bar, Club Office, board, transfers) with Club Office refreshed on view and the ground-line spaced colon removed. Also: League Cup page from 1960-61 (era-named, 1981-82 format: Div 1 enter R2 two legs, R3-R5 single with midweek replays, semis two legs, Wembley final), club-name capitals swept via era-case (EURO_CLUBS), UEFA Cup dates as '16 September 1981' with full country names and 'are not involved' / two-leg final wording, World Cup page follows the save date (1982 Spain qualifying and finals, real results only up to the current date), European Championship page under Other from 1960 (unsourced editions show no fixtures yet), subtitle loses double colons, status 'Next v Swansea City'. Also: goal-count wording uses the post-goal score (not the margin), build-up names the actual crosser/passer, richer 1981 goal copy, thousands commas on every pound render, era-gated formations (no WM/2-3-5 in the 1980s; out-of-era shapes migrate on load), sourced skin tones on player cards, status-bar spacing, varied full-time/MOTM wrap-ups, no visible dagger on generated names, and kick-off/weather/pitch follow the real time of day and UK month. v388 : 1981 (and 1970/75/86) stubs reapplied on load, so AI clubs first opened after a reload keep their sourced era squads (Watford: Barnes, Blissett, ...) rather than falling back to 1946; a cached wrong-era AI squad is repaired without touching the user's team. Club panel: no 'after duty' once Entertainments Duty has ended, thousands commas on money, implausibly low last home gates recomputed from sourced 1981 figures. v387 : Two Elevens on-the-day rows add up (show concede/shape/home terms; no hidden AI boost). 1981 leftover WM no longer labels era-typical sides. v386 : AI clubs get Two Elevens modifiers (training, formation familiarity, positional fit, tactical extras, injuries) in both the table and the match engine. v385 : CTA prominence, vidiprinter contrast, on-pitch commentary names, sourced 1981-82 league gates and half-time crowd call, varied build-up and distinct corner/cross scorers, 1980s wrinkle and formation-order labels, compact injury tag, no historic intl news dump on a new save, era-scaled match bonuses and a 1981 money floor, era-styled generated staff and scout names. v384 : sourced Home Championship 1966-84, era-correct positions from the 1970s, match/function-bar contrast, match-day commentary/subs, dated Club News. v383 : real named assistants where sourced; vacant post and advertised applicants otherwise. v382 : era-scaled ground upkeep, travel and signing-on fees (no leftover 1946 £18 weekly bill in the 1980s). v381 : 80s contrast (Action File card, Two Elevens, theme-match WCAG sweep) and strip player-facing developer notes. v380 : remove fourth-wall wording from foreign, what-if and pre-emption news. v379 : what-if offers for sourced foreign players who never joined a British club 1978-89. v378 : expand sourced English foreign arrivals 1978-89 and wire Scotland (no SFA residency ban; dated Scottish arrivals + the same pre-emption mechanic). v377 : 1978 English foreign-player unlock (enforced pre-1978 ban, two-permit cap, sourced real arrivals, pre-emption offers). v376 : 80s commentary contrast (goals/minutes readable on cream) and heavy Anton MATCH! masthead. v375 : punchy 1980s in-game skin (Barlow body, readable LEAGUE PLAYED, finished status bar). v374 : era-correct substitutes (match-day wording and UI), trialist/free/youth/generated wages from ERA_ECONOMICS, era-appropriate generated names. v373 : real 1981-82 Scotland opening squads; specific 1981/1986 Scotland positions; season-keyed sourced ground capacities (SCO 1975/81/86, ENG 81/86); wiki winger/wide labels never fall back to Centre Midfielder (Chris Waddle). v372 : country-and-season-keyed cup names (Milk/Littlewoods vs Bell's/Skol), even 80s menubar, club-and-era-scoped DOBs (Colin Gibson), specific 1981/1986 ENG positions. v371 : league position hidden until a league match is played; non-league headings follow nonLeaguePyramidName() by season. v370 : embed Anton/Alfa display faces, align DATA, sourced 81/86 full-back sides, drop unsourced masthead prices. v369 : era leftover chrome + 1980s/70s type pass. v368 : 1960s-on scouting finds real Football League (and Scottish) gems from the save, scaled to division. v367 : sided positions and matching 4-4-2-era lineup slots. v366 : assistant manager staff post. v365 : era-relevant formations and styles. v364 : sourced positions and era vocabulary. v363 : Home Championship ends 1983-84; player cards follow the current season with 70s/80s skins; nav data link matches menubar type; staff titles map by season. v362 : start-up lists are one item per row, punchy headings, short notes, no default blue underlines; also v361 : punchy start-up screen (title, era, country, club, load) with compact text links; era skins take over once a save starts or loads; also v360 : 1981-82 ENG Fourth Division real opening squads; also v359: era economics (wages, bank, gates, fees, non-league caps), pre-season friendlies from 1961-62, era-aware youth/amateur language, compact UI type scale; also v358 : 1981-82 ENG Third Division real opening squads; era-aware manager job title (secretary-manager only to 1958-59); also v357: 1981-82 ENG Second Division real opening squads; also v356: 1981-82 ENG First Division real opening squads; also v355: 1986-87 sourced DOBs, sourced 1970-86 referees, ENG 3rd/4th picker, SCO Second Division picker/table, Spain Grupo II label, era-true non-league lists, snapshot uses the live era's clubs. v354 : snapshot/audit hook real DOBs and referee pools (coverage + thin/pool-only flags). v353 : season rules calendar, snapshot loader, data audit tool. v352 : quick data-audit + history-audit fixes (no new players/managers). v351 : staged era commentary, season-auto voices, tension layer. v350 : Turnstile and Programme masthead season lines follow the save's current season (Pink has no fixed season line in the masthead; the status bar already uses seasonLabel); v349 : 1986-87 England + Scotland brought up to the 1946-47 standard — real sourced squads and a real sourced opening manager for all 130 clubs (92 ENG + 38 SCO), no 1975/1981 name reuse, no generated pads; v348 : 1986-87 England + Scotland (first Football League play-offs, including one top-flight club in the Second Division play-offs; English clubs banned from Europe after Heysel; Littlewoods Cup / Skol Cup; SCO Premier 12 / First 12 / Second 14; ENG 3pts, SCO 2pts, one League substitute); v347 : Match (1980s) skin adopted from 1981-82 by current season (masthead + all screens, compact text links); v346 : 1981-82 England + Scotland (ENG 3pts, SCO 2pts, GD, Shoot! until Match skin approved); v345 : 1975-76 England + Scotland (Premier Division begins; ENG goal average 1975-76, GD from 1976-77; Shoot! via season skin); v344 : skin / programme chrome / commentary voice follow CURRENT season (pink..1958, turnstile 1959-65, programme 1966-69, Shoot! 1970-80; 1981+ stays Shoot until 1980s skin approved); plain XI already season-based from 1969; v343 : 1970s Shoot! / Goal magazine theme adopted for 1970-71 (ENG+SCO); 1975-76 era un-paused for next version; v342 : 1970-71 gap fill (real squads Wikipedia/Wikidata, managers, colours, grounds audit); v341 : 1970-71 England + Scotland start (existing programme theme; Shoot! preview not adopted); plain numbered XI via progEra fallback; v340 : new-game flow is ERA then COUNTRY then CLUB (compact text links); existing saves still load ; v339 : person and club names are never re-cased by the era sentence-case layer (Fosco Risorti, not Fosco risorti); Team Selection VIEW is a small text link ; v338 : the matchday programme is always the HOME club's (home colours, notes, pen pictures; we appear as the visitors on away days) ; v337 : foreign club names keep their real capitals in tables (Hellas Verona, Serie B) ; v326 : REAL sourced referees per era and country (no more invented pool / misattributed name); era commentary built into the game (1946/1950 present-tense wireless + past-tense newspaper report at full time, 1959 floodlit newsreel, 1966 highlights voice), every line driven by a sim event; short club names (Wolves, Spurs, Forest...) with the full name on first mention in the report; clock shown cleanly (HT/FT, 46 after the interval, 45+n, 90+n); 8 more real players' dates of birth sourced. v325 : real players' ages worked out from real dates of birth (the squad was being built against a stale season label, so 1950/1959/1966 starts showed real men as 15) ; v324 : era matchday programmes (1946/1950 folded sheet with a plain numbered list and half-time key, 1959 two-colour with pen portraits, 1966 glossy with Today's Visitors and a pitch in each side's real formation), all read from the save and different every match ;  v323a : every number on a player card (attributes, ability, reputation, wage) is rounded to a whole number at display ; v323 : era player cards (1946 cigarette card, 1959 gum card, 1966 sticker) in the Player File, drawn from the save's own data ; the Scottish status bar shows the real division (DIV A / DIV B before 1955-56, DIV 1 / DIV 2 after) instead of the English DIV 1 ; v322 : (merged on v321b)  Scotland in 1946, 1950 and 1959 (Division A/B/C, real clubs, managers, squads, League Cup and Scottish Cup, the 1955 enlargement) ; v321b : sentence-case layer cases a word split by hot-letter spans as one word, commentary name case, scorer spacing ; v321a : modal boxes cap at 90vh and scroll ; v321 : League Cup ties settled by the rules of the day (extra time, second replays, penalties, play-offs) ; v320 : Europe polish (calibrated nations, sourced venues and editions, League Cup route) ; v319 : European competitions ; v318 : Scottish League Cup (1966-67 sectional format), job offers and cross-border moves in Scotland ; v317 : Scotland 1966-67 (Division One + Two, real clubs/managers/squads, Scottish Cup, start at a Scottish club); v316 : era-accurate formation timeline (adoption by date, novelty cost, AI clubs adopt gradually, true pitch shapes for 4-4-2/4-2-4/4-3-3/sweeper); v315 : 1966-67 events, real signings on their dates, manager changes, corrected start squads; v314 : Div 2-4 1966-67 squads + managers, all four 1966 tiers playable */
+var RETROMATCH_VERSION = 'v601'; /* v547 : Spain opens in every era : 1946-47, 1950-51, 1959-60, 1966-67, 1970-71, 1975-76 and 1986-87 beside 1981-82, with the real clubs, squads, coaches, grounds and fixture lists, and 1986-87 played in its real two phases. Data, season-end rules, tables and picker only, no match-engine change. */ /* v546 : Italian tactics throughout the eras (option a) */ /* v545 : start screens keep their own words; one suspension rule per country, and a pending ban leaves him in the side; the player-card header names its own country; Italian and Spanish summer moves are spread over the real window; NASL wages follow reported star contracts, and Warner Communications (and Madison Square Garden at the Diplomats from 1980) cover losses. No match-engine change. */ /* v544 : Spain 1981-82 opens as a start : the real Primera and Segunda clubs, squads, coaches, grounds and fixture list, pesetas at the year's rate, the Copa del Rey with its real draw and dates, and the season's moves, youth debuts and coach changes. Data, cup page routing and picker only, no match-engine change. */ /* v543 : NASL 1976 onward inside the 1975 save (dev) */ /* v539 : Italy 1970-71 and 1975-76 open as starts : real Serie A and Serie B clubs, squads, dates of birth, coaches, crowds and fixture lists, with each era's history of moves, youth debuts and coach changes. Data and picker only, no match-engine change. */ /* v538 : Italy opens in 1946-47, 1950-51, 1959-60 and 1966-67: real dates of birth and playing roles from each player's it.wikipedia article, the real Serie A and Serie B fixture lists on their real days, every listed squad real (no generated players), and the clubs outside Serie B kept to those whose real squad for the season is known. */ /* v506 : RET-22 follow-up: club names by era (A.C. Torino before 1977, C.F. Barcelona to 1973, Atletico de Bilbao to 1971, Real Gijon to 1969, Borussia Muenchen-Gladbach in 1959-60, A.C. Milan then Milan A.C. from 1962), Milan and Internazionale in Italian saves, Bayern and 1860 Muenchen in West German saves, Scottish contract and tactics wording, no doubled cup name in commentary, no League Cup page abroad */ /* v503 : Italy 1986-87 playable : the real Serie A (16) and Serie B (20) with clubs, grounds, crowds, opening coaches and squads, the real fixture list, the Coppa Italia 1986-87 in its real format, the 1986 totonero points and bans, the 1984-87 block on signings from abroad (promoted clubs excepted), three foreigners from 1988-89, and the Italian history 1986-92 (moves, coaches, youth debuts, news). Data and rules only, no match-engine change. v502 : /* v502 : Spanish and West German youth wording (the cantera and the juveniles; the Jugend, the A-Jugend and the Amateure) and League Table tabs outside England : no English Third/Fourth Division tabs in Scottish, Italian, Spanish or West German saves, levels the save does not simulate get no tab, the rest carry the save's own names (Serie A/B, Division A/B/One/Two, Premier/First/Second, Primera/Segunda Grupo I/II, Oberliga/Amateurliga/II. Division, Bundesliga/Regionalliga), our league first then top down. Loading or starting an English save after a foreign one in the same tab puts the English names back (no Serie A/B tabs in an English save). Display only, no engine change */ /* v501 : the Coppa Italia 1967-68 to 1980-81 in its real formats (groups of four and five, two-legged rounds, final groups and Finals, the real draw and dates). Competition rules and data only, no match-engine change */ /* v500 : First Team Squad columns in every era (whole-number age, nationality, reputation as stars, form, morale and contract in the right columns; a 1970-71 or earlier save loaded after an 80s one no longer leaves the eight-column header over five-cell rows). Display only, no match-engine change */ /* v499 : Italian, Spanish and West German saves without English or Scottish carryovers (scouting regions, contacts and the hire list by country, native staff names, training, tactics, coaching-course, contract, honours and club-name copy), Scottish scouting by Scottish patch; old saves repaired on load. Copy, names and data only, no match-engine change */ /* v498 : the Coppa Italia 1958-59 to 1966-67 as it was (Serie A and B, one-match knock-out ties, real draw, dates and Final grounds, replays to 1959-60, penalties from 1960-61). Competition rules and data only, no match-engine change */ /* v497 : Italian history in every era (1946, 1950, 1959, 1966, 1981 starts) : real coach changes, dated transfers, youth debuts, national news and Superga from it.wikipedia; pre-1966 foreign-player rules. Data, news and registration rules only, no match-engine change */ /* v496 : era parity round 6b : a manager can go and watch the next opponent from 1946 (shape, danger man, form; Plans from 1966), Jimmy Murphy at Manchester United from 1946, zonal marking for Italian sides from 1981 with Italian copy (840-game check in range) */ /* v495 : Italy quick fixes : source notes off three Italian player names, Italy's closed borders 1965-80 (no players from foreign leagues), Italian youth wording (youth sector, Primavera from 1962-63). Data, copy and registration rules, no match-engine change */ /* v494 : era parity round 6a : Italian, West German and Spanish pre-season friendlies against their own lower sides or a touring club, West German and Spanish reserves (the Amateure, the filial clubs), fourth-wall lines rewritten in-world. Copy and data only, no match-engine change */ /* v493 : era-correct division names in every season (Third Division (South)/(North) only before 1958; board targets, job-move labels and certainty lines use the live name for England, Scotland and Italy; a saved board target is repaired on load). Display only, no match-engine change */ /* v492 : era parity round 5 : defensive and attacking styles in every era, beside the shape's style of play before 1966, computer styles from 1946 (840-game check in range) */ /* v491 : era parity round 4 : a set-pieces week from 1966 (a practice-match week at half the effect before that), the Next Lot week from 1966, computer training weeks from 1946 (840-game check in range) */ /* v490 : era parity round 3 : corner and free-kick takers, and the left-out word, in every era (human side only; 840-game check identical) */ /* v489 : era parity round 2 : Italian style and training copy, an Italian sample week, Scottish and Italian reserve competitions by era (copy and data, no match-engine change) */ /* v488 : era parity round 1 : form chips, captain and form guide, freshness, the Next Lot card, the tactics pitch, the Plans box and the clash box in every era; era sample midweeks; no telex tray before 1981 (display only, no match-engine change) */ /* v487 : Italy 1981-82 : the real Serie A and Serie B fixture lists (RSSSF, it.wikipedia), the Totonero bans (Paolo Rossi out until the end of April 1982, Cacciatori, Manfredonia and Giordano all season) with the four rated on their last unbanned season (1979-80 Serie A games by the build rule, an Italy international counted at the top rank : Rossi, Giordano and Manfredonia 4, Cacciatori 3) instead of a zero-games 1, Roberto Bacchin at Udinese only, Mauro Ioriatti spelt as registered, and 9 more dates of birth. */ /* v486 : once a penalty is awarded, the commentary stays on that spot-kick until it is taken (no throw-ins, other attacks, crowd or weather filler between the award and the kick); the run-up, protests and a booking of the offender may still be told, and the allocated taker takes it unless he is off the pitch. Display only, no match-engine change.   watch reports and the 1980s next-lot card now name the opposition's actual Plans (and, from 1981, their defensive and attacking styles) from the same source the match uses; a 1966 manager's look catches the most obvious one or two, a later or better scout catches more, and a weaker scout may miss one but never invents one. No match-engine change.  v484 : Italy 1981-82 audit follow-up: 816 of 827 real dates of birth (Transfermarkt 81/82 squads fill most of the it.wikipedia gaps), and real colours for Avellino, Ascoli, Cesena, Perugia, Pescara, Lecce, Rimini and Cavese from it.wikipedia. */ /* v483 : real dates of birth for Italy 1981-82 (737 of 827 Serie A/B players; ages as of 16 Aug 1981, e.g. Franco Baresi 21, Bergomi 17), Italian names without wiki numerals, and dates of birth for nine foreign signings in England and Scotland (Borota and Jesper Olsen ages corrected). v482 : v482 : opposition watching from 1966 (the manager can go and see the next opponents) and a full-time scout who can be sent to watch them from 1970, with report detail scaling by era and by the scout's standing; the existing transfer-scouting network and danger-man training week are unchanged, and there is no match-engine change.  v481 : sourced 1966-67 Scottish ground capacities (Hampden 135,000, Celtic and Rangers 80,000, Motherwell 35,000, Hearts 49,000, Partick Thistle over 40,000 from Inglis and contemporary records, each with capSrc); the other 32 clubs keep the v317 estimate, marked estimated; 1970 inherits via reuse; 1975 and 1981 Inglis/Rothmans rows unchanged.  v480 : open 1946-47 through 1975-76 in the era picker for England and Scotland; Italy stays available in 1981-82; Spain stays closed.  v479 : real Scottish League Cup sections, official match dates, and knockout pairings (winner-of-section, including the supplementary tie) for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71 and 1975-76, transcribed from the fitbastats season-page cache. 1981-82 official dates and the 1986-87 Skol Cup path are unchanged. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v478 : sourced Scottish ground capacities for 1975-76 from Rothmans Football Yearbook 1975-76 (clear OCR figures) with existing 1975 Inglis Safety Act figures preferred where they conflict; 1970-71 Rothmans has no Capacity field so only contemporaneous Inglis figures that honestly apply in 1970 (Motherwell 35,000, Hampden 135,000) are used, and the rest keep the 1966 copy; Forfar Athletic and Albion Rovers 1981/86 take their genuine Rothmans 10,000 with a source line; Hamilton Academical and Cowdenbeath stay unsourced. Era picker still 1981 and 1986 only. The era picker still offers only 1981-82 and 1986-87.  v477 : official English League Cup round dates for 1966-67, 1970-71 and 1975-76, taken from the Wikipedia Football League Cup season pages (the main midweek of each round, same method as the 1986-87 dates). The League Cup did not exist before 1960-61, so earlier closed seasons are unchanged. Existing 1981-82 and 1986-87 dates are unchanged. The era picker still offers only 1981-82 and 1986-87.  v476 : Scottish League home shirts for 1946-47, 1949-50, 1959-60, 1966-67, 1970-71, 1975-76, 1981-82 and 1986-87, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. Existing 1981 and 1986 shirts are unchanged. The era picker still offers only 1981-82 and 1986-87.  v475 : English League home shirts for 1946-47, 1950-51, 1959-60 and 1966-67, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1970, 1975, 1981 and 1986 shirts are unchanged.  v474 : English League home shirts for 1970-71 and 1975-76, read from Historical Football Kits season drawings (Wayback copies). Each entry names its source drawing. A club with no drawing for that season keeps its old kit. 1981 and 1986 shirts are unchanged.  v473 : staged single-box commentary for the closed English and Scottish eras (1946-1975): the same pop-up path as 1981, hooked to the era banks already in the file, no substitute lines before the real change in the law (England 1965-66, Scotland 1966-67), and era vocabulary (the W-M and the pyramid, centre-half, centre-forward; no 4-4-2 talk before it belongs). 1981 and 1986 wording and the goal-roll stream are unchanged.  v471 : Italy 1981-82 playable : Serie A (16) and Serie B (20) with the real clubs, grounds, opening coaches, squads from the 1981-82 club-season pages with sided positions, one foreigner per Serie A club (none in Serie B), five on the bench and two substitutions, Serie A average crowds; the 1981-82 Coppa Italia as it was (seven groups of five from 23 August, the holders Roma in at the quarter-finals, two-legged ties to a two-legged final, away goals, extra time, penalties); Serie C1 1981-82 as the pool. v470 : /* v470 : real Scottish squads 1970-71 and 1975-76 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; unsourced real Forward -> Striker (4-4-2 era); generated men kept only where no source names a player v469 : v469 : 1981 and 1986 Scottish grounds use sourced capacities (Rothmans Football Yearbook 1981-82, and Inglis where that is the better figure); Scottish 1981 and 1986 positions, and a conservative English scan, come from Neil Brown and the named sources (Pat Bonner is a goalkeeper, Kenny Dalglish a striker); Scottish pre-season friendlies are mostly other Scottish league clubs; clicking a club in the League Table opens its squad in every country. */ /* v468 : two compatible defensive styles can be picked together (pressing and the offside trap, man-marking and pressing, man-marking and the offside trap, and a few others; incompatible pairs are blocked). Their combined effect is not simply added. Post-match talks depend on the result, the margin, home or away, the opposition, and the run of play, from praise to a proper bollocking, with era-voiced reactions. European away ties have a made-up referee from a neutral country, in the era style. v467 : formation and training familiarity -- a new game starts the era's usual shape fully learned (old saves that already have a map are left as they are), similar shapes share some of that familiarity, Plans are kept per shape, the Tactics note no longer talks as if a known shape is being learned from scratch, and weeks of a training method are kept (with a slow fade) so switching away and back does not forget them; plus  real Scottish squads 1966-67 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 228->315 of 355, D2 105->128 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v465 : v465 : Milk Cup / League Cup two-legged ties: extra time (and the era's tie-breaker) are played in the live match, never resimulated afterwards; 1981-82 goes to extra time, then away goals, then penalties; the news, Vidiprinter and bonuses follow that result and use the era name (Milk Cup in 1981-82). v464 : real Scottish squads 1959-60 from match line-ups (fitbastats, londonhearts, club archives) with shirt-number positions; D1 real 226->378 of 391, D2 99->163 of 331; unsourced entries keep their broad position; generated men kept only where no source names a player v463 : v463 : real Scottish squads 1949-50 from match line-ups (fitbastats, club archives) with shirt-number positions; D1 real 198->359 of 364, D2 77->157 of 296; generated men kept only where no source names a player v462 : v462 : the 1986-87 Skol Cup as the real straight knock-out -- first round 12-13 August, second 19-20 August, third 26-27 August, quarter-finals 2-3 September, semi-finals 23 and 24 September at Hampden, final Sunday 26 October 1986 at Hampden; one match a tie, extra time and penalties, no replays; each tie on the Vidiprinter once, on its own date. v461 : real Scottish squads 1946-47 from match line-ups (fitbastats, club archives; phase3/sq/1946/squads.tsv), shirt-number positions, generated men kept only where no source names a player. v460 : v460 : commentary -- one story per move (the man who hits the long ball is not the winger a moment later), a corner announced once with its taker named, and a header that goes off target is a header from a delivery or none. v459 : money and crowds -- Divisions Three and Four of the 1981 price list, Rothmans 1981-82 seat figures, wages no longer clipped to £100 a man after 1961, the rest of a big club's running costs from 1981, and the real 1981-82 Scottish League Cup knock-out nights. v455 : centre-halves are rare in open-play attacks in the commentary (kept for set pieces and defending), display only; and the allocated corner taker names every corner for his side while he is on the pitch : the corners won from shots and saves and the log-only corners (both picked a random man before) now use him, the computer side keeps one taker. v454 : headers only finish a cross, corner or free-kick (a worked ground move ends in a shot, volley or placed finish, display only); the corner taker is one chosen man while he is on the pitch; VAT (15% from 1979) comes off every gate. v453 : real admission prices per club from 1981-82 (the 1981 newspaper list of the 92 clubs where its figures are published; Manchester United from red11.org), the gate split between seats and terrace by the ground's own seat figure, later seasons scaled by the documented rise; Scotland, the closed eras and unsourced clubs keep the calibrated figure. v452 :  /* v452 : (G) about one goal in ten in the 1980s is told as a follow-up (parry, rebound), scorer and score unchanged, display only; (H) the out-of-position cost is graded by how far a man is from his own position (next door little, a line away more, across the pitch or in goal most), moved by his own attributes, average kept at the old flat charge, the grade shown on the lineup screen and pitch. v451 :  /* v451 : (A) the rest of our division plays its REAL fixtures on their real dates in 1981-82 and 1986-87 (and Scotland where sourced), no pre-season catch-ups in pattern seasons, so the table, the rivals note and the fixture list agree; (B) the club office gate figure is labelled as our share (after the 4% levy and visitors' 20%) with the gross beside it, and the press line's Attendance is the crowd, not last week's gate money; (C) the open-play assisted-goal pool no longer holds a free-kick line, so an open-play move never ends 'floats the free-kick in'; (D) the Full commentary is written from the pop-up itself, so it is the exact record of what was shown, simmed or watched; (E) most open-play moves now build through two or three named passes of the same side, in the pop-up and the log; (F) the defender who deals with an attack is on the side it comes down (left attack -> right-back or centre-half, central -> centre-half or sweeper, far post -> far full-back); (I) the live board reads home first, as the scoreboard, and AROUND THE GROUNDS is a looping ticker. */ /* v450 : (1) multi-part surnames are shortened whole in every name-shortening path (Van den Hauwe, St John, De Sisti, Di Stefano), the particle matched in any case. (2) 1975-76 England sides with one goalkeeper get the real second keeper from 11v11's 1975-76 player lists (phase3/m9/keepers.tsv); Stoke City stays at one (11v11 lists only Shilton, and John Farmer left in summer 1975). No change to move lengths. */ /* v449 : Chris-approved batch (20 Nov 11:29). (1) 1986-87 draws : a late-game draw hold on the 1986 calibration row only (from 75', level score x0.965 both sides, one goal down x1.035 for the trailing side), 1981-82 and earlier unchanged. (2) the 12 1981-82 grounds with no capacity filled from the Rothmans Football Yearbook 1981-82 (phase3/m8/caps81.tsv). (3) squad pads : the v412 build minimum lowered to GK 2 / DEF 4 / MID 4 / FWD 4, 16 players, and the generated pads it no longer needs dropped from England 1970-71 and 1975-76 (1966-67 pads are all still needed at 16). (4)-(6) 1980s pop-up commentary, display only : a pre-match welcome, multi-pass build-ups, a few error-led chances. */ /* v448 : tactics engine batch (approved). 1980s sweeper shapes are a defensive option rather than a points loss (an ordinary eleven x0.92 for, x0.96 against; real tacklers at full strength about level with a learned 4-4-2; behind x0.92, was x0.74). Shut up shop 0.72 for, 0.74 against (was 0.68) so it trades goals about evenly. The late press tires on outfield stamina only, graded from 13 (was keeper included, all or nothing). A sweeper on its own now cuts a man in the hole to 70% as intended. Ross Jenkins 6ft 4in. */ /* v447 : Phase 3 mini-phase 7 (closed-era gaps, ground capacities). The 24 English 1970-71 / 1975-76 grounds that had no capacity (12 each) now carry the figure from that season's Rothmans Football Yearbook (1970-71 and 1975-76 editions, scanned on the Internet Archive; phase3/m7/caps.tsv). Rows carry until:1980 so the playable 1981-82 / 1986-87 seasons are unchanged. 1950/1959/1966 gaps left: no open per-season source found. Data plus a one-line until check in groundCapLookup : no engine or commentary change. */ /* v446 : Phase 3 mini-phase 6 (closed-era gaps, positions). 232 real 1970-71 / 1975-76 England players left as generic Forward / Half-Back / Defender retagged to the most specific sourced position (phase3/m6/positions.tsv: Neil Brown season codes, 11v11, Wikipedia infoboxes checked against club and years); 25 unsourced Forwards become Striker (13 Nov rule); Mark Wallington (Leicester 1975) corrected to Goalkeeper. 117 defenders stay Defender (no source more specific than D). Squad data only : no engine or commentary code change. */ /* v445 : Phase 3 mini-phase 5 (closed-era gaps, Scotland). The 36 generated managers left in Scotland's 1970-71 Division Two (12) and 1975-76 First/Second Divisions (24) replaced by the real man in charge on each season's opening day (phase3/m5/managers.tsv: fitbastats.com match records + Wikipedia manager lists); Clyde 1975-76 corrected from Bill Munro (Clydebank's manager) to Stan Anderson. Data only : no engine or commentary change. */ /* v444 : the era's everyday shape no longer starts unlearned (a reset wiped the new-game seed, so every 1966+ side played its first 14 matches at x0.92, about -5 ability points; same on a club move); Layer 2 goal scales recalibrated with the shape learned. Earlier : */ /* v443 : Phase 3 mini-phases 1-3 (closed-era gaps). M1: the 50 generated managers left in England's closed eras (1950-51 Div 3N x3, 1959-60 Div 4 x2, 1970-71 Div 3-4 x11, 1975-76 Div 3-4 x34) replaced by the real man in charge at the start of each season (phase3/m1/managers.tsv), dagger markers removed. M2: the three thin 1959-60 squads (Darlington 6->23, Crewe Alexandra 11->27, Queens Park Rangers 12->19) completed from 11v11.com season rosters. M3: 1966-67 Div 2-4 squads take their real men from the 11v11.com 1966-67 rosters (+400 real; generated filler 164 -> 66, kept only where the roster cannot fill 2/4/4/4); men already at another 1966-67 club are not doubled. Data only : no engine or commentary change. */ /* v442 : Layer 2 of the 1980s match-flow plan (Chris 19 Nov), 1981-82 and 1986-87 only : set pieces are a real goal route (about a quarter of goals), goals come a little later in each half and a side a goal down late throws men forward, names taken at the era rate (about 2 a match); goals a game held by the 840-game check. The narrator's share of the play follows the engine's block goal rates */ /* v441 : Phase 2 batch E. Four more dated club scouts (Ron Gray, Bill Nicholson, Ron Yeats, Ron Gingell) ; retired-player scouts found again past 41 (date of birth read in the season of the squad they are found in) ; nobody still playing is offered as a scout ; foreign men only when their career is known to be over. No engine change. */ /* v440 : 1980s commentary Layer 1 (Chris 19 Nov): the score no longer shows before a goal (v438 bug); the commentary tells the rest of the match between the sim events (throw-ins, goal-kicks, back-passes, offsides, long shots, corners), every shot told counts on the board, full-commentary-only lines stay out of the pop-up. Display only, no engine change */ /* v439 : Phase 2 batch D. Computer-v-computer results use the v427 plan figures (v439AiPlanSide), from 1966-67 as in your own matches; target-man fit uses a strength rating from real recorded height and weight. Match-engine change : 840-game check in WIP_NOTES. */ /* v438 : 1980s commentary steps 2-5 (Chris 19 Nov): a staged opening, the kick-off after a goal, the corner after a save behind, the foul before a booking, moves that keep their men, flank and story, 1980s events in quiet spells (offside trap, back-pass to the keeper, long throws), late tension. Display only, no engine change */ /* v437 : Cup dates (Chris 19 Nov): 1981-82 League Cup named the Milk Cup, real 1986-87 Littlewoods Cup dates, the real 1982 FA Cup Final replay date (27 May), Luton Town out of the 1986-87 Littlewoods Cup. Friendly programmes: foreign sides with no researched squad get made-up names from their own country, every side names a number 12, the manager writes his own notes, a foreign host prints its own name, colours and language. Transfers: accepted offers complete (a man with no nationality on file no longer counts as an overseas player), the League rule is checked before money moves, old saves with a paid-but-missing signing complete on load. The telex tray shows only what still needs attention. */ /* v436 : 1980s commentary step 1 (Chris 19 Nov): the men on the pitch named, set-piece takers kept, labels from the event, man of the match read out, the clock with the line, injury time played, shots and corners on the board counted from the commentary. Display only, no match-engine change. */ /* v435 : Phase 2 batch B. 1980s commentary (display only): cards worded by the rules of the day (none in English domestic football 1981-82 to 1986-87), sendings-off built up in stages, back-passes, keeper-error goals, pitch wording, club initials, build-up lines kept in the full commentary behind a button. No match-engine change. */ /* v434 : Phase 2 batch 1. Caps for seven men from RSSSF and match lists; Scottish club histories; real 1986-87 FA Cup dates (fixes own-division clubs ending short); hardened injury-parity check. No match-engine change. */ /* v433 : Phase 1 batch 6. Six more English home shirts (1981-82 Colchester, Blackpool, Mansfield, Northampton; 1986-87 Darlington, Lincoln) and Scottish League dates of birth, nationalities and caps from Wikipedia. No match-engine change. */ /* v432 : Phase 1 batch 5. English League dates of birth (761), nationalities (972) and caps (20) for 1981-82 and 1986-87 from 11v11; one build-up line reworded so it no longer reads as a spoiler. No match-engine change. */ /* v431 : Phase 1 batch 4. Scottish League home shirts for 1981-82 (34 of 38 clubs) and 1986-87 (36 of 38), read from Historical Football Kits drawings. No match-engine change. */ /* v430 : Phase 1 batch 3. Real Scottish League fixtures for 1981-82 and 1986-87 (londonhearts.com); a Scottish club now plays its real 36, 39 or 44 games (three or four meetings from 1975-76), not a 22- or 18-game double round robin. No engine change. */ /* v429 : Phase 1 batch 2. Real 1986-87 Football League fixtures for all 92 clubs (11v11 played dates), on the 1981-82 model. No engine change. */ /* v428 : Phase 1 batch 1. Scotland 1981-82 squads filled from match line-ups (Arbroath, Sons, Arab and Bankies archives): every club has a keeper and at least 16 real men; eight more 1980s home shirts (Preston, Bournemouth, Aldershot, Stockport in both eras) from Historical Football Kits drawings; Scottish Action Files no longer re-word Scottish Second Division as Premier. No engine change. */ /* v418 : World Cup screen is the approved wallchart (real results as they stand on the save date, finals and bracket filling in as played, buttons only, single title); Mick Harford's hair corrected to dark from a photo source. */ /* v417 : urgent home-page fix. Every blue or underlined link is now a button (yellow chips with a selected state on the 80s skin), no spaced colons on screen, the team-sheet deadline reads off the real match date and kick-off, and the 1981-82 League Cup First Round uses the real ties and byes. */ /* v416 : Phase 3 continue. Scotland 1975-76 and 1970-71 squads filled from sourced appearance lists, Wikipedia season/career-span pages and Wikidata P54/P413; 1970 and 1975 stay Coming later. */ /* v414 : Phase 3 continue. England 1970-71 Divisions 2-4 remaining 32 all-generated or near-all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1970-71 season page exists). 1970 and 1975 stay Coming later. */ /* v413 : Phase 3 continue. England 1975-76 Divisions 2-4 remaining 63 all-generated clubs filled from 11v11 + Neil Brown (+ wiki where a real 1975-76 season page exists). 1975 stays Coming later. */ /* v412 : Phase 3 start. England 1975-76 position retags (QPR, Luton, Hereford, Spurs, Forest) and real First Division squads for Birmingham, Wolves, Burnley and Sheffield United, sourced from Wikipedia season pages, 11v11 and Neil Brown (Wayback). England 1970-71 0-GK dumps replaced with sourced squads (Everton, West Bromwich Albion, Oxford, Orient, Halifax, Rotherham, Wrexham, Barnsley) and Luton 1970 junk rows removed. 1975 stays Coming later (Scotland not ready). Existing 1975/1970 saves keep the squads they were opened with. No engine change, no start-screen era opened. v411 : 1981-82 historical league fixtures for all four English divisions (played dates; FIXTURES_1981_82.md). No engine change. v410 : tidy-up: other-league tables in 1980s saves (WORLD_SEEDS for 1981-82 and 1986-87, one division per screen, missing countries hidden); formation wrinkles count in matches (4-4-2 in the hole, midfield-three two-holding / one-holding) as small capped effects within TACTICAL_EXTRAS_CAP 3.5, same rules for AI; 1981-82 regional scout slots filled with retired real players who have a sourced nationality, else generated and flagged in data only; sourced 1980s keeper shirts where found. No new v396 preview shipped live. v409 : United and Luton Town opening-squad league career tables to the save cut (29 Aug 1981 / 23 Aug 1986), current-spell apps counted through the previous complete season. No match-engine change. v408 : 1980s Action File centrepiece on the Squad screen, wired to live attributes, caps, personality and league careers (no invented careers); Data tab and unsourced wording removed; formation wrinkles on the pitch are visual only; transfers and league tables use section buttons; styles show the selected pair and point to the week's training. No match-engine change. v407 : 1980s squad screens and player files, cut-date caps, sourced nationality, personality, GK attribute spreads, opening-squad date fixes, and a 1986-87 home-edge tweak (12.50). v404 : per-player morale and form (rolling last-five marks), shared cap with tactical extras, match captain when the skipper is out, press line after big games, cuttings otherwise, left-out talks with real squad men, and a Wants a rise flag. v403 : 1981-82 and 1986-87 programmes restore the full 66 layout, restyled for the early and late 80s (United Review only for United; Official Programme otherwise). v402 : live and AI engines share one sourced era goal target (RSSSF Football League Division 1 goals-per-game and home/draw/away, interpolated between offered seasons). v401 : 1980s match day (programme first, live possession, mid-match styles, full-time talk). v400 : contracts sheet shows listed and term chips together; committee letterheads do not take an F.C. suffix. v399 : 1980s transfers and scouting (freedom of contract from 1978, tribunal, loans, telex/fax tray, regional scouts). v398 : 1980s tactics extras from the preview (named XI on the pitch, per-player familiarity pips, informational clash warnings, opposition preview, qualitative freshness, and set-piece takers). No engine retune. Penalty, corner and free-kick nominations feed the existing taker functions when that man is in the eleven. v397 : small capped match effects for the v396 cosmetic styles (pass-and-move, quick counters, patient possession, deep/sitting, set-pieces training), combined defensive and attacking styles within TACTICAL_EXTRAS_CAP 3.5, and the same styles for AI clubs. v396 : 1980s tactics and training core (era formation list, split styles, training foci, pitch orientation) built live from the preview, with no engine retune. v395 : Club Office overhaul from the preview (Finances / Ground / Staff chips, one bank figure, our transfer history, staff hire and sack, held-back development chips) and sourced 1981-82 First Division ground capacities. v394 : FA Cup Final (and other cup finals) stay on the calendar after the last league match, with a Final tab, status, news and Vidiprinter on the day; midweek catch-ups are spread with a weekly cap, a games-in-hand run-in, and no spaced colons on the cup header or season-over line. v393 : AI league home edge restored after the v392 flatten (BG/ENGINE_HOME_EDGE 10, BG_GOALS_PER_GAME 2.25, scale stays 55) and the 1981-82 fixtures/cups pass (league opens 29 Aug, 42 games, no First Division league on FA Cup R3 or Final day, sourced League Cup dates, Charity Shield news). v392 : match engine balance, vidiprinter type/speed/font, era picker, scouting re-watch. v391 : discipline, injuries and vidiprinter typing. v390 : the youth panel is era-specific (ground-staff in the 1940s-50s, apprentices from the 1960s, apprentices/associate schoolboys in the 1980s with the YTS from 1983), with sourced 1981 apprentice pay of £25 a week, short in-world copy, the correct reserve league, and no unexplained * Rep markers. Also: 1981 commentary uses mid-60s positional vocabulary (midfield, full-backs, centre-backs, front men, wide men), weights chance pairings so defenders rarely finish except at set pieces, and keeps the build-up actor as the goal-line provider on every attack. Also: 1981-82 League Cup R2 (and R1) stay two-legged — level after the second leg goes to extra time, then away goals, then penalties (Stoke v Manchester City 1981-82); a mid-save one-leg R2 with a pending replay is converted on load into the second leg, venue reversed, with an aggregate. Also: era-correct programme prices (pre-decimal d/s until Decimal Day, sourced p after; 1981-82 United 25p, red11.org), 1940s leftover tokens swept off 1981 screens, sourced 4% League levy (3% from 1985) with the away share abolished from 1983-84, one user-bank source of truth (status bar, Club Office, board, transfers) with Club Office refreshed on view and the ground-line spaced colon removed. Also: League Cup page from 1960-61 (era-named, 1981-82 format: Div 1 enter R2 two legs, R3-R5 single with midweek replays, semis two legs, Wembley final), club-name capitals swept via era-case (EURO_CLUBS), UEFA Cup dates as '16 September 1981' with full country names and 'are not involved' / two-leg final wording, World Cup page follows the save date (1982 Spain qualifying and finals, real results only up to the current date), European Championship page under Other from 1960 (unsourced editions show no fixtures yet), subtitle loses double colons, status 'Next v Swansea City'. Also: goal-count wording uses the post-goal score (not the margin), build-up names the actual crosser/passer, richer 1981 goal copy, thousands commas on every pound render, era-gated formations (no WM/2-3-5 in the 1980s; out-of-era shapes migrate on load), sourced skin tones on player cards, status-bar spacing, varied full-time/MOTM wrap-ups, no visible dagger on generated names, and kick-off/weather/pitch follow the real time of day and UK month. v388 : 1981 (and 1970/75/86) stubs reapplied on load, so AI clubs first opened after a reload keep their sourced era squads (Watford: Barnes, Blissett, ...) rather than falling back to 1946; a cached wrong-era AI squad is repaired without touching the user's team. Club panel: no 'after duty' once Entertainments Duty has ended, thousands commas on money, implausibly low last home gates recomputed from sourced 1981 figures. v387 : Two Elevens on-the-day rows add up (show concede/shape/home terms; no hidden AI boost). 1981 leftover WM no longer labels era-typical sides. v386 : AI clubs get Two Elevens modifiers (training, formation familiarity, positional fit, tactical extras, injuries) in both the table and the match engine. v385 : CTA prominence, vidiprinter contrast, on-pitch commentary names, sourced 1981-82 league gates and half-time crowd call, varied build-up and distinct corner/cross scorers, 1980s wrinkle and formation-order labels, compact injury tag, no historic intl news dump on a new save, era-scaled match bonuses and a 1981 money floor, era-styled generated staff and scout names. v384 : sourced Home Championship 1966-84, era-correct positions from the 1970s, match/function-bar contrast, match-day commentary/subs, dated Club News. v383 : real named assistants where sourced; vacant post and advertised applicants otherwise. v382 : era-scaled ground upkeep, travel and signing-on fees (no leftover 1946 £18 weekly bill in the 1980s). v381 : 80s contrast (Action File card, Two Elevens, theme-match WCAG sweep) and strip player-facing developer notes. v380 : remove fourth-wall wording from foreign, what-if and pre-emption news. v379 : what-if offers for sourced foreign players who never joined a British club 1978-89. v378 : expand sourced English foreign arrivals 1978-89 and wire Scotland (no SFA residency ban; dated Scottish arrivals + the same pre-emption mechanic). v377 : 1978 English foreign-player unlock (enforced pre-1978 ban, two-permit cap, sourced real arrivals, pre-emption offers). v376 : 80s commentary contrast (goals/minutes readable on cream) and heavy Anton MATCH! masthead. v375 : punchy 1980s in-game skin (Barlow body, readable LEAGUE PLAYED, finished status bar). v374 : era-correct substitutes (match-day wording and UI), trialist/free/youth/generated wages from ERA_ECONOMICS, era-appropriate generated names. v373 : real 1981-82 Scotland opening squads; specific 1981/1986 Scotland positions; season-keyed sourced ground capacities (SCO 1975/81/86, ENG 81/86); wiki winger/wide labels never fall back to Centre Midfielder (Chris Waddle). v372 : country-and-season-keyed cup names (Milk/Littlewoods vs Bell's/Skol), even 80s menubar, club-and-era-scoped DOBs (Colin Gibson), specific 1981/1986 ENG positions. v371 : league position hidden until a league match is played; non-league headings follow nonLeaguePyramidName() by season. v370 : embed Anton/Alfa display faces, align DATA, sourced 81/86 full-back sides, drop unsourced masthead prices. v369 : era leftover chrome + 1980s/70s type pass. v368 : 1960s-on scouting finds real Football League (and Scottish) gems from the save, scaled to division. v367 : sided positions and matching 4-4-2-era lineup slots. v366 : assistant manager staff post. v365 : era-relevant formations and styles. v364 : sourced positions and era vocabulary. v363 : Home Championship ends 1983-84; player cards follow the current season with 70s/80s skins; nav data link matches menubar type; staff titles map by season. v362 : start-up lists are one item per row, punchy headings, short notes, no default blue underlines; also v361 : punchy start-up screen (title, era, country, club, load) with compact text links; era skins take over once a save starts or loads; also v360 : 1981-82 ENG Fourth Division real opening squads; also v359: era economics (wages, bank, gates, fees, non-league caps), pre-season friendlies from 1961-62, era-aware youth/amateur language, compact UI type scale; also v358 : 1981-82 ENG Third Division real opening squads; era-aware manager job title (secretary-manager only to 1958-59); also v357: 1981-82 ENG Second Division real opening squads; also v356: 1981-82 ENG First Division real opening squads; also v355: 1986-87 sourced DOBs, sourced 1970-86 referees, ENG 3rd/4th picker, SCO Second Division picker/table, Spain Grupo II label, era-true non-league lists, snapshot uses the live era's clubs. v354 : snapshot/audit hook real DOBs and referee pools (coverage + thin/pool-only flags). v353 : season rules calendar, snapshot loader, data audit tool. v352 : quick data-audit + history-audit fixes (no new players/managers). v351 : staged era commentary, season-auto voices, tension layer. v350 : Turnstile and Programme masthead season lines follow the save's current season (Pink has no fixed season line in the masthead; the status bar already uses seasonLabel); v349 : 1986-87 England + Scotland brought up to the 1946-47 standard — real sourced squads and a real sourced opening manager for all 130 clubs (92 ENG + 38 SCO), no 1975/1981 name reuse, no generated pads; v348 : 1986-87 England + Scotland (first Football League play-offs, including one top-flight club in the Second Division play-offs; English clubs banned from Europe after Heysel; Littlewoods Cup / Skol Cup; SCO Premier 12 / First 12 / Second 14; ENG 3pts, SCO 2pts, one League substitute); v347 : Match (1980s) skin adopted from 1981-82 by current season (masthead + all screens, compact text links); v346 : 1981-82 England + Scotland (ENG 3pts, SCO 2pts, GD, Shoot! until Match skin approved); v345 : 1975-76 England + Scotland (Premier Division begins; ENG goal average 1975-76, GD from 1976-77; Shoot! via season skin); v344 : skin / programme chrome / commentary voice follow CURRENT season (pink..1958, turnstile 1959-65, programme 1966-69, Shoot! 1970-80; 1981+ stays Shoot until 1980s skin approved); plain XI already season-based from 1969; v343 : 1970s Shoot! / Goal magazine theme adopted for 1970-71 (ENG+SCO); 1975-76 era un-paused for next version; v342 : 1970-71 gap fill (real squads Wikipedia/Wikidata, managers, colours, grounds audit); v341 : 1970-71 England + Scotland start (existing programme theme; Shoot! preview not adopted); plain numbered XI via progEra fallback; v340 : new-game flow is ERA then COUNTRY then CLUB (compact text links); existing saves still load ; v339 : person and club names are never re-cased by the era sentence-case layer (Fosco Risorti, not Fosco risorti); Team Selection VIEW is a small text link ; v338 : the matchday programme is always the HOME club's (home colours, notes, pen pictures; we appear as the visitors on away days) ; v337 : foreign club names keep their real capitals in tables (Hellas Verona, Serie B) ; v326 : REAL sourced referees per era and country (no more invented pool / misattributed name); era commentary built into the game (1946/1950 present-tense wireless + past-tense newspaper report at full time, 1959 floodlit newsreel, 1966 highlights voice), every line driven by a sim event; short club names (Wolves, Spurs, Forest...) with the full name on first mention in the report; clock shown cleanly (HT/FT, 46 after the interval, 45+n, 90+n); 8 more real players' dates of birth sourced. v325 : real players' ages worked out from real dates of birth (the squad was being built against a stale season label, so 1950/1959/1966 starts showed real men as 15) ; v324 : era matchday programmes (1946/1950 folded sheet with a plain numbered list and half-time key, 1959 two-colour with pen portraits, 1966 glossy with Today's Visitors and a pitch in each side's real formation), all read from the save and different every match ;  v323a : every number on a player card (attributes, ability, reputation, wage) is rounded to a whole number at display ; v323 : era player cards (1946 cigarette card, 1959 gum card, 1966 sticker) in the Player File, drawn from the save's own data ; the Scottish status bar shows the real division (DIV A / DIV B before 1955-56, DIV 1 / DIV 2 after) instead of the English DIV 1 ; v322 : (merged on v321b)  Scotland in 1946, 1950 and 1959 (Division A/B/C, real clubs, managers, squads, League Cup and Scottish Cup, the 1955 enlargement) ; v321b : sentence-case layer cases a word split by hot-letter spans as one word, commentary name case, scorer spacing ; v321a : modal boxes cap at 90vh and scroll ; v321 : League Cup ties settled by the rules of the day (extra time, second replays, penalties, play-offs) ; v320 : Europe polish (calibrated nations, sourced venues and editions, League Cup route) ; v319 : European competitions ; v318 : Scottish League Cup (1966-67 sectional format), job offers and cross-border moves in Scotland ; v317 : Scotland 1966-67 (Division One + Two, real clubs/managers/squads, Scottish Cup, start at a Scottish club); v316 : era-accurate formation timeline (adoption by date, novelty cost, AI clubs adopt gradually, true pitch shapes for 4-4-2/4-2-4/4-3-3/sweeper); v315 : 1966-67 events, real signings on their dates, manager changes, corrected start squads; v314 : Div 2-4 1966-67 squads + managers, all four 1966 tiers playable */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -92602,6 +92602,1084 @@ if (typeof mxRec === 'function'){
   };
 }
 /* end v600 */
+
+
+/* =================== v601 : IDEAS FROM CHAMPIONSHIP MANAGER 01/02, EACH ONE DRESSED FOR ITS ERA (fix-parity/r601). Chris (t762u, 17 Dec 2026): "add in all the good ideas you have had -
+   making each of them era specific". Ideas only, no CM code or data. Off the pitch : condition between matches (in words), the trainer's / assistant's suggested eleven and squad depth,
+   press stories with a reply, the paper's player of the month, two men side by side, notes and reminders in the black book, old scout reports going stale, and a watch on other clubs'
+   men whose contracts are running down. On match day : a choice when a man is hurt but can carry on (from 1965-66, while a substitute is left), a job for one man, a named playmaker,
+   fuller figures at full time, a touch of the weather in the action lines, and key moments held a little longer. simulateMinuteBlock is not edited and no dice are drawn : every pick
+   is hashed. Engine effects come only through rmExtraItems (condition, the one-man job, the playmaker) and the manager's own click (the hobbling man). window.__rm601Off puts v600 back. */
+function rm601Off(){ try { return !!window.__rm601Off; } catch(e){ return false; } }
+function rm601Keep(nf, orig){ nf.toString = function(){ return orig.toString(); }; try { Object.keys(orig).forEach(function(k){ if (/^__rm\w*Orig$/.test(k)) nf[k] = orig[k]; }); } catch(e){} nf.__rm601Orig = orig; return nf; }
+function rm601Wrap(name, mk){ try { if (typeof window[name] !== 'function') return; var o = window[name]; window[name] = rm601Keep(mk(o), o); } catch(e){} }
+var RM601 = {pm:null, instr:null, press:null, potm:null, potmTally:null, potmMonth:null, ft:null, wx:null, lastShown:null, msg:{}};
+function rm601H(s){ var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rm601Esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function rm601Y(){ var y = parseInt(String(typeof seasonLabel === 'string' ? seasonLabel : '').split('-')[0], 10); if (isNaN(y)) y = (typeof eraTacticsYear === 'function') ? eraTacticsYear() : 1946; return y; }
+function rm601C(){ return (typeof gameCountry === 'string' && gameCountry) ? gameCountry : 'ENG'; }
+function rm601Band(){ var y = rm601Y(); return y < 1960 ? 46 : y < 1970 ? 60 : y < 1980 ? 70 : 80; }
+function rm601Brit(){ var c = rm601C(); return c === 'ENG' || c === 'SCO'; }
+function rm601Sur(n){ var q = String(n || '').split(/\s+/); return q[q.length - 1] || String(n || ''); }
+function rm601Iso(d){ d = d || currentDate; try { return (typeof isoOf === 'function') ? isoOf(d) : d.toISOString().slice(0, 10); } catch(e){ return ''; } }
+function rm601Days(iso){ if (!iso) return 0; var t = new Date(String(iso).slice(0, 10) + 'T12:00:00').getTime(); if (isNaN(t)) return 0; return Math.floor((currentDate.getTime() - t) / 86400000); }
+function rm601Nice(iso){ try { var d = new Date(String(iso).slice(0, 10) + 'T12:00:00'); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()] + ' ' + d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear(); } catch(e){ return String(iso); } }
+function rm601Chip(label, warn){ try { if (typeof yellowChip === 'function' && typeof v404IsEighties === 'function' && v404IsEighties()) return yellowChip(label); } catch(e){} return ' <span class="chip-yellow' + (warn ? ' warn' : '') + '">' + rm601Esc(label) + '</span>'; }
+function rm601ById(id){ return (typeof squad !== 'undefined' && squad) ? squad.find(function(p){ return p && p.id === id; }) : null; }
+function rm601El(id){ return document.getElementById(id); }
+function rm601Box(id, anchor, where, title){
+  var b = rm601El(id); if (b) return b;
+  if (!anchor || !anchor.parentNode) return null;
+  b = document.createElement('div'); b.id = id; b.className = 'box rm601-box'; b.style.marginTop = '10px';
+  if (title) b.innerHTML = '<div class="box-title">' + rm601Esc(title) + '</div>';
+  if (where === 'before') anchor.parentNode.insertBefore(b, anchor); else anchor.parentNode.insertBefore(b, anchor.nextSibling);
+  return b;
+}
+(function(){ try { var st = document.createElement('style'); st.id = 'rm601-css'; st.textContent = [
+  '.rm601-box .rm601-res{margin-top:6px;font-weight:bold}',
+  '.rm601-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}',
+  '.rm601-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;gap:0 10px;margin-top:8px;align-items:stretch}',
+  '.rm601-card{min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;padding:8px 8px;border:2px solid #444;font-size:15px;line-height:1.35;color:#111}',
+  '.rm601-card h4{margin:0 0 4px;font-size:17px}',
+  '.rm601-card table{width:100%;border-collapse:collapse;font-size:14px}',
+  '.rm601-card td{padding:1px 3px;white-space:nowrap;border-bottom:1px dotted rgba(0,0,0,.25);color:#111;background:transparent}',
+  'html body .rm601-card-60 td{padding:1px 2px !important}',
+  '.rm601-card .better{font-weight:bold;text-decoration:underline}',
+  '.rm601-card-46{background:#efe3c2;border-color:#7a5a2a;font-family:Georgia,"Times New Roman",serif;box-shadow:2px 2px 0 #7a5a2a}',
+  '.rm601-card-60{padding-left:4px;padding-right:4px;background:#fbfbf3 repeating-linear-gradient(#fbfbf3 0 21px,#9cc3e6 21px 22px);border-color:#c0392b;border-width:2px 2px 2px 6px;font-family:"Courier New",Courier,monospace}',
+  '.rm601-card-70{background:#fff7d6;border-color:#c46b00;font-family:"Courier New",Courier,monospace}',
+  '.rm601-card-80{background:#f4fff4 repeating-linear-gradient(#f4fff4 0 22px,#dff3df 22px 44px);border-color:#2e6b2e;font-family:"Lucida Console","Courier New",monospace}',
+  '.rm601-paper{border:2px solid #222;background:#f7f3e8;color:#111;padding:8px 10px;margin:4px 0 6px}',
+  '.rm601-paper .rm601-hl{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1;margin:2px 0 4px}',
+  '.rm601-paper-46 .rm601-hl{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:20px;text-transform:none}',
+  '.rm601-paper .rm601-mast{font-size:12px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #222;margin-bottom:4px}',
+  '.rm601-paper p{color:#111;margin:2px 0}',
+  '.rm601-tv{border:2px solid #0b3d91;background:#0b1f4a;color:#fff}',
+  '.rm601-tv .rm601-mast{border-color:#fff}',
+  '.rm601-tv p, html body .rm601-tv p, html body .rm601-tv .rm601-hl{color:#fff !important}',
+  '.rm601-stale{font-size:14px;opacity:.85;font-style:italic;margin:2px 0}',
+  '.rm601-ft table{border-collapse:collapse;margin:4px 0}',
+  '.rm601-ft td,.rm601-ft th{padding:2px 12px;text-align:center}',
+  '.rm601-ft td:first-child,.rm601-ft th:first-child{text-align:right}',
+  '.rm601-ft td.rm601-lab{text-align:center;font-weight:bold}',
+  '.rm601-note textarea{width:100%;max-width:520px;font-size:15px;font-family:inherit}',
+  '.rm601-due{background:#c0392b;color:#fff;padding:0 6px;margin-left:6px;font-size:13px}'
+].join('\n'); (document.head || document.documentElement).appendChild(st); } catch(e){} })();
+
+/* who speaks for the bench, era and country by era and country : the assistant if one is appointed, else the coach or the trainer */
+function rm601Staff(){
+  try { var a = assistantHiredFor(ourClubName); if (a){ var n = (typeof assistantDisplayName === 'function') ? assistantDisplayName(a) : a.name; if (n) return {title:'Your assistant', n:n, kind:'assistant'}; } } catch(e){}
+  var y = rm601Y(), c = rm601C(), t = (typeof trainerName === 'string' && trainerName) ? trainerName : '';
+  if (c === 'ITA') return {title:'Your second coach', n:t, kind:'coach'};
+  if (c === 'ESP') return {title:'Your segundo entrenador', n:t, kind:'coach'};
+  if (c === 'USA') return {title:'Your assistant coach', n:t, kind:'coach'};
+  if (c === 'DEU') return {title:'Your Co-Trainer', n:t, kind:'coach'};
+  if (y >= 1966) return {title:'Your first-team coach', n:t, kind:'coach'};
+  return {title:'The trainer', n:t, kind:'trainer'};
+}
+function rm601StaffWho(){ var s = rm601Staff(); return s.n ? s.title + ', ' + s.n : s.title; }
+
+/* ---------- 1. CONDITION BETWEEN MATCHES, IN WORDS ---------- */
+function rm601Cond(p){ if (!p.rm601c || typeof p.rm601c !== 'object') p.rm601c = {t:0, s:6, a:p.apps || 0, r:p.reserveApps || 0}; return p.rm601c; }
+function rm601CondKey(p){
+  if (!p || rm601Off()) return 'fine';
+  var c = p.rm601c; if (!c) return 'fine';
+  if (c.t >= 7) return 'jaded';
+  if (c.t >= 4.5) return 'tired';
+  if (c.s < 3) return 'rusty';
+  if (c.t < 1.5 && c.s >= 7) return 'fresh';
+  return 'fine';
+}
+function rm601CondWord(k){
+  var b = rm601Band();
+  if (k === 'jaded') return b === 46 ? 'Gone stale' : 'Jaded';
+  if (k === 'tired') return b === 46 ? 'Leg-weary' : b === 80 ? 'Leggy' : 'Tired legs';
+  if (k === 'rusty') return b <= 60 ? 'Short of a game' : 'Short of match practice';
+  if (k === 'fresh') return 'Fresh';
+  return 'Fit to play';
+}
+function rm601CondLine(k){
+  var b = rm601Band();
+  if (k === 'jaded') return b === 46 ? 'Too many games in too few days. He has gone stale, and a rest would do him good.' : 'Jaded after the run of games. A rest, or a quieter week, would help.';
+  if (k === 'tired') return 'The games have come thick and fast. He will feel it in the last twenty minutes.';
+  if (k === 'rusty') return b <= 60 ? 'Short of a game. A run-out with the reserves would sharpen him.' : 'Short of match practice. A reserve game would sharpen him up.';
+  if (k === 'fresh') return 'Rested and sharp.';
+  return 'Nothing to worry about.';
+}
+var RM601_CU = {jaded:-0.30, tired:-0.15, rusty:-0.18, fresh:0.04, fine:0};
+var RM601_CA = {jaded:-12, tired:-6, rusty:-7, fresh:2, fine:0};
+function rm601Weekly(){
+  if (rm601Off() || typeof squad === 'undefined' || !squad) return;
+  var y = rm601Y(), heavy = (typeof training === 'object' && training && training.focus === 'stamina');
+  squad.forEach(function(p){
+    if (!p) return;
+    var c = rm601Cond(p), apps = p.apps || 0, res = p.reserveApps || 0;
+    var g = Math.max(0, apps - (c.a || 0)), rg = Math.max(0, res - (c.r || 0));
+    if (apps < (c.a || 0)) g = 0; if (res < (c.r || 0)) rg = 0; /* a new season resets the counts */
+    if (g > 3) g = 3; if (rg > 2) rg = 2;
+    var load = 3 + ((p.age || 25) >= 31 ? 0.8 : 0) - (((p.stamina || (p.attrs && p.attrs.stamina) || 10) >= 14) ? 0.6 : 0) + (y < 1965 ? 0.3 : 0); /* no substitutes : every man plays the full ninety */
+    var rec = 3.4 + (heavy ? -0.4 : 0);
+    var injured = (typeof playerIsInjured === 'function') ? playerIsInjured(p) : (p.injuredWeeks > 0);
+    c.t = Math.max(0, Math.min(10, (c.t || 0) - rec + g * load + rg * 1.2));
+    if (injured) c.s = Math.max(0, (c.s || 0) - 2.2);
+    else if (g + rg > 0) c.s = Math.min(10, (c.s || 0) + g * 4 + rg * 3.5);
+    else if ((c.s || 0) > 3.5) c.s = Math.max(3.5, (c.s || 0) - 1.0); /* a fit man who trains all week stays near enough sharp : it is the injured one who loses it */
+    if (injured) c.t = 0;
+    c.a = apps; c.r = res;
+  });
+}
+function rm601CondItems(){
+  if (rm601Off() || !live || !live.ourXI || !live.ourXI.length) return null;
+  var u = 0, n = {};
+  live.ourXI.forEach(function(p){ var k = rm601CondKey(rm601ById(p.id) || p); u += RM601_CU[k] || 0; if (k !== 'fine') n[k] = (n[k] || 0) + 1; });
+  u = Math.max(-2.0, Math.min(0.4, u));
+  if (Math.abs(u) < 0.01) return null;
+  return {k:'rm601cond', side:'us', u:u, label:'the players\' condition'};
+}
+
+/* ---------- 2. THE TRAINER / ASSISTANT SUGGESTS THE ELEVEN ---------- */
+function rm601BestXI(mode){
+  mode = mode || 'best';
+  var list = (squad || []).filter(function(p){ return p && !unavailableReason(p) && (typeof frCanAddToXI !== 'function' || frCanAddToXI(p)); });
+  if (mode === 'fit') list = list.filter(function(p){ var k = rm601CondKey(p); return k !== 'jaded' && k !== 'rusty'; });
+  if (list.length < 11) list = (squad || []).filter(function(p){ return p && !unavailableReason(p); });
+  /* prefer fresher men of equal ability when the mode asks for it */
+  list = list.slice().sort(function(a, b){
+    var ca = (typeof effectiveCA === 'function' ? effectiveCA(a) : a.ca), cb = (typeof effectiveCA === 'function' ? effectiveCA(b) : b.ca);
+    if (mode === 'fit'){ ca += (RM601_CA[rm601CondKey(a)] || 0) * 2; cb += (RM601_CA[rm601CondKey(b)] || 0) * 2; }
+    return (cb - ca) || ((b.rep || 0) - (a.rep || 0)) || String(a.n).localeCompare(String(b.n));
+  });
+  /* take enough for each broad line, then fill */
+  var need = {GK:1, FB:2, HB:3, FWD:5}, pool = {GK:[], FB:[], HB:[], FWD:[]};
+  list.forEach(function(p){ var s = p.slot || 'FWD'; if (!pool[s]) s = 'FWD'; pool[s].push(p); });
+  var out = [];
+  Object.keys(need).forEach(function(s){ out = out.concat(pool[s].slice(0, need[s])); });
+  var taken = {}; out.forEach(function(p){ taken[p.id] = 1; });
+  list.forEach(function(p){ if (out.length < 11 && !taken[p.id]){ out.push(p); taken[p.id] = 1; } });
+  return out.slice(0, 11);
+}
+function rm601ApplyXI(mode){
+  if (rm601Off()) return '';
+  var xi = rm601BestXI(mode), st = rm601Staff();
+  lineup.length = 0; xi.forEach(function(p){ lineup.push(p.id); });
+  lineupConfirmed = false;
+  try { if (typeof autoAssignSlots === 'function') lineupSlots = autoAssignSlots(lineup); } catch(e){}
+  try { renderLineup(); renderLineupCount(); if (typeof renderLineupSlots === 'function') renderLineupSlots(); } catch(e){}
+  var who = st.n ? st.title + ', ' + st.n + ',' : st.title;
+  var msg = (mode === 'fit')
+    ? who + ' has named the freshest eleven.'
+    : who + ' has named the best eleven on paper.';
+  RM601.msg.xi = msg;
+  var r = rm601El('rm601-xi-res'); if (r) r.textContent = msg;
+  return msg;
+}
+function rm601DepthRows(){
+  var groups = [
+    {k:'GK', lab: rm601Band() >= 70 ? 'Goalkeepers' : 'Goalkeepers'},
+    {k:'FB', lab: rm601Band() < 70 ? 'Full-backs' : 'Full-backs'},
+    {k:'HB', lab: rm601Band() < 70 ? 'Half-backs' : (rm601Y() >= 1970 ? 'Centre-backs & midfield' : 'Half-backs')},
+    {k:'FWD', lab: rm601Band() < 70 ? 'Forwards' : 'Forwards'}
+  ];
+  if (typeof posVocabModern === 'function' && posVocabModern()){
+    groups = [{k:'GK', lab:'Goalkeepers'},{k:'FB', lab:'Full-backs'},{k:'HB', lab:'Centre-backs & midfield'},{k:'FWD', lab:'Forwards'}];
+  }
+  return groups.map(function(g){
+    var men = (squad || []).filter(function(p){ return p && (p.slot === g.k) && !unavailableReason(p); })
+      .sort(function(a, b){ return ((typeof effectiveCA === 'function' ? effectiveCA(b) : b.ca) - (typeof effectiveCA === 'function' ? effectiveCA(a) : a.ca)); });
+    var names = men.slice(0, 4).map(function(p){ return p.n.toUpperCase() + ' (' + rm601CondWord(rm601CondKey(p)) + ')'; });
+    return '<div class="office-row"><span>' + rm601Esc(g.lab) + '</span><b>' + rm601Esc(names.join(' · ') || '—') + '</b></div>';
+  }).join('');
+}
+function rm601RenderXI(){
+  if (rm601Off()) return;
+  var view = rm601El('v-lineup'); if (!view) return;
+  var anchor = rm601El('lineup-count') || view.querySelector('h1') || view.firstChild;
+  var box = rm601Box('rm601-xi', anchor, 'after', null); if (!box) return;
+  var st = rm601Staff(), y = rm601Y(), b = rm601Band();
+  var title = st.kind === 'trainer' ? 'THE TRAINER\'S LIST' : (st.kind === 'assistant' ? 'THE ASSISTANT\'S LIST' : 'THE COACH\'S LIST');
+  var blurb = b === 46
+    ? st.title + ' has written out a side for Saturday. You can take it, or pick your own.'
+    : st.title + ' has a side ready. Take it, ask for the freshest eleven, or keep your own.';
+  var fitBtn = y >= 1946 ? '<button type="button" class="im-chip" id="rm601-xi-fit">' + (b === 46 ? 'The freshest eleven' : 'The fittest eleven') + '</button>' : '';
+  box.innerHTML = '<div class="box-title">' + title + '</div><p class="sub">' + rm601Esc(blurb) + '</p>'
+    + '<div class="rm601-row"><button type="button" class="im-chip primary" id="rm601-xi-best">Best eleven</button> ' + fitBtn + '</div>'
+    + '<p class="sub rm601-res" id="rm601-xi-res">' + rm601Esc(RM601.msg.xi || '') + '</p>'
+    + '<div class="box-title" style="margin-top:8px;">SQUAD DEPTH</div>' + rm601DepthRows();
+  var bb = rm601El('rm601-xi-best'); if (bb) bb.onclick = function(ev){ if (ev) ev.preventDefault(); rm601ApplyXI('best'); };
+  var fb = rm601El('rm601-xi-fit'); if (fb) fb.onclick = function(ev){ if (ev) ev.preventDefault(); rm601ApplyXI('fit'); };
+}
+
+/* ---------- 3. PRESS STORIES ABOUT YOUR PLAYERS ---------- */
+function rm601PressPaper(){
+  var y = rm601Y(), c = rm601C(), b = rm601Band();
+  if (c === 'ITA') return {mast: y >= 1980 ? 'La Gazzetta dello Sport' : 'Corriere dello Sport', voice:'paper'};
+  if (c === 'ESP') return {mast: y >= 1980 ? 'Marca' : 'El Mundo Deportivo', voice:'paper'};
+  if (c === 'USA') return {mast:'Soccer America', voice:'paper'};
+  if (c === 'DEU') return {mast:'kicker', voice:'paper'};
+  if (c === 'SCO') return {mast: y < 1970 ? 'The Sunday Post' : 'Daily Record', voice:'paper'};
+  if (b === 46) return {mast:'Daily Express', voice:'paper'};
+  if (b === 60) return {mast:'Daily Mirror', voice:'paper'};
+  if (b === 70) return {mast: y >= 1970 ? 'The Sun' : 'Daily Mirror', voice:'paper'};
+  return {mast:'Daily Mirror', voice:'paper'};
+}
+function rm601PressTV(){
+  var y = rm601Y(), c = rm601C();
+  if (y < 1970) return null;
+  if (c === 'ITA') return '90\u00ba minuto';
+  if (c === 'ESP') return y >= 1972 ? 'Estudio Estadio' : null;
+  if (c === 'SCO') return y >= 1975 ? 'Sportscene' : 'Scotsport';
+  if (c === 'DEU') return 'Sportschau';
+  if (c === 'ENG') return y >= 1985 ? 'Saint and Greavsie' : y >= 1974 ? 'Football Focus' : 'Sportsnight';
+  return null;
+}
+function rm601PressPick(){
+  if (rm601Off() || !squad || !squad.length) return null;
+  if (RM601.press && RM601.press.wk === week && RM601.press.sn === seasonNumber) return RM601.press;
+  var men = squad.filter(function(p){ return p && !unavailableReason(p); });
+  if (!men.length) men = squad.slice();
+  var seed = rm601H(String(ourClubName) + '|' + seasonLabel + '|' + week + '|press');
+  if ((seed % 2) === 1 && !(RM601.press && RM601.press.sn === seasonNumber && RM601.press.wk >= week - 1 && !RM601.press.answered)) return null;
+  if (RM601.press && RM601.press.sn === seasonNumber && RM601.press.wk >= week - 1 && !RM601.press.answered) return RM601.press;
+  var kinds = ['form','contract','personality','leftout'];
+  var kind = kinds[seed % kinds.length];
+  var scored = men.map(function(p, i){
+    var s = 0;
+    if (kind === 'form') s = (p.form || 0) * 10 + (p.goalsSeason || 0) * 3 + (p.motmSeason || 0) * 5;
+    else if (kind === 'contract') s = (p.contractSeasonsLeft == null ? 1 : p.contractSeasonsLeft) === 0 ? 40 : (p.contractSeasonsLeft === 1 ? 25 : 5);
+    else if (kind === 'personality') s = !p.personality ? -50 : /Temperamental|Aggressive|Flamboyant|Leader/.test(p.personality) ? 30 : 8;
+    else s = (lineup.indexOf(p.id) < 0 && (p.apps || 0) > 5) ? 35 : 5;
+    s += ((seed >> (i % 16)) & 7);
+    return {p:p, s:s};
+  }).sort(function(a, b){ return b.s - a.s; });
+  var p = scored[0].p, paper = rm601PressPaper(), tv = rm601PressTV(), useTV = tv && ((seed >> 4) % 5) === 0;
+  var sur = rm601Sur(p.n), club = ourClubName;
+  var head, body, opts;
+  if (kind === 'form' && (p.form || 0) >= 1){
+    head = sur + ' the toast of ' + club;
+    body = useTV
+      ? ('On ' + tv + ' tonight they are asking whether ' + p.n + ' can keep this form going.')
+      : (paper.mast + ' says ' + p.n + ' is the man in form at ' + club + '. The dressing-room will hear what you say.');
+    opts = [
+      {k:'praise', lab: rm601Band() === 46 ? 'Give him a quiet word of praise' : 'Praise him in public', delta:6},
+      {k:'calm', lab:'Play it down', delta:2},
+      {k:'silent', lab:'Say nothing', delta:0}
+    ];
+  } else if (kind === 'form'){
+    head = 'Questions over ' + sur;
+    body = paper.mast + ' wonders if ' + p.n + ' has lost his spark.';
+    opts = [
+      {k:'defend', lab:'Defend him', delta:5},
+      {k:'honest', lab:'Admit he must do better', delta:-2},
+      {k:'silent', lab:'Say nothing', delta:0}
+    ];
+  } else if (kind === 'contract'){
+    head = sur + '\'s future';
+    body = (rm601Y() < 1963 && rm601Brit())
+      ? (paper.mast + ' hears ' + p.n + ' is wondering about his future under the retain-and-transfer system.')
+      : (paper.mast + ' hears ' + p.n + '\'s contract is running down and the talk of a move has started.');
+    opts = [
+      {k:'keep', lab:'Say he is staying', delta:5},
+      {k:'open', lab:'Say you will talk in the summer', delta:1},
+      {k:'silent', lab:'Say nothing', delta:0}
+    ];
+  } else if (kind === 'personality' && p.personality){
+    head = 'The character of ' + sur;
+    body = paper.mast + ' has a piece on ' + p.n + ' — "' + (p.personality || 'a footballer') + '", they call him.';
+    opts = [
+      {k:'back', lab:'Back him', delta:4},
+      {k:'demand', lab:'Demand more from him', delta:-3},
+      {k:'silent', lab:'Say nothing', delta:0}
+    ];
+  } else {
+    head = sur + ' left out again';
+    body = paper.mast + ' asks why ' + p.n + ' cannot get a game.';
+    opts = [
+      {k:'promise', lab:'Promise him a chance', delta:4},
+      {k:'squad', lab:'Say the squad comes first', delta:-2},
+      {k:'silent', lab:'Say nothing', delta:0}
+    ];
+  }
+  RM601.press = {wk:week, sn:seasonNumber, pid:p.id, n:p.n, kind:kind, head:head, body:body, paper:paper.mast, tv:useTV ? tv : null, opts:opts, answered:null};
+  return RM601.press;
+}
+function rm601PressAnswer(k){
+  if (rm601Off()) return '';
+  var pr = rm601PressPick(); if (!pr || pr.answered) return pr && pr.answeredMsg || '';
+  var opt = pr.opts.filter(function(o){ return o.k === k; })[0]; if (!opt) return '';
+  var p = rm601ById(pr.pid); if (!p) return '';
+  try { if (typeof ensurePlayerFormMorale === 'function') ensurePlayerFormMorale(p); } catch(e){}
+  p.morale = Math.max(20, Math.min(100, (p.morale || 60) + opt.delta));
+  if (opt.delta < 0) p.discontent = Math.min(100, (p.discontent || 0) + Math.abs(opt.delta));
+  else if (opt.delta > 0) p.discontent = Math.max(0, (p.discontent || 0) - Math.floor(opt.delta / 2));
+  pr.answered = k;
+  pr.answeredMsg = 'You chose: ' + opt.lab + '. ' + (opt.delta > 0 ? (rm601Sur(p.n) + ' takes it well.') : opt.delta < 0 ? (rm601Sur(p.n) + ' will not like that.') : 'Nothing changes.');
+  try { addNews('board', pr.paper + ': ' + pr.head + ' — you ' + opt.lab.toLowerCase() + '.'); } catch(e){}
+  rm601RenderPress(); return pr.answeredMsg;
+}
+function rm601RenderPress(){
+  if (rm601Off()) return;
+  var view = rm601El('v-week'); if (!view) return;
+  var nf = rm601El('news-feed') || rm601El('news-filter-bar'), anchor = nf ? (nf.closest('.box') || nf) : view.querySelector('h1');
+  if (anchor && anchor.parentNode !== view && nf && nf.closest('.box') && nf.closest('.box').parentNode) anchor = nf.closest('.box');
+  var box = rm601Box('rm601-press', anchor, 'before', null); if (!box) return;
+  var pr = rm601PressPick(); if (!pr){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  var cls = 'rm601-paper rm601-paper-' + rm601Band() + (pr.tv ? ' rm601-tv' : '');
+  var mast = pr.tv ? pr.tv + ' \u00b7 picking up a story from ' + (/^(La |El |Il |Le |The |kicker|Marca|Corriere|Soccer America)/.test(pr.paper) ? '' : 'the ') + pr.paper : pr.paper;
+  var btns = pr.answered ? '' : pr.opts.map(function(o){ return '<button type="button" class="im-chip" data-rm601p="' + o.k + '">' + rm601Esc(o.lab) + '</button>'; }).join(' ');
+  box.innerHTML = '<div class="box-title">' + (pr.tv ? 'ON THE TELEVISION' : (rm601Band() === 46 ? 'IN THE PAPERS' : 'THE PRESS')) + '</div>'
+    + '<div class="' + cls + '"><div class="rm601-mast">' + rm601Esc(mast) + '</div><div class="rm601-hl">' + rm601Esc(pr.head) + '</div><p' + (pr.tv ? ' style="color:#fff !important"' : '') + '>' + rm601Esc(pr.body) + '</p></div>'
+    + '<div class="rm601-row">' + btns + '</div>'
+    + '<p class="sub rm601-res" id="rm601-press-res">' + rm601Esc(pr.answeredMsg || '') + '</p>';
+  box.querySelectorAll('[data-rm601p]').forEach(function(b){ b.onclick = function(ev){ if (ev) ev.preventDefault(); rm601PressAnswer(b.getAttribute('data-rm601p')); }; });
+}
+
+/* ---------- 4. PLAYER OF THE MONTH ---------- */
+function rm601PotmName(){
+  /* no official monthly player award existed in these leagues and years, so it is the paper's own pick, never a made-up trophy */
+  return rm601Band() === 46 ? 'Man of the month' : 'Player of the month';
+}
+function rm601PotmPaper(){
+  var y = rm601Y(), c = rm601C();
+  if (c === 'ITA') return 'Guerin Sportivo';
+  if (c === 'ESP') return 'Marca';
+  if (c === 'USA') return 'Soccer America';
+  if (c === 'DEU') return 'kicker';
+  if (c === 'SCO') return 'The Sunday Post';
+  if (y >= 1979) return 'Match';
+  if (y >= 1969) return 'Shoot!';
+  if (y >= 1951) return 'Charles Buchan\'s Football Monthly';
+  return 'the Sunday papers';
+}
+function rm601MonthName(k){ var q = String(k || '').split('-'); var m = parseInt(q[1], 10); return (['January','February','March','April','May','June','July','August','September','October','November','December'][m - 1] || '') + ' ' + q[0]; }
+function rm601MonthKey(){ try { return currentDate.getFullYear() + '-' + (currentDate.getMonth() + 1); } catch(e){ return 'x'; } }
+function rm601PotmTally(p, goals, motm){
+  if (rm601Off() || !p) return;
+  var k = rm601MonthKey();
+  if (!RM601.potmTally || RM601.potmMonth !== k){ RM601.potmTally = {}; RM601.potmMonth = k; }
+  var t = RM601.potmTally[p.id] || (RM601.potmTally[p.id] = {id:p.id, n:p.n, g:0, m:0, a:0});
+  t.g += goals || 0; t.m += motm || 0; t.a += 1;
+}
+function rm601MaybeAwardPotm(){
+  if (rm601Off()) return;
+  var k = rm601MonthKey();
+  if (RM601.potm && RM601.potm.month === k) return;
+  /* award on the first week of a new month for the previous month's tally */
+  try {
+    if (currentDate.getDate() > 7) return;
+    if (!RM601.potmTally || !RM601.potmMonth || RM601.potmMonth === k) return;
+  } catch(e){ return; }
+  var list = Object.keys(RM601.potmTally).map(function(id){ return RM601.potmTally[id]; });
+  if (!list.length) return;
+  list.sort(function(a, b){ return ((b.g * 3 + b.m * 4 + b.a) - (a.g * 3 + a.m * 4 + a.a)) || String(a.n).localeCompare(String(b.n)); });
+  var w = list[0], p = rm601ById(w.id);
+  if (p){ p.rm601Potm = (p.rm601Potm || 0) + 1; try { if (typeof ensurePlayerFormMorale === 'function') ensurePlayerFormMorale(p); } catch(e){} p.morale = Math.min(100, (p.morale || 60) + 4); }
+  var name = rm601PotmName(), paper = rm601PotmPaper();
+  RM601.potm = {month:RM601.potmMonth, n:w.n, id:w.id, award:name, paper:paper};
+  try { addNews('board', (/^the /.test(paper) ? 'The Sunday papers pick ' : paper + ' picks ') + w.n + ' as our ' + name.toLowerCase() + ' for ' + rm601MonthName(RM601.potmMonth) + '.'); } catch(e){}
+  RM601.potmTally = {}; RM601.potmMonth = k;
+}
+function rm601RenderPotm(){
+  if (rm601Off() || !RM601.potm) return;
+  var view = rm601El('v-week'); if (!view) return;
+  var box = rm601Box('rm601-potm', rm601El('rm601-press') || rm601El('news-feed'), 'after', null); if (!box) return;
+  var a = RM601.potm;
+  box.innerHTML = '<div class="box-title">' + rm601Esc(a.award.toUpperCase()) + '</div>'
+    + '<div class="rm601-paper rm601-paper-' + rm601Band() + '"><div class="rm601-mast">' + rm601Esc(a.paper) + '</div>'
+    + '<div class="rm601-hl">' + rm601Esc(a.n) + '</div><p>' + rm601Esc(a.award) + ' at ' + rm601Esc(ourClubName) + ' for ' + rm601Esc(rm601MonthName(a.month)) + ', as picked by ' + rm601Esc(a.paper) + '. A lift for his morale.</p></div>';
+}
+
+/* ---------- 5. TWO MEN SIDE BY SIDE ---------- */
+function rm601CmpPool(){
+  var out = [];
+  (squad || []).forEach(function(p){ if (p) out.push({key:'s' + p.id, lab:p.n + ' (ours)', kind:'own', o:p}); });
+  (typeof targets !== 'undefined' && targets || []).forEach(function(t, i){ if (t) out.push({key:'t' + i, lab:t.n + ' (' + (t.club || 'target') + ')', kind:'tgt', o:t}); });
+  (typeof blackBook !== 'undefined' && blackBook || []).forEach(function(t, i){ if (t) out.push({key:'b' + i, lab:t.n + ' (black book)', kind:'tgt', o:t}); });
+  return out;
+}
+function rm601AttrRows(o, kind){
+  var a = kind === 'own' ? {shooting:o.shooting, passing:o.passing, tackling:o.tackling, heading:o.heading, pace:o.pace, stamina:o.stamina, handling:(o.slot === 'GK' ? o.handling : undefined)} : (o.attrs || {});
+  var list = [['PACE', a.pace], ['SHOOTING', a.shooting], ['HEADING', a.heading], ['TACKLING', a.tackling], ['PASSING', a.passing], ['STAMINA', a.stamina]];
+  if (a.handling !== undefined && a.handling !== null) list.unshift(['HANDLING', a.handling]);
+  list = list.filter(function(r){ return typeof r[1] === 'number' && !isNaN(r[1]); });
+  var bands = null;
+  if (kind !== 'own'){ try { bands = rm598Bands(o, o.scout || '', Math.max(1, Math.round(o.timesWatched || 1)), true); } catch(e){ bands = null; } }
+  return list.map(function(r){
+    var tier = (typeof rm597Tier === 'function') ? rm597Tier(r[1]) : Math.max(0, Math.min(4, Math.floor(r[1] / 4)));
+    var word, lo = tier, hi = tier;
+    if (bands && bands[r[0]]){ lo = bands[r[0]][0]; hi = bands[r[0]][1]; word = (typeof rm598Grade === 'function') ? rm598Grade([lo, hi]) : String(lo); }
+    else word = (typeof RM597_T !== 'undefined' ? RM597_T[tier] : String(tier));
+    return {k:r[0], word:word, lo:lo, hi:hi};
+  });
+}
+function rm601IsGk(e){ var o = e.o; return o.slot === 'GK' || /goalkeeper|^gk$/i.test(String((typeof displayPosOf === 'function' ? displayPosOf(o) : '') || o.pos || '')); }
+var RM601_CMP_KEYS = ['HANDLING', 'PACE', 'SHOOTING', 'HEADING', 'TACKLING', 'PASSING', 'STAMINA'];
+/* v601 fix : both cards list the same attributes in the same order; an attribute a man has no grade for shows a dash */
+function rm601CmpKeys(ea, eb){
+  var both = rm601AttrRows(ea.o, ea.kind).concat(rm601AttrRows(eb.o, eb.kind)).map(function(r){ return r.k; });
+  return RM601_CMP_KEYS.filter(function(k){ return k === 'HANDLING' ? (rm601IsGk(ea) || rm601IsGk(eb) || both.indexOf(k) >= 0) : true; });
+}
+function rm601CardHtml(e, other, keys){
+  var o = e.o, b = rm601Band(), own = e.kind === 'own';
+  var pos = (typeof displayPosOf === 'function') ? displayPosOf(o) : o.pos;
+  var rows = rm601AttrRows(o, e.kind), orows = other ? rm601AttrRows(other.o, other.kind) : [];
+  if (!keys) keys = rm601CmpKeys(e, other || e);
+  var head = b === 46 ? (own ? 'CLUB REGISTER' : 'SCOUT\'S SLIP') : b === 60 ? (own ? 'CLUB RECORD CARD' : 'SCOUTING CARD') : b === 70 ? (own ? 'PLAYER RECORD' : 'SCOUTING REPORT') : (own ? 'PLAYER FILE' : 'SCOUT REPORT');
+  var facts = [pos, o.age ? 'aged ' + Math.round(o.age) : null, own ? ourClubName : (o.club || '')].filter(Boolean).join(' · ');
+  var extra = [];
+  if (own){
+    extra.push('Condition: ' + rm601CondWord(rm601CondKey(o)));
+    try { if (typeof formWordOf === 'function') extra.push('Form: ' + formWordOf(o)); } catch(e2){}
+    extra.push((o.goalsSeason || 0) + ' goals in ' + (o.apps || 0) + ' games this season');
+  } else {
+    if (o.price) extra.push((o.contract === 'pro' ? 'Asking ' : '') + (typeof rmxMoney === 'function' ? rmxMoney(o.price) : '£' + o.price));
+    var st = rm601Stale(o); if (st) extra.push(st.line);
+  }
+  var find = function(list, k){ return list.filter(function(x){ return x.k === k; })[0]; };
+  var tr = keys.map(function(k){
+    var r = find(rows, k), q = find(orows, k), cls = '';
+    /* underline only when both cards have a grade for this same attribute */
+    if (r && q && ((r.lo + r.hi) > (q.lo + q.hi))) cls = ' class="better"';
+    return '<tr><td>' + k.charAt(0) + k.slice(1).toLowerCase() + '</td><td' + cls + ' style="text-align:right;white-space:nowrap;">' + (r ? rm601Esc(r.word) : '&mdash;') + '</td></tr>';
+  }).join('');
+  return '<div class="rm601-card rm601-card-' + b + '"><div style="font-size:12px;letter-spacing:1px;">' + head + '</div><h4>' + rm601Esc(o.n) + '</h4><div>' + rm601Esc(facts) + '</div>'
+    + '<table>' + tr + '</table><div style="margin-top:4px;align-self:start;">' + rm601Esc(extra.join(' · ')) + '</div></div>';
+}
+function rm601RenderCompare(){
+  if (rm601Off()) return;
+  var view = rm601El('v-squad'); if (!view) return;
+  var anchor = rm601El('profile-box') || rm601El('squad-body');
+  if (anchor && anchor.id === 'squad-body') anchor = anchor.closest('table') || anchor;
+  var box = rm601Box('rm601-cmp', anchor, 'after', null); if (!box) return;
+  var pool = rm601CmpPool(), b = rm601Band();
+  RM601.cmp = RM601.cmp || {a:null, b:null};
+  var opt = function(sel){ return '<option value="">— pick a man —</option>' + pool.map(function(e){ return '<option value="' + e.key + '"' + (e.key === sel ? ' selected' : '') + '>' + rm601Esc(e.lab) + '</option>'; }).join(''); };
+  var title = b === 46 ? 'TWO MEN SIDE BY SIDE' : 'COMPARE TWO PLAYERS';
+  box.innerHTML = '<div class="box-title">' + title + '</div><p class="sub">' + (b === 46 ? 'Lay two slips on the desk together : one of ours, a target, or a name from the black book.' : 'Put two cards side by side : one of ours, a target, or a name from the black book.') + '</p>'
+    + '<div class="rm601-row"><select id="rm601-cmp-a" style="font-size:15px;">' + opt(RM601.cmp.a) + '</select><select id="rm601-cmp-b" style="font-size:15px;">' + opt(RM601.cmp.b) + '</select>'
+    + '<button type="button" class="im-chip primary" id="rm601-cmp-go">' + (b === 46 ? 'Lay them out' : 'Compare') + '</button></div>'
+    + '<div id="rm601-cmp-out"></div>';
+  var go = function(){
+    RM601.cmp.a = rm601El('rm601-cmp-a').value; RM601.cmp.b = rm601El('rm601-cmp-b').value;
+    var ea = pool.filter(function(e){ return e.key === RM601.cmp.a; })[0], eb = pool.filter(function(e){ return e.key === RM601.cmp.b; })[0];
+    var out = rm601El('rm601-cmp-out');
+    if (!ea || !eb){ out.innerHTML = '<p class="sub rm601-res">Pick two men first.</p>'; return; }
+    if (ea === eb){ out.innerHTML = '<p class="sub rm601-res">That is the same man twice. Pick another.</p>'; return; }
+    var keys = rm601CmpKeys(ea, eb); out.innerHTML = '<div class="rm601-cards">' + rm601CardHtml(ea, eb, keys) + rm601CardHtml(eb, ea, keys) + '</div><p class="sub" style="margin-top:4px;">' + (b === 46 ? 'Underlined : the better of the two on that line.' : 'Underlined : the stronger of the two.') + ' A target\'s grades are as wide as the scout\'s read of him.</p>';
+  };
+  rm601El('rm601-cmp-go').onclick = function(ev){ if (ev) ev.preventDefault(); go(); };
+  if (RM601.cmp.a && RM601.cmp.b) go();
+}
+
+/* ---------- 6. NOTES AND REMINDERS IN THE BLACK BOOK ---------- */
+function rm601NoteDue(t){ var n = t && t.rm601Note; return !!(n && n.due && !n.fired && rm601Days(n.due) >= 0); }
+function rm601NoteSave(tid, text, when){
+  if (rm601Off()) return '';
+  var t = (blackBook || []).find(function(x){ return x._tid === tid; }); if (!t) return '';
+  text = String(text || '').slice(0, 400).trim();
+  var due = null;
+  if (when === 'week' || when === 'month' || when === 'season'){
+    var d = new Date(currentDate.getTime()); d.setDate(d.getDate() + (when === 'week' ? 7 : when === 'month' ? 28 : 0));
+    if (when === 'season'){ d = new Date(currentDate.getFullYear() + (currentDate.getMonth() >= 6 ? 1 : 0), 6, 1, 12); }
+    due = rm601Iso(d);
+  }
+  if (!text && !due){ delete t.rm601Note; return 'Note cleared.'; }
+  t.rm601Note = {text:text, set:rm601Iso(), due:due, fired:false, when:when || ''};
+  var b = rm601Band();
+  return (b === 46 ? 'Pencilled in.' : 'Note kept.') + (due ? ' Reminder for ' + rm601Nice(due) + '.' : '');
+}
+function rm601NotesWeekly(){
+  if (rm601Off() || typeof blackBook === 'undefined' || !blackBook) return;
+  blackBook.forEach(function(t){
+    if (rm601NoteDue(t)){
+      t.rm601Note.fired = true; t.rm601Note.firedOn = rm601Iso();
+      try { addNews('board', 'Black book reminder: ' + t.n + (t.club ? ' (' + t.club + ')' : '') + (t.rm601Note.text ? '. Your note: "' + t.rm601Note.text + '"' : '') + '.'); } catch(e){}
+    }
+  });
+}
+function rm601DecorateBlackBook(){
+  if (rm601Off()) return;
+  var box = rm601El('blackbook-body'); if (!box) return;
+  var b = rm601Band();
+  box.querySelectorAll('details.bb-entry').forEach(function(d){
+    var tid = parseInt(d.getAttribute('data-tid'), 10), t = (blackBook || []).find(function(x){ return tidFor(x) === tid || x._tid === tid; });
+    if (!t || d.querySelector('.rm601-note')) return;
+    var n = t.rm601Note || {}, st = rm601Stale(t);
+    var sum = d.querySelector('summary');
+    if (sum){
+      if (n.fired && !n.cleared) sum.insertAdjacentHTML('beforeend', '<span class="rm601-due">REMINDER</span>');
+      if (st) sum.insertAdjacentHTML('beforeend', ' <span class="rm601-stale">' + rm601Esc(st.short) + '</span>');
+    }
+    var inner = d.querySelector('div') || d;
+    var html = '<div class="rm601-note" style="margin-top:8px;border-top:1px dotted rgba(255,255,255,.35);padding-top:6px;">'
+      + (st ? '<p class="rm601-stale">' + rm601Esc(st.line) + '</p>' : '')
+      + '<div style="font-size:15px;">' + (b === 46 ? 'YOUR PENCILLED NOTE' : 'YOUR NOTE') + '</div>'
+      + '<textarea rows="2" class="rm601-note-txt" maxlength="400" placeholder="' + (b === 46 ? 'A line for yourself...' : 'A note for yourself...') + '">' + rm601Esc(n.text || '') + '</textarea>'
+      + '<div class="rm601-row"><select class="rm601-note-when" style="font-size:15px;">'
+      + [['', 'No reminder'], ['week', 'Remind me in a week'], ['month', 'Remind me in a month'], ['season', 'Remind me in the close season']].map(function(o){ return '<option value="' + o[0] + '"' + ((n.when || '') === o[0] && !n.fired ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('')
+      + '</select><button type="button" class="rm601-note-save" style="padding:2px 10px;font-size:15px;">' + (b === 46 ? 'KEEP THE NOTE' : 'SAVE NOTE') + '</button></div>'
+      + '<p class="sub rm601-res rm601-note-res">' + (n.due && !n.fired ? 'Reminder set for ' + rm601Esc(rm601Nice(n.due)) + '.' : (n.fired ? 'Reminder came up on ' + rm601Esc(rm601Nice(n.firedOn || n.due)) + '.' : '')) + '</p></div>';
+    inner.insertAdjacentHTML('beforeend', html);
+    var w = inner.querySelector('.rm601-note');
+    w.querySelector('.rm601-note-save').addEventListener('click', function(ev){
+      ev.preventDefault();
+      var msg = rm601NoteSave(t._tid, w.querySelector('.rm601-note-txt').value, w.querySelector('.rm601-note-when').value);
+      if (t.rm601Note) t.rm601Note.cleared = true;
+      var r = w.querySelector('.rm601-note-res'); if (r) r.textContent = msg;
+      var due = sum && sum.querySelector('.rm601-due'); if (due) due.remove();
+    });
+  });
+}
+
+/* ---------- 7. OLD SCOUT REPORTS GO STALE ---------- */
+function rm601Seen(t){
+  if (!t) return null;
+  var w = Math.round(t.timesWatched || 0);
+  if (!t.rm601Seen || t.rm601W !== w){ if (!t.rm601Seen || w > (t.rm601W || 0)) t.rm601Seen = rm601Iso(); t.rm601W = w; }
+  return t.rm601Seen;
+}
+function rm601Stale(t){
+  if (rm601Off() || !t || !t.rm601Seen) return null;
+  var d = rm601Days(t.rm601Seen);
+  if (d < 300) return null;
+  var n = d >= 900 ? 3 : d >= 540 ? 2 : 1;
+  var words = n === 1 ? 'last season' : n === 2 ? 'two seasons ago' : 'three seasons ago or more';
+  var b = rm601Band();
+  var line = n === 1 ? ('Last seen ' + words + '. Worth another look before you bid.') : ('Last seen ' + words + '. An old report : the grades are wider until he is watched again.');
+  if (b === 46 && n > 1) line = 'Last seen ' + words + '. The slip is going yellow : send someone to look at him again.';
+  return {n:n, short:'last seen ' + words, line:line, widen:n >= 2 ? n - 1 : 0};
+}
+function rm601SyncSeen(){
+  if (rm601Off()) return;
+  try { (targets || []).forEach(rm601Seen); (blackBook || []).forEach(function(t){ if (!t.rm601Seen) rm601Seen(t); }); } catch(e){}
+}
+
+/* ---------- 8. OTHER CLUBS' MEN WHOSE CONTRACTS ARE RUNNING DOWN ---------- */
+function rm601ContractSystem(){
+  var y = rm601Y(), c = rm601C();
+  if (c === 'ENG' || c === 'SCO'){
+    if (y < 1963) return {k:'retain', title:'RETAINED LISTS AND CONTRACTS ELSEWHERE', lead:'Each May the clubs publish their retained lists. These men look likely to be left off, or put on the transfer list, by their clubs.', fee:0.75, tag:'May not be retained'};
+    if (y < 1978) return {k:'option', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Their contracts end in the summer. The club can still hold an option and ask a fee, but a man whose terms are up is easier to prise away.', fee:0.85, tag:'Contract up in the summer'};
+    return {k:'foc', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Out of contract in the summer under freedom of contract. If the clubs cannot agree a fee, the tribunal sets it.', fee:0.8, tag:'Out of contract in the summer'};
+  }
+  if (c === 'ITA'){
+    if (y < 1981) return {k:'vincolo', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Under the vincolo a player stays bound to his club, but these men are ones their clubs are ready to sell on.', fee:0.85, tag:'Club ready to sell'};
+    return {k:'svincolo', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Free to move when their contracts end, with a compensation fee (the indennità) still due to their club.', fee:0.8, tag:'Contract ends in June'};
+  }
+  if (c === 'ESP'){
+    if (y < 1985) return {k:'retencion', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Under the derecho de retención their clubs keep their rights, but these men are the ones the clubs will let go for a fair offer.', fee:0.85, tag:'Club will listen'};
+    return {k:'esp85', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Their contracts end in June. A compensation fee is still due to the club that has them.', fee:0.8, tag:'Contract ends in June'};
+  }
+  if (c === 'USA') return {k:'option', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Their contracts run out after this season, with only the club\'s option year left.', fee:0.8, tag:'Option year'};
+  return {k:'gen', title:'CONTRACTS RUNNING DOWN ELSEWHERE', lead:'Their contracts end in the summer. A fee is still due.', fee:0.85, tag:'Contract ends in the summer'};
+}
+function rm601WatchList(){
+  if (rm601Off() || typeof clubSquads !== 'object' || !clubSquads) return [];
+  var us = (typeof divisionTier === 'number') ? divisionTier : 0, y = rm601Y(), sys = rm601ContractSystem(), out = [];
+  var ourCa = (squad || []).map(function(p){ return p.ca || 0; }).sort(function(a, b){ return b - a; }), bar = ourCa.length ? ourCa[Math.min(ourCa.length - 1, 13)] - 4 : 40;
+  Object.keys(clubSquads).forEach(function(club){
+    if (club === ourClubName) return;
+    var root = function(s){ return String(s || '').toLowerCase().replace(/[^a-z]/g, '').replace(/(united|unitedfc|fc)$/, '').replace(/s$/, ''); };
+    if (root(club) === root(ourClubName) || root(club).indexOf(root(ourClubName)) === 0 && root(ourClubName).length >= 6) return;
+    var sq = clubSquads[club]; if (!Array.isArray(sq)) return;
+    var tier = (typeof targetClubTier === 'function') ? targetClubTier(club) : 0; if (typeof tier !== 'number' || tier < 0) return;
+    if (tier > us + 1) return;
+    var bank = 0; try { bank = (typeof userBank === 'function') ? userBank() : ((finances && finances.bank) || 0); } catch(e){}
+    sq.forEach(function(p){
+      if (!p || !p.n) return;
+      var left = (typeof p.contractSeasonsLeft === 'number') ? p.contractSeasonsLeft : null;
+      var due = left === 0 || (left === null && sys.k === 'retain' && (p.age || 0) >= 30);
+      if (sys.k === 'retain' && (p.age || 0) >= 31) due = true;
+      if (!due || (p.age || 0) > 33 || (p.ca || 0) < bar) return;
+      var fee = 0; try { fee = realisticTransferFee(p.ca, tier, p.age, y, 0.5); } catch(e){ fee = 0; }
+      fee = (typeof roundFeeToConvention === 'function') ? roundFeeToConvention(fee * sys.fee) : Math.round(fee * sys.fee);
+      if (tier > us && fee > Math.max(bank, 0)) return; /* a bigger club's man only when the money is there */
+      out.push({club:club, tier:tier, p:p, fee:fee});
+    });
+  });
+  out.sort(function(a, b){ return ((b.p.ca || 0) - (b.fee / 20000)) - ((a.p.ca || 0) - (a.fee / 20000)) || String(a.p.n).localeCompare(String(b.p.n)); });
+  return out.slice(0, 12);
+}
+function rm601RenderWatch(){
+  if (rm601Off()) return;
+  var view = rm601El('v-transfers'); if (!view) return;
+  var cb = rm601El('contracts-body'), anchor = cb ? cb.closest('.box') : null; if (!anchor || anchor.parentNode !== view) anchor = null;
+  var box = rm601El('rm601-watch');
+  if (!box){ box = document.createElement('div'); box.id = 'rm601-watch'; box.className = 'box rm601-box'; box.style.marginTop = '10px'; if (anchor) view.insertBefore(box, anchor.nextSibling); else view.appendChild(box); }
+  var sys = rm601ContractSystem(), list = rm601WatchList();
+  var rows = list.map(function(r, i){
+    var p = r.p, pos = (typeof displayPosOf === 'function') ? displayPosOf(p) : p.pos;
+    var fee = r.fee ? ((typeof rmxMoney === 'function') ? rmxMoney(r.fee) : '£' + r.fee) : 'free';
+    var feeTxt = sys.k === 'retain' && (p.age || 0) >= 31 ? 'free if not retained' : ('about ' + fee);
+    var have = (typeof alreadyATarget === 'function') && alreadyATarget(r.club, p.n);
+    return '<tr><td>' + rm601Esc(p.n) + '</td><td>' + rm601Esc(pos) + '</td><td>' + Math.round(p.age || 0) + '</td><td>' + rm601Esc(r.club) + '</td><td>' + rm601Esc(feeTxt) + '</td><td>'
+      + (have ? '<span class="sub">on your list</span>' : '<button type="button" class="im-chip rm601-w-add" data-i="' + i + '">' + (rm601Band() === 46 ? 'Make enquiries' : 'Enquire') + '</button>') + '</td></tr>';
+  }).join('');
+  box.innerHTML = '<div class="box-title">' + rm601Esc(sys.title) + '</div><p class="sub">' + rm601Esc(sys.lead) + ' Lower down the leagues, they come cheap.</p>'
+    + (rows ? '<table><thead><tr><th>Player</th><th>Pos</th><th>Age</th><th>Club</th><th>Fee</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="sub">Nobody worth a look at the moment.</p>')
+    + '<p class="sub rm601-res" id="rm601-watch-res">' + rm601Esc(RM601.msg.watch || '') + '</p>';
+  box.querySelectorAll('.rm601-w-add').forEach(function(b){ b.onclick = function(ev){ if (ev) ev.preventDefault(); var r = list[parseInt(b.getAttribute('data-i'), 10)]; if (!r) return;
+    var msg;
+    if (typeof pastTransferDeadline === 'function' && pastTransferDeadline()) msg = 'The transfer deadline has passed. No approach can be made until the window reopens.';
+    else { try { approachClubPlayer(r.club, r.p.n); } catch(e){} msg = ((typeof alreadyATarget === 'function') && alreadyATarget(r.club, r.p.n)) ? ('Word has gone to ' + r.club + '. ' + r.p.n + ' is on your scouting list.') : ('No answer from ' + r.club + ' about ' + r.p.n + '.'); }
+    RM601.msg.watch = msg; rm601RenderWatch(); try { v408InstallTransferTabs(); } catch(e){} }; });
+}
+
+/* ---------- 9. HURT BUT CAN CARRY ON : KEEP HIM ON OR SEND THE SUBSTITUTE ON ---------- */
+function rm601HobOk(){
+  if (rm601Off() || !live || !live.ourXI) return false;
+  if (rm601Y() < 1965) return false;
+  if (typeof subsAllowed === 'function' && !subsAllowed()) return false;
+  var on = (typeof peekLiveSub === 'function') ? peekLiveSub() : null;
+  return !!(on && live.ourXI.indexOf(on) < 0);
+}
+function rm601HobDecide(sendOn){
+  var h = live && live.rm601Hob; if (!h || h.done) return '';
+  h.done = true;
+  var p = h.p, msg;
+  if (sendOn && rm601HobOk() && live.ourXI.indexOf(p) >= 0 && !live.pendingInjurySub){
+    var on = peekLiveSub(), ix = live.ourXI.indexOf(p);
+    live.ourXI.splice(ix, 1);
+    live.pendingInjurySub = {off:p, on:on, ix:ix};
+    try { confirmUserInjurySub(true); } catch(e){}
+    if (live.hobbledIds){ var k = live.hobbledIds.indexOf(p.id); if (k >= 0) live.hobbledIds.splice(k, 1); }
+    msg = (on ? on.n : 'The substitute') + ' comes on for ' + p.n + '.';
+  } else {
+    msg = p.n + ' stays on and does what he can.';
+  }
+  h.msg = msg; live.mxHeld = false;
+  rm601HobRender();
+  try { var bp = document.getElementById('btn-pause'); if (bp) bp.disabled = false; var instant = (typeof eraReveal !== 'undefined' && eraReveal && eraReveal.instant);
+    if (h.held && !instant && typeof tickTimer !== 'undefined' && !tickTimer && typeof startTicking === 'function'){ startTicking(); if (bp) bp.textContent = 'PAUSE'; } } catch(e){}
+  setTimeout(function(){ try { if (live && live.rm601Hob === h) { h.gone = true; rm601HobRender(); } } catch(e){} }, 6000);
+  return msg;
+}
+function rm601HobRender(){
+  try {
+    if (rm601Off() || !live) return;
+    var h = live.rm601Hob; if (!h) return;
+    var el = (typeof mxInjEl === 'function') ? mxInjEl() : null; if (!el) return;
+    if (live.pendingInjurySub) return; /* the existing prompt has the box */
+    if (h.done){
+      if (h.gone){ if (el.getAttribute('data-for') === 'rm601|' + h.msg){ el.hidden = true; el.innerHTML = ''; el.removeAttribute('data-for'); } return; }
+      if (el.getAttribute('data-for') !== 'rm601|' + h.msg){ el.className = 'mx-inj mx-inj-done'; el.setAttribute('data-for', 'rm601|' + h.msg); el.innerHTML = '<div class="mx-inj-head">' + rm601Esc(/comes on/.test(h.msg) ? 'Substitution' : 'Playing on') + '</div><p class="mx-inj-q">' + rm601Esc(h.msg) + '</p>'; el.hidden = false; }
+      return;
+    }
+    if (h.ev && typeof mxShown === 'function' && !mxShown(h.ev)){ el.hidden = true; return; } /* the line saying he is hurt comes first */
+    if (typeof eraReveal !== 'undefined' && eraReveal && eraReveal.instant){ rm601HobDecide(false); return; }
+    var on = peekLiveSub(), onN = on ? on.n : 'the substitute', b = rm601Band();
+    if (el.getAttribute('data-for') !== 'rm601hob|' + h.p.n){
+      el.className = 'mx-inj mx-inj-call'; el.setAttribute('data-for', 'rm601hob|' + h.p.n);
+      var q = b <= 60 ? (h.p.n + ' is limping but says he can go on. Keep him on, or send ' + onN + ' on in his place?')
+                      : (h.p.n + ' is struggling but wants to carry on. Keep him on, or bring ' + onN + ' on?');
+      el.innerHTML = '<div class="mx-inj-head"><span class="mx-inj-cross" aria-hidden="true">\u271A</span> Knock: ' + rm601Esc(h.p.n) + ' can carry on</div>'
+        + '<p class="mx-inj-q">' + rm601Esc(q) + '</p>'
+        + '<div class="mx-inj-btns"><button type="button" class="im-chip mx-inj-go" id="rm601-hob-send">Send ' + rm601Esc(onN) + ' on</button><button type="button" class="im-chip" id="rm601-hob-keep">Keep ' + rm601Esc(rm601Sur(h.p.n)) + ' on</button></div>';
+      el.querySelector('#rm601-hob-send').addEventListener('click', function(ev){ ev.preventDefault(); rm601HobDecide(true); });
+      el.querySelector('#rm601-hob-keep').addEventListener('click', function(ev){ ev.preventDefault(); rm601HobDecide(false); });
+      el.hidden = false;
+    }
+    if (typeof tickTimer !== 'undefined' && tickTimer && typeof stopTicking === 'function'){ stopTicking(); h.held = true; live.mxHeld = true; }
+    var bp = document.getElementById('btn-pause'); if (bp && !(typeof RM_POP !== 'undefined' && RM_POP.htWait)) bp.disabled = true;
+  } catch(e){}
+}
+
+/* ---------- 10. A JOB FOR ONE MAN ---------- */
+function rm601InstrDefs(){
+  var b = rm601Band();
+  if (b === 46) return [['up', 'Send him up'], ['hold', 'Keep him back'], ['shoot', 'Have a go from anywhere'], ['cross', 'Get the ball over early']];
+  if (b === 60) return [['up', 'Push him on'], ['hold', 'Tell him to hold'], ['shoot', 'Shoot on sight'], ['cross', 'Early balls in']];
+  return [['up', 'Get forward'], ['hold', 'Hold his position'], ['shoot', 'Shoot more'], ['cross', 'Cross early']];
+}
+function rm601InstrEffect(k, p){
+  var a = p || {}, def = /back|half|defend|sweeper|libero/i.test(a.pos || '') || a.slot === 'FB' || a.slot === 'HB';
+  if (k === 'up') return def ? {us:0.5, opp:-0.4} : {us:0.2, opp:0};
+  if (k === 'hold') return def ? {us:-0.2, opp:0.4} : {us:-0.3, opp:0.2};
+  if (k === 'shoot') return ((a.shooting || 0) >= 12) ? {us:0.35, opp:0} : {us:-0.15, opp:0};
+  if (k === 'cross') return ((a.passing || 0) >= 11) ? {us:0.3, opp:0} : {us:0.05, opp:0};
+  return {us:0, opp:0};
+}
+function rm601InstrSet(pid, k){
+  if (rm601Off() || !live) return '';
+  var I = RM601.instr && RM601.instr.fx === fixtureIdx ? RM601.instr : (RM601.instr = {fx:fixtureIdx, pid:null, k:null});
+  var p = (live.ourXI || []).filter(function(x){ return x && x.id === pid; })[0] || rm601ById(pid);
+  var defs = rm601InstrDefs(), lab = (defs.filter(function(d){ return d[0] === k; })[0] || [k, k])[1];
+  if (!p){ I.msg = 'Pick a man first.'; rm601RenderInstr(); return I.msg; }
+  if (I.pid === pid && I.k === k){ I.pid = null; I.k = null; I.msg = rm601Sur(p.n) + ' goes back to his usual game.'; }
+  else { I.pid = pid; I.k = k; var e = rm601InstrEffect(k, p);
+    I.msg = rm601Sur(p.n) + ': ' + lab.toLowerCase() + '. Effect: ' + (e.us > 0.2 ? 'a real lift going forward' : e.us > 0 ? 'a little more going forward' : e.us < 0 ? 'a shade less going forward' : 'no change going forward') + (e.opp ? (e.opp > 0 ? ', and tighter at the back' : ', but a little more room for them behind him') : '') + '.'; }
+  if (live.minute > 0 && typeof rm581Line === 'function') rm581Line('MESSAGE FROM THE BENCH: ' + I.msg.split(' Effect:')[0]);
+  rm601RenderInstr(); return I.msg;
+}
+function rm601RenderInstr(){
+  if (rm601Off() || !live || !live.f) return;
+  var box = rm601El('rm581-report'); if (!box) return;
+  var hold = rm601El('rm601-instr'); if (!hold){ hold = document.createElement('div'); hold.id = 'rm601-instr'; box.appendChild(hold); }
+  var I = RM601.instr && RM601.instr.fx === fixtureIdx ? RM601.instr : {pid:null, k:null};
+  var men = (live.ourXI || []).filter(function(p){ return p && p.slot !== 'GK' && !/goalkeeper/i.test(p.pos || ''); });
+  var sel = RM601.instrSel != null ? RM601.instrSel : (I.pid != null ? I.pid : (men[0] && men[0].id));
+  var b = rm601Band();
+  hold.innerHTML = '<p class="im-row">' + (b === 46 ? 'A word for one man: ' : 'One man\'s job: ') + '<select id="rm601-i-man" class="im-chip">' + men.map(function(p){ return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + rm601Esc(rm601Sur(p.n)) + '</option>'; }).join('') + '</select> '
+    + rm601InstrDefs().map(function(d){ return '<button type="button" class="im-chip' + (I.pid === sel && I.k === d[0] ? ' primary' : '') + '" data-rm601i="' + d[0] + '">' + rm601Esc(d[1]) + '</button>'; }).join(' ') + '</p>'
+    + '<p class="sub" id="rm601-i-res">' + rm601Esc(I.msg || '') + '</p>';
+  var s = rm601El('rm601-i-man'); if (s) s.onchange = function(){ RM601.instrSel = parseInt(s.value, 10); rm601RenderInstr(); };
+  hold.querySelectorAll('[data-rm601i]').forEach(function(bt){ bt.onclick = function(ev){ if (ev) ev.preventDefault(); var v = rm601El('rm601-i-man'); rm601InstrSet(v ? parseInt(v.value, 10) : sel, bt.getAttribute('data-rm601i')); }; });
+}
+
+/* ---------- 11. A NAMED PLAYMAKER ---------- */
+function rm601PmTitle(){
+  var c = rm601C(), y = rm601Y();
+  if (c === 'ITA') return 'Regista';
+  if (c === 'ESP') return 'Organizador (the playmaker)';
+  if (y < 1966) return 'The schemer (the inside-forward or wing-half who makes the play)';
+  if (y < 1976) return 'The midfield general';
+  return 'Playmaker';
+}
+function rm601PmShort(){ var c = rm601C(), y = rm601Y(); return c === 'ITA' ? 'regista' : c === 'ESP' ? 'organizador' : y < 1966 ? 'schemer' : y < 1976 ? 'midfield general' : 'playmaker'; }
+function rm601PmPlayer(){ var id = RM601.pm; if (id == null) return null; var p = rm601ById(id); if (!p || unavailableReason(p)) return null; return p; }
+function rm601RenderPm(){
+  if (rm601Off()) return;
+  var row = rm601El('lineup-match-captain-row') || rm601El('lineup-club-captain'); if (!row) return;
+  var hold = rm601El('rm601-pm'); if (!hold){ hold = document.createElement('div'); hold.id = 'rm601-pm'; hold.className = 'sub'; hold.style.margin = '8px 0'; row.parentNode.insertBefore(hold, row.nextSibling); }
+  var men = (squad || []).filter(function(p){ return p && p.slot !== 'GK' && lineup.indexOf(p.id) >= 0; });
+  var cur = rm601PmPlayer();
+  hold.innerHTML = '<span>' + rm601Esc(rm601PmTitle()) + ': </span><select id="rm601-pm-sel" style="font-size:15px;"><option value="">— nobody in particular —</option>'
+    + men.map(function(p){ return '<option value="' + p.id + '"' + (cur && cur.id === p.id ? ' selected' : '') + '>' + rm601Esc(p.n) + '</option>'; }).join('') + '</select>'
+    + '<div class="rm601-res" id="rm601-pm-res" style="margin-top:4px;">' + rm601Esc(RM601.msg.pm || (cur ? 'The side plays through ' + cur.n + '.' : '')) + '</div>';
+  var s = rm601El('rm601-pm-sel'); if (s) s.onchange = function(){ var v = s.value; RM601.pm = v === '' ? null : parseInt(v, 10); var p = rm601PmPlayer();
+    var pa = p ? (p.passing || 0) : 0;
+    RM601.msg.pm = p ? ('The side plays through ' + p.n + (pa >= 13 ? ', and he has the passing for it.' : pa >= 9 ? '.' : '. His passing is not the best for the job.')) : 'No playmaker named. The side spreads it about.';
+    var r = rm601El('rm601-pm-res'); if (r) r.textContent = RM601.msg.pm; };
+}
+function rm601PmItem(){
+  if (rm601Off() || !live || !live.ourXI) return null;
+  var p = rm601PmPlayer(); if (!p) return null;
+  var on = live.ourXI.filter(function(x){ return x && x.id === p.id; })[0]; if (!on) return null;
+  var pa = p.passing || 0, u = pa >= 13 ? 0.3 : pa >= 9 ? 0.1 : -0.25;
+  return {k:'rm601pm', side:'us', u:u, label:'playing through the ' + rm601PmShort()};
+}
+function rm601PmLead(ev, P, s){
+  try {
+    if (rm601Off() || !ev || !live || !s || !P || P === 'a forward') return s;
+    if ((ev.side || ev.scoredFor) !== 'us') return s;
+    if (ev._rm601pm !== undefined) return ev._rm601pm ? ev._rm601pm.replace('{S}', s) : s;
+    var cat = String(ev.cat || ev.type || '');
+    if (/pen|corner|freeKick|fk|card|injur|sub|Own|half|full/i.test(cat)){ ev._rm601pm = null; return s; }
+    var pm = rm601PmPlayer(); var onP = pm && live.ourXI.some(function(x){ return x && x.id === pm.id; });
+    if (!onP){ ev._rm601pm = null; return s; }
+    var pmN = pm.n; if (eraCap && (eraCap.key === '1946' || eraCap.key === '1950' || eraCap.key === '1959')) pmN = rm601Sur(pm.n);
+    if (s.indexOf(P) < 0 || P === pmN || pm.n.indexOf(P) >= 0 || s.indexOf(pmN) >= 0){ ev._rm601pm = null; return s; }
+    var h = rm601H((ev.idx || 0) + '|' + (ev.raw || ev.min || 0) + '|' + pm.n);
+    if (h % 100 >= 34){ ev._rm601pm = null; return s; }
+    var b = rm601Band(), lines = b === 46 ? ['{M}, the schemer, has it at his feet and slips it to {P}. ', '{M} drops deep for it and finds {P}. ']
+      : b <= 70 ? ['{M} takes it short and picks out {P}. ', 'It comes through {M}, who finds {P}. ']
+      : ['It goes through {M}, as so much does, and he finds {P}. ', '{M} gets on the ball and picks out {P}. '];
+    var lead = lines[h % lines.length].replace('{M}', pmN).replace('{P}', P);
+    ev._rm601pm = lead + '{S}';
+    return lead + s;
+  } catch(e){ return s; }
+}
+
+/* ---------- 12. FULLER FIGURES AT FULL TIME ---------- */
+function rm601FtStats(){
+  if (!live) return null;
+  var S = {us:{sh:0, ot:0, fo:0, bk:0, off:0}, opp:{sh:0, ot:0, fo:0, bk:0, off:0}};
+  try { S.us.sh = (typeof rmxFinalShots === 'function') ? rmxFinalShots('us') : (live.shotsUs || 0); S.opp.sh = (typeof rmxFinalShots === 'function') ? rmxFinalShots('opp') : (live.shotsOpp || 0); } catch(e){ S.us.sh = live.shotsUs || 0; S.opp.sh = live.shotsOpp || 0; }
+  var evs = (eraCap && eraCap.liveRef === live && eraCap.cap && eraCap.cap.events) ? eraCap.cap.events : [];
+  var usN = String(ourClubName || '').toUpperCase(), oppN = String((live.f && live.f.opp) || '').toUpperCase();
+  var sideOf = function(e){
+    if (e.side === 'us' || e.side === 'opp') return e.side;
+    if (e.scoredFor === 'us' || e.scoredFor === 'opp') return e.scoredFor;
+    if (e.us === true) return 'us'; if (e.us === false) return 'opp';
+    var a = String((e.fill && e.fill.A) || e.usN || '').toUpperCase();
+    if (!a) return null;
+    if (a === usN || usN.indexOf(a) === 0 || a.indexOf(usN) === 0) return 'us';
+    if (a === oppN || oppN.indexOf(a) === 0 || a.indexOf(oppN) === 0) return 'opp';
+    return null;
+  };
+  evs.forEach(function(e){
+    var c = String(e.cat || e.type || ''), s = sideOf(e); if (!s) return;
+    var o = s === 'us' ? 'opp' : 'us';
+    if (/Own/i.test(c)) return;
+    if (/(Goal|Save)$/i.test(c) || /^goal/i.test(c) || /penGoal|penSave|fkGoal|fkSave|cornerGoal|tbGoal|tbSave|crGoal|crSave/i.test(c)) S[s].ot++;
+    if (/^(freeKickSetup|penaltySetup|cardYellow|cardRed)$/.test(c) || /cardYellow|cardRed|orderedOff/.test(c)) S[o].fo++;
+  });
+  (live.mx || []).forEach(function(m){ var s = m.us ? 'us' : 'opp'; if (m.k === 'book'){ S[s].bk++; } if (m.k === 'off'){ S[s].off++; } });
+  ['us', 'opp'].forEach(function(s){ var g = s === 'us' ? (live.usScore || 0) : (live.oppScore || 0); if (S[s].ot < g) S[s].ot = g; if (S[s].sh < S[s].ot) S[s].sh = S[s].ot; if (S[s].fo < S[s].bk + S[s].off) S[s].fo = S[s].bk + S[s].off; });
+  return S;
+}
+function rm601RenderFt(){
+  if (rm601Off() || !live || !live.f) return;
+  var fb = rm601El('ft-block'), ban = rm601El('ft-banner'); if (!fb || !ban) return;
+  var S = rm601FtStats(); if (!S) return;
+  var box = rm601El('rm601-ft'); if (!box){ box = document.createElement('div'); box.id = 'rm601-ft'; box.className = 'box rm601-ft'; ban.parentNode.insertBefore(box, ban.nextSibling); }
+  var y = rm601Y(), b = rm601Band();
+  var home = !!live.f.home, hN = home ? ourClubName : live.f.opp, aN = home ? live.f.opp : ourClubName, H = home ? S.us : S.opp, A = home ? S.opp : S.us;
+  var title = b === 46 ? 'FROM THE PRESS BOX' : b === 60 ? 'THE MATCH IN FIGURES' : 'MATCH STATISTICS';
+  var lab = {sh: b === 46 ? 'Shots at goal' : 'Shots', ot: b === 46 ? 'Shots the keeper had to save, or goals' : 'On target', fo: b === 46 ? 'Free kicks given away' : 'Fouls', bk: y < 1970 ? 'Names taken' : 'Bookings', off: b === 46 ? 'Ordered off' : 'Sent off'};
+  var keys = ['sh', 'ot', 'fo', 'bk']; if (H.off || A.off) keys.push('off');
+  box.innerHTML = '<div class="box-title">' + title + '</div><table style="width:100%;max-width:520px"><thead><tr><th style="text-align:right">' + rm601Esc(hN) + '</th><th></th><th style="text-align:left">' + rm601Esc(aN) + '</th></tr></thead><tbody>'
+    + keys.map(function(k){ return '<tr><td style="text-align:right">' + H[k] + '</td><td class="rm601-lab">' + rm601Esc(lab[k]) + '</td><td style="text-align:left">' + A[k] + '</td></tr>'; }).join('') + '</tbody></table>'
+    + '<p class="sub">' + (b === 46 ? 'As counted from the press box. Nobody kept official figures in these days. ' : '') + (b === 46 ? 'Free kicks' : 'Fouls') + ' counted are those that gave away a free kick near goal, a penalty or a ' + (y < 1970 ? 'name in the book' : 'booking') + '.</p>';
+  box.style.display = '';
+}
+
+/* ---------- 13. WEATHER AND PITCH IN THE ACTION LINES ---------- */
+function rm601WxKind(){
+  var w = String((live && live.weather && live.weather.label) || '').toLowerCase(), pc = '';
+  try { pc = String(pitchConditionFor(currentDate).label || '').toLowerCase(); } catch(e){}
+  if (/wind|gale|bluster/.test(w)) return 'wind';
+  if (/rain|wet|soak|downpour|drizzle/.test(w)) return 'wet';
+  if (/snow|frost|frozen|ice|icy/.test(w + ' ' + pc)) return 'frozen';
+  if (/mud|heavy|cut-up|soft/.test(pc)) return 'mud';
+  if (/wet|softening/.test(pc)) return 'wet';
+  if (/bobbl|worn|rutted/.test(pc)) return 'bobbly';
+  if (/firm|hard|true/.test(pc) && /fine|warm|sun|dry|bright/.test(w)) return 'firm';
+  return null;
+}
+var RM601_WX = {
+  mud:{46:['the ball holding up in the mud', 'the heavy ground slowing everything'], 60:['the ball sticking in the mud', 'the heavy pitch dragging at his boots'], 80:['the ball holding up in the mud', 'slithering on that heavy surface']},
+  wet:{46:['the ball skidding off the greasy turf', 'on the wet, slippery going'], 60:['the ball skidding off the wet surface', 'on the greasy turf'], 80:['the ball skidding off the wet surface', 'on a slick surface']},
+  frozen:{46:['the ball bouncing awkwardly on the hard ground', 'keeping his feet somehow on the frozen pitch'], 60:['the ball bobbling on the hard ground', 'on the iron-hard pitch'], 80:['the ball bouncing awkwardly on the frozen pitch', 'struggling for a footing on the hard ground']},
+  wind:{46:['the wind holding the ball up', 'the ball carried on the wind'], 60:['the wind taking the ball', 'the wind holding it up'], 80:['the wind holding it up', 'the wind taking a hand']},
+  bobbly:{46:['a bobble making it awkward', 'on the bumpy, bare ground'], 60:['a bobble making it awkward', 'on the worn surface'], 80:['an awkward bobble on that worn surface', 'the ball bobbling on the bare patches']},
+  firm:{46:['the ball running fast on the hard ground', 'on the firm, fast surface'], 60:['the ball running fast on the firm pitch', 'on the hard, fast surface'], 80:['the ball zipping across the firm surface', 'on a quick surface']}
+};
+function rm601WxText(item){
+  try {
+    if (rm601Off() || !live || !item || !item.text) return;
+    if (item.rm601wx !== undefined) return;
+    item.rm601wx = null;
+    if (item.stage !== 'build' && !item.popLive) return;
+    var ev = item.ev || {}, cat = String(ev.cat || ev.type || '');
+    if (/pen|card|injur|sub|Own|half|full|Goal$|corner|freeKick|fk/i.test(cat)) return;
+    if (live.pendingPenalty || live.pendingInjurySub) return;
+    var kind = rm601WxKind(); if (!kind) return;
+    var t = String(item.text);
+    if (!/\b(pass|passes|ball|cross|crosses|run|runs|drive|drives|shot|chip|chips|clips|knocks|plays|threads|slips|lofts|pushes|carries|works|finds|picks)\b/i.test(t)) return;
+    if (/mud|wind|wet|frozen|bobbl|surface|pitch|ground|turf/i.test(t)) return;
+    var W = RM601.wx && RM601.wx.live === live ? RM601.wx : (RM601.wx = {live:live, n:0});
+    if (W.n >= 4) return;
+    var h = rm601H(t + '|' + (live.minute || 0) + '|' + (ev.idx || 0));
+    if (h % 100 >= 12) return;
+    var b = rm601Band(), arr = (RM601_WX[kind][b === 70 ? 60 : b] || RM601_WX[kind][60]);
+    var clause = arr[(h >> 8) % arr.length];
+    var m = t.match(/^(.*?)([.!]+)(\s*)$/);
+    if (!m) return;
+    item.text = m[1] + ', ' + clause + m[2] + m[3];
+    item.rm601wx = clause; W.n++;
+  } catch(e){}
+}
+
+/* ---------- 14. KEY MOMENTS HELD A LITTLE LONGER ---------- */
+function rm601IsKey(item){
+  if (!item || !item.ev) return false;
+  var ev = item.ev, t = String(ev.type || ''), resolve = item.stage === 'resolve' || item.stage === 'line';
+  if (!resolve || item.popLive) return false;
+  if (ev.goal) return true;
+  if (t === 'orderedOff' || /^cardRed/.test(String(ev.cat || ''))) return true;
+  if (typeof eraIsPenaltyResolve === 'function' && eraIsPenaltyResolve(t)) return true;
+  return false;
+}
+
+/* ---------- wiring ---------- */
+rm601Wrap('rmExtraItems', function(o){ return function(){
+  var items = o.apply(this, arguments);
+  try {
+    if (rm601Off() || !live) return items;
+    var c = rm601CondItems(); if (c) items.push(c);
+    var pm = rm601PmItem(); if (pm) items.push(pm);
+    var I = RM601.instr;
+    if (I && I.fx === fixtureIdx && I.pid != null && I.k){
+      var p = (live.ourXI || []).filter(function(x){ return x && x.id === I.pid; })[0];
+      if (p){ var e = rm601InstrEffect(I.k, p); if (e.us) items.push({k:'rm601iu', side:'us', u:e.us, label:'one man\'s job'}); if (e.opp) items.push({k:'rm601io', side:'opp', u:e.opp, label:'one man\'s job'}); }
+    }
+  } catch(e){}
+  return items;
+}; });
+rm601Wrap('processWeeklyAvailability', function(o){ return function(){
+  var r = o.apply(this, arguments);
+  try { if (!rm601Off()){ rm601Weekly(); rm601NotesWeekly(); rm601MaybeAwardPotm(); rm601SyncSeen(); } } catch(e){}
+  return r;
+}; });
+rm601Wrap('mxRec', function(o){ return function(k, team, p, x){
+  var r = o.apply(this, arguments);
+  try {
+    if (!rm601Off() && k === 'inj' && live && team === ourClubName && x && x.hob && p && rm601HobOk() && !live.rm601Hob){
+      var ev = (live.mx || [])[live.mx.length - 1];
+      live.rm601Hob = {p:(live.ourXI || []).filter(function(q){ return q && q.id === p.id; })[0] || p, ev:ev, done:false};
+    }
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('simulateMinuteBlock', function(o){ return function(){
+  var r = o.apply(this, arguments);
+  try { if (!rm601Off() && live && live.rm601Hob && !live.rm601Hob.done) rm601HobRender(); } catch(e){}
+  return r;
+}; });
+rm601Wrap('eraRevealShow', function(o){ return function(item, instant){
+  try { if (!rm601Off()){ rm601WxText(item); RM601.lastShown = item; } } catch(e){}
+  var r = o.apply(this, arguments);
+  try { if (!rm601Off() && live && live.rm601Hob && !live.rm601Hob.done) rm601HobRender(); } catch(e){}
+  return r;
+}; });
+rm601Wrap('eraMatchTick', function(o){ return function(){
+  var w0 = (typeof eraReveal !== 'undefined' && eraReveal) ? eraReveal.waitUntil : 0, before = RM601.lastShown;
+  var r = o.apply(this, arguments);
+  try {
+    if (!rm601Off() && eraReveal && eraReveal.waitUntil && eraReveal.waitUntil !== w0 && RM601.lastShown && RM601.lastShown !== before && rm601IsKey(RM601.lastShown) && !RM601.lastShown.rm601held){
+      RM601.lastShown.rm601held = true;
+      var f = (typeof rmPopSpeedF === 'function' && typeof rmPopActive === 'function' && rmPopActive()) ? rmPopSpeedF() : 1;
+      eraReveal.waitUntil += Math.round(900 * f);
+    }
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('eraFillBuild', function(o){ return function(tpl, ev){
+  var s = o.apply(this, arguments);
+  try {
+    if (rm601Off() || !ev || ev._rm601pmUsed) return s;
+    var P = (typeof eraEventProviderName === 'function' ? eraEventProviderName(ev) : '') || (typeof eraEventScorerName === 'function' ? eraEventScorerName(ev) : '');
+    if (P && /^[A-Z].*\s+[A-Z]/.test(P) && eraCap && (eraCap.key === '1946' || eraCap.key === '1950' || eraCap.key === '1959')) P = rm601Sur(P);
+    var s2 = rm601PmLead(ev, P, s);
+    ev._rm601pmUsed = true;
+    return s2;
+  } catch(e){ return s; }
+}; });
+
+/* 11b. the playmaker in the staged build-up : before an open-play move of ours, now and then the ball goes through him first and he
+   finds the man the move already starts with (the pass names its receiver, so the story stays one continuous move) */
+rm601Wrap('rmPopAugment', function(o){ return function(seq){
+  var r = o.apply(this, arguments);
+  try {
+    if (rm601Off() || !live || !eraReveal || eraReveal.instant) return r;
+    var q = eraReveal.queue, mine = q.filter(function(it){ return it && it.seq === seq; });
+    if (!mine.length) return r;
+    var last = mine[mine.length - 1], ev = last.ev || {};
+    if ((ev.side || ev.scoredFor) !== 'us' || ev._rm601pm) return r;
+    var cat = String(ev.cat || '') + ' ' + String(ev.type || '');
+    if (/pen|corner|freeKick|fk|card|injur|sub|Own|half|full|orderedOff|set/i.test(cat) || eraIsSetType(ev.type) || eraIsSetType(ev.cat)) return r;
+    var b = mine.filter(function(it){ return it.stage === 'build'; })[0]; if (!b || !b.text) return r;
+    var pm = rm601PmPlayer(); if (!pm || !live.ourXI.some(function(x){ return x && x.id === pm.id; })) return r;
+    var allT = mine.map(function(it){ return it.text || ''; }).join(' ');
+    var sur = rm601Sur(pm.n); if (allT.indexOf(sur) >= 0) return r;
+    var P = null; live.ourXI.forEach(function(x){ if (P || !x || x.id === pm.id) return; var s = rm601Sur(x.n); if (b.text.indexOf(x.n) === 0) P = x.n; else if (b.text.indexOf(s) === 0) P = s; });
+    if (!P) return r;
+    var h = rm601H(seq + '|' + (ev.idx || 0) + '|' + pm.n);
+    if (h % 100 >= 34) return r;
+    var M = (eraCap && /^(1946|1950|1959)$/.test(String(eraCap.key))) ? sur : pm.n;
+    var band = rm601Band(), lines = band === 46 ? ['{M}, the schemer, has it at his feet and slips it to {P}.', '{M} drops deep for it and finds {P}.']
+      : band <= 70 ? ['{M} takes it short and picks out {P}.', 'It comes through {M}, who finds {P}.']
+      : ['It goes through {M}, as so much does, and he finds {P}.', '{M} gets on the ball and picks out {P}.'];
+    var txt = lines[(h >>> 3) % lines.length].replace('{M}', M).replace('{P}', P);
+    ev._rm601pm = txt;
+    var i = q.indexOf(b); if (i >= 0) q.splice(i, 0, rmPopItem(b, txt, {rm601pmLine:true}));
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('finishMatch', function(o){ return function(){
+  var L = live;
+  var r = o.apply(this, arguments);
+  try {
+    if (!rm601Off() && L && L.f && !L.rm601Ft){
+      L.rm601Ft = true;
+      var keepLive = live; live = L;
+      try {
+        rm601RenderFt();
+        var goals = {}; (L.usGoals || []).forEach(function(g){ if (g && !g.og && g.n) goals[g.n] = (goals[g.n] || 0) + 1; });
+        var motm = L.motm && (L.motm.n || L.motm.name);
+        var seen = {};
+        (L.mxStartUs || []).concat(L.ourXI || []).forEach(function(p){
+          if (!p || seen[p.id]) return; seen[p.id] = 1;
+          rm601PotmTally(rm601ById(p.id) || p, goals[p.n] || 0, motm === p.n ? 1 : 0);
+        });
+      } finally { live = keepLive; }
+    }
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('rmClearFullTimePanels', function(o){ return function(){ var r = o.apply(this, arguments); try { var b = rm601El('rm601-ft'); if (b){ b.style.display = 'none'; b.innerHTML = ''; } } catch(e){} return r; }; });
+rm601Wrap('rm581RenderReport', function(o){ return function(){ var r = o.apply(this, arguments); try { rm601RenderInstr(); } catch(e){} return r; }; });
+rm601Wrap('renderLineup', function(o){ return function(){
+  var r = o.apply(this, arguments);
+  try {
+    if (rm601Off()) return r;
+    var body = rm601El('lineup-body');
+    if (body) Array.prototype.forEach.call(body.querySelectorAll('tr'), function(tr){
+      var nm = tr.children[1] && tr.children[1].firstChild ? String(tr.children[1].firstChild.textContent || '') : '';
+      var p = (squad || []).filter(function(x){ return x && nm.indexOf(String(x.n).toUpperCase()) === 0; })[0];
+      if (!p || !tr.children[3]) return;
+      var k = rm601CondKey(p); if (k === 'fine') return;
+      tr.children[3].insertAdjacentHTML('beforeend', rm601Chip(rm601CondWord(k), k !== 'fresh'));
+    });
+    rm601RenderXI(); rm601RenderPm();
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('renderTrainingFresh80s', function(o){ return function(){
+  var r = o.apply(this, arguments);
+  try {
+    if (rm601Off()) return r;
+    var wrap = rm601El('training-fresh-wrap'), body = rm601El('training-fresh-body'); if (!wrap || !body) return r;
+    var thr = wrap.querySelector('thead tr'); if (thr && !thr.querySelector('.rm601-th')){ var th = document.createElement('th'); th.className = 'rm601-th'; th.textContent = 'Condition'; thr.appendChild(th); }
+    var slots = (typeof lineupSlots !== 'undefined' && lineupSlots) ? lineupSlots : [];
+    var men = slots.map(function(s){ return s && s.playerId != null ? rm601ById(s.playerId) : null; }).filter(Boolean);
+    var rows = body.querySelectorAll('tr');
+    if (rows.length === men.length) Array.prototype.forEach.call(rows, function(tr, i){ var k = rm601CondKey(men[i]); var td = document.createElement('td'); td.textContent = rm601CondWord(k); td.title = rm601CondLine(k); if (k === 'jaded' || k === 'tired' || k === 'rusty') td.className = 'load-heavy'; tr.appendChild(td); });
+    var note = rm601El('training-fresh-note');
+    if (note && !note.querySelector('.rm601-cn')) note.insertAdjacentHTML('beforeend', ' <span class="rm601-cn">' + rm601Esc(rm601Band() <= 60 ? 'Condition comes from the games : two in a week tells on a man, and a run-out with the reserves sharpens one who has been out.' : 'Condition comes from the fixture list : a pile-up of games tires men, and a reserve game brings back match sharpness.') + '</span>');
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('renderBlackBook', function(o){ return function(){ var r = o.apply(this, arguments); try { rm601SyncSeen(); rm601DecorateBlackBook(); } catch(e){} return r; }; });
+rm601Wrap('renderTargets', function(o){ return function(){ try { rm601SyncSeen(); } catch(e){} return o.apply(this, arguments); }; });
+rm601Wrap('rm598Bands', function(o){ return function(t, name, looks, first){
+  try { if (!rm601Off()){ var st = rm601Stale(t); if (st && st.widen) return o.call(this, t, name, Math.max(1, (looks || 1) - st.widen), first); } } catch(e){}
+  return o.apply(this, arguments);
+}; });
+rm601Wrap('rmxSlipHTML', function(o){ return function(t){
+  var h = o.apply(this, arguments);
+  try { if (!rm601Off()){ var st = rm601Stale(t); if (st && typeof h === 'string'){ var i = h.indexOf('</'); var tag = '<div class="rm601-stale">' + rm601Esc(st.line) + '</div>'; var j = h.lastIndexOf('</div>'); /* later eras: the slip is a two-column grid row (position badge | report); put the line inside the report column, not as a third grid item in the narrow badge column */ if (j > 0 && /^<div class="row\b/.test(h)){ var j2 = h.lastIndexOf('</div>', j - 1); if (j2 > 0) j = j2; } h = j > 0 ? h.slice(0, j) + tag + h.slice(j) : h + tag; } } } catch(e){}
+  return h;
+}; });
+rm601Wrap('gotoView', function(o){ return function(name){
+  var r = o.apply(this, arguments);
+  try {
+    if (rm601Off()) return r;
+    if (name === 'week'){ rm601RenderPress(); rm601RenderPotm(); }
+    if (name === 'squad') rm601RenderCompare();
+    if (name === 'lineup'){ rm601RenderXI(); rm601RenderPm(); }
+    if (name === 'transfers'){ rm601RenderWatch(); try { v408InstallTransferTabs(); } catch(e){} }
+  } catch(e){}
+  return r;
+}; });
+rm601Wrap('v408InstallTransferTabs', function(o){ return function(){ try { if (!rm601Off() && !rm601El('rm601-watch')) rm601RenderWatch(); } catch(e){} return o.apply(this, arguments); }; });
+/* saves */
+rm601Wrap('buildSaveState', function(o){ return function(){
+  var s = o.apply(this, arguments);
+  try { if (!rm601Off() && s && typeof s === 'object') s.rm601 = {pm:RM601.pm, press:RM601.press ? {wk:RM601.press.wk, sn:RM601.press.sn, pid:RM601.press.pid, n:RM601.press.n, kind:RM601.press.kind, head:RM601.press.head, body:RM601.press.body, paper:RM601.press.paper, tv:RM601.press.tv, opts:RM601.press.opts, answered:RM601.press.answered, answeredMsg:RM601.press.answeredMsg} : null, potm:RM601.potm, potmTally:RM601.potmTally, potmMonth:RM601.potmMonth}; } catch(e){}
+  return s;
+}; });
+function rm601Reset(x){
+  x = x || {};
+  RM601.pm = (x.pm == null) ? null : x.pm; RM601.press = x.press || null; RM601.potm = x.potm || null; RM601.potmTally = x.potmTally || null; RM601.potmMonth = x.potmMonth || null;
+  RM601.instr = null; RM601.instrSel = null; RM601.msg = {}; RM601.cmp = null; RM601.wx = null; RM601.lastShown = null;
+  try { (squad || []).forEach(function(p){ if (p) rm601Cond(p); }); } catch(e){}
+  rm601SyncSeen();
+}
+rm601Wrap('applyLoadedState', function(o){ return function(s){
+  var r = o.apply(this, arguments);
+  try { if (!rm601Off()) rm601Reset((s && s.rm601) || null); } catch(e){}
+  return r;
+}; });
+rm601Wrap('finishNewGameSetup', function(o){ return function(){ var r = o.apply(this, arguments); try { if (!rm601Off()) rm601Reset(null); } catch(e){} return r; }; });
+/* v601 fix : the screen's sentence-case pass lowered the acronym YTS in scout notes ('the yts intake'); keep it as the source writes it */
+rm601Wrap('eraCaseText', function(o){ return function(t, atStart){
+  var r = o.apply(this, arguments);
+  try { if (!rm601Off() && typeof r === 'string' && /\byts\b/.test(r)) r = r.replace(/\byts\b/g, 'YTS'); } catch(e){}
+  return r;
+}; });
+/* end v601 */
 
 </script>
 
