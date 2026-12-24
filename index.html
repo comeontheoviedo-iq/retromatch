@@ -82801,7 +82801,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v631'; /* v631 : commentary two-beat verdicts, deeper era build-up pools (incl. 1959-60), rolling cross-match anti-repetition */
+var RETROMATCH_VERSION = 'v632'; /* v632 : cross-match build-up and pass-link freshness, situational build-up lines (late chase, late lead, ten men, already scored, wet pitch) */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -109399,5 +109399,312 @@ try {
   } catch(e){}
 })();
 /* end v631 */
+</script>
+<script>
+/* =================== v632 : CROSS-MATCH BUILD-UP FRESHNESS AND SITUATIONAL BUILD-UP (Chris, t826u) ===================
+   Display text only. The rewrite happens as a line is shown, after the move has been staged, so the staged queue, the
+   multi-pass chains (P449-5), the error-led chances (P449-6), penalties and save follow-ups are built exactly as in v631.
+   1. A build-up line (ending in ...) whose wording was already heard in this match or one of the last three is reworded:
+      a pass line keeps its giver and its receiver and only changes the link words (verbs from the P449-5 list, plus the
+      six adverbs that check allows); any other line keeps its subject and the man who ends up on the ball, and takes a
+      rewording with the same meaning.
+   2. Situational build-up : now and then a plain build-up line gives way to a short line that knows the match state :
+      late and chasing, late and protecting a one-goal lead, facing ten men, a man already on the scoresheet, a wet or
+      heavy surface. Never on a pass line, never in a penalty or set-piece sequence, never twice in a row.
+   Rolling cross-match memory of the wordings heard, kept for three matches. No sim change, no layout change. */
+(function(){
+  function hash(){ var h = 2166136261 >>> 0; for (var i = 0; i < arguments.length; i++){ var s = String(arguments[i]); for (var j = 0; j < s.length; j++){ h ^= s.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; } } return h >>> 0; }
+  function voice(){ try { return (typeof eraVoiceKey === 'function' && eraVoiceKey()) || '1981'; } catch(e){ return '1981'; } }
+  function grp(v){ if (v === '1946' || v === '1950') return 'F'; if (v === '1959' || v === '1966') return 'S'; if (v === '1970' || v === '1975') return 'V'; if (v === '1992') return 'N'; return 'E'; }
+  function skel(s){ return String(s).replace(/\b[A-Z][a-z'\-]+\b/g, 'N').replace(/\d+/g, '#').toLowerCase(); }
+
+  /* ---------- rolling memory ---------- */
+  var H = window.__rm632 = {cur: {}, prev: [], live: null, matchNo: 0, tick: 0, sit: {}, lastSitSeq: null, lastSitMin: -99, log: [], sitLog: [], stats: {builds: 0, rep: 0, reworded: 0, passRep: 0, passReworded: 0, sit: 0}};
+  function roll(){
+    try {
+      var L = (typeof live !== 'undefined') ? live : null;
+      if (L && H.live !== L){
+        if (H.live !== null){ H.prev.push(H.cur); while (H.prev.length > 3) H.prev.shift(); }
+        H.live = L; H.cur = {}; H.matchNo++; H.sit = {}; H.lastSitSeq = null; H.lastSitMin = -99;
+      }
+    } catch(e){}
+  }
+  function inPrev(k){ for (var i = 0; i < H.prev.length; i++) if (H.prev[i][k]) return true; return false; }
+  function known(k){ return !!H.cur[k] || inPrev(k); }
+  function note(k){ H.tick++; H.cur[k] = H.tick; }
+  function age(k){ if (H.cur[k]) return H.cur[k]; for (var i = H.prev.length - 1; i >= 0; i--) if (H.prev[i][k]) return H.prev[i][k] - 1000000 * (H.prev.length - i); return 0; }
+
+  /* ---------- pass links (only verbs the multi-pass check reads as a pass, only adverbs it strips) ---------- */
+  var VERBS = ['plays it to', 'finds', 'rolls it to', 'knocks it square to', 'slides it to', 'picks out', 'moves it on to', 'lays it off to', 'gives it to', 'plays it forward to'];
+  var ADVS = ['', 'neatly', 'simply', 'calmly', 'quickly', 'coolly', 'deftly'];
+  var PASSRE = /^(.+?) (plays it to|finds|rolls it to|knocks it square to|slides it to|picks out|moves it on to|lays it off to|gives it to|plays it forward to) (.+?)\.\.\.$/;
+  var PASSANY = / (plays it to|finds|rolls it to|knocks it square to|slides it to|picks out|moves it on to|lays it off to|gives it to|plays it forward to) /;
+
+  /* ---------- rewordings with the same meaning : [pattern, era groups, alternatives] ---------- */
+  var N = "([A-Z][\\w.'\\u00C0-\\u024F-]*(?: [A-Z][\\w.'\\u00C0-\\u024F-]+){0,3}?)";
+  function rx(s){ return new RegExp('^' + s.replace(/@/g, N) + '$'); }
+  var SYN = [
+    ['@ carries it forward\\.\\.\\.', 'FSVEN', ['@ brings it forward...', '@ takes it on...', '@ moves forward with it...', '@ pushes on with the ball...', '@ advances with it...', '@ drives forward with it...', '@ goes on with it...']],
+    ['@ wins a header in midfield\\.\\.\\.', 'FSVEN', ['@ wins it in the air in midfield...', '@ gets up highest in midfield...', '@ rises to win the header...', '@ takes the header in midfield...', '@ heads it down in midfield and wins it...']],
+    ['@ wins the header in midfield\\.\\.\\.', 'FSVEN', ['@ wins it in the air in midfield...', '@ gets up highest in midfield...', '@ rises to take the header...', '@ heads it down in midfield and wins it...']],
+    ['Now @ come forward\\.\\.\\.', 'FSVEN', ['Now @ move forward...', 'Now @ come again...', 'Here come @ again...', 'Now @ push forward...', 'Now @ go forward...']],
+    ['@ come forward\\.\\.\\.', 'FSVEN', ['@ move forward...', '@ come again...', '@ push forward...', '@ go forward...', '@ advance...']],
+    ['@ come forward again\\.\\.\\.', 'FSVEN', ['@ move forward again...', '@ come again...', '@ push forward once more...']],
+    ['@ tries his luck\\.\\.\\.', 'FSVEN', ['@ has a go...', '@ tries a shot...', '@ goes for goal...', '@ has a pop...', '@ tries a drive...']],
+    ['Long ball forward from @\\.\\.\\.', 'FSVEN', ['A long ball forward from @...', '@ sends a long ball forward...', '@ hits it long...', 'Long ball ahead from @...', '@ launches it forward...']],
+    ['A long ball forward from @\\.\\.\\.', 'FSVEN', ['Long ball forward from @...', '@ sends a long ball forward...', '@ hits it long...', 'Long ball ahead from @...', '@ launches it forward...']],
+    ['@ lets fly\\.\\.\\.', 'FSVEN', ['@ has a go...', '@ hits it...', '@ goes for goal...', '@ tries a shot...', '@ has a crack...']],
+    ['@ on the ball\\.\\.\\.', 'FSVEN', ['@ has it...', '@ is on it...', '@ takes charge of it...', '@ in possession...']],
+    ['@ shapes to shoot\\.\\.\\.', 'FSVEN', ['@ sets himself to shoot...', '@ looks to shoot...', '@ shapes up to hit it...', '@ steadies himself for a shot...']],
+    ['@ sets himself to shoot\\.\\.\\.', 'FSVEN', ['@ shapes to shoot...', '@ looks to shoot...', '@ steadies himself for a shot...']],
+    ['@ knock it about, looking for a way through\\.\\.\\.', 'FSVEN', ['@ pass it around, looking for a way through...', '@ keep it, probing for an opening...', '@ work it about, looking for a gap...', '@ move it around, searching for a way in...']],
+    ['@ plays it forward\\.\\.\\.', 'FSVEN', ['@ sends it forward...', '@ pushes it forward...', '@ hits it forward...', '@ knocks it forward...', '@ moves it forward...']],
+    ['@ on the edge of the box\\.\\.\\.', 'FSVEN', ['@ is on the edge of the box...', '@ reaches the edge of the box...', '@ stands on the edge of the area...', '@ arrives on the edge of the box...']],
+    ['@ looks for a way through\\.\\.\\.', 'FSVEN', ['@ searches for an opening...', '@ looks for a gap...', '@ tries to find a way in...', '@ probes for a way through...']],
+    ['@ makes his run\\.\\.\\.', 'FSVEN', ['@ sets off on his run...', '@ makes a run...', '@ is on the move...', '@ starts his run...']],
+    ['@ hits it first time\\.\\.\\.', 'FSVEN', ['@ strikes it first time...', '@ hits it on the volley...', '@ meets it first time...', '@ goes for it first time...']],
+    ['@ has a sight of goal\\.\\.\\.', 'FSVEN', ['@ is in a shooting position...', '@ sees a chance...', '@ looks to have a sight of goal...', '@ is well placed to shoot...']],
+    ['@ push forward\\.\\.\\.', 'FSVEN', ['@ move forward...', '@ come forward...', '@ advance...', '@ go forward...']],
+    ['@ takes it on the half turn\\.\\.\\.', 'FSVEN', ['@ turns with it...', '@ collects it on the turn...', '@ takes it on the turn...', '@ turns and goes...']],
+    ['@ picks it up in midfield\\.\\.\\.', 'FSVEN', ['@ collects it in midfield...', '@ gathers it in midfield...', '@ takes it in midfield...']],
+    ['@ shows for it\\.\\.\\.', 'FSVEN', ['@ shows for the ball...', '@ comes short for it...', '@ offers himself for it...']],
+    ['@ looks for @\\.\\.\\.', 'FSVEN', ['@ searches for @...', '@ looks up for @...', '@ tries to pick out @...']],
+    ['@ looks for an opening\\.\\.\\.', 'FSVEN', ['@ searches for a gap...', '@ looks for a way through...', '@ tries to find an opening...']],
+    ['He looks up, and sees @\\.\\.\\.', 'FSVEN', ['He looks up and spots @...', 'A look up, and there is @...', 'He lifts his head and sees @...']],
+    ['He looks up, and the ball goes to @\\.\\.\\.', 'FSVEN', ['He lifts his head, and the ball goes to @...', 'A look up, and the ball goes to @...']],
+    ['It falls for @\\.\\.\\.', 'FSVEN', ['It drops for @...', 'The ball falls to @...', 'It comes to @...']],
+    ['The ball falls to @\\.\\.\\.', 'FSVEN', ['It drops for @...', 'It falls for @...', 'It comes to @...']],
+    ['A ball in behind for @\\.\\.\\.', 'FSVEN', ['A ball over the top for @...', 'A ball into the space behind for @...', 'Played in behind for @...']],
+    ['@ is free on the left\\.\\.\\.', 'FSVEN', ['@ is clear on the left...', '@ has room on the left...', '@ is in space on the left...']],
+    ['@ is free on the right\\.\\.\\.', 'FSVEN', ['@ is clear on the right...', '@ has room on the right...', '@ is in space on the right...']],
+    ['@ drops deep to collect it\\.\\.\\.', 'FSVEN', ['@ comes deep to collect it...', '@ drops back to collect it...', '@ comes short to collect it...']],
+    ['A short ball inside to @\\.\\.\\.', 'FSVEN', ['A short pass inside to @...', 'Played short inside to @...', 'A little ball inside to @...']],
+    ['A clever ball inside to @\\.\\.\\.', 'FSVEN', ['A clever pass inside to @...', 'Neatly worked inside to @...', 'A neat ball inside to @...']],
+    ['A square ball to @\\.\\.\\.', 'FSVEN', ['A square pass to @...', 'Played square to @...', 'Across to @...']],
+    ['Played inside to @\\.\\.\\.', 'FSVEN', ['Worked inside to @...', 'A ball inside to @...', 'Turned inside to @...']],
+    ['Through to @\\.\\.\\.', 'FSVEN', ['Played through to @...', 'A ball through to @...']],
+    ['@ is lurking\\.\\.\\.', 'FSVEN', ['@ is waiting...', '@ hovers...', '@ waits for it...']],
+    ['@ is free\\.\\.\\.', 'FSVEN', ['@ is clear...', '@ has room...', '@ is in space...']],
+    ['@ chases it\\.\\.\\.', 'FSVEN', ['@ goes after it...', '@ races after it...']],
+    ['@ is on the move\\.\\.\\.', 'FSVEN', ['@ is moving...', '@ sets off...']],
+    ['@ goes for it\\.\\.\\.', 'FSVEN', ['@ goes for the ball...', '@ attacks it...']],
+    ['@ tries a half volley\\.\\.\\.', 'FSVEN', ['@ hits it on the half volley...', '@ goes for a half volley...']],
+    ['@ tries a low drive\\.\\.\\.', 'FSVEN', ['@ hits a low drive...', '@ goes for a low drive...']],
+    ['@ has a go\\.\\.\\.', 'FSVEN', ['@ tries his luck...', '@ goes for goal...', '@ tries a shot...']],
+    ['@ shoots\\.\\.\\.', 'FSVEN', ['@ has a shot...', '@ goes for goal...']],
+    ['@ goes for goal\\.\\.\\.', 'FSVEN', ['@ has a go...', '@ tries his luck...']],
+    ['Now @ takes it on\\.\\.\\.', 'FSVEN', ['Now @ carries it on...', 'Now @ moves on with it...']],
+    ['@ takes it on\\.\\.\\.', 'FSVEN', ['@ carries it on...', '@ moves on with it...', '@ goes on with it...']],
+    ['@ collects it, and turns\\.\\.\\.', 'FSVEN', ['@ takes it, and turns...', '@ gathers it, and turns...']],
+    ['@ collects it on the edge of the box\\.\\.\\.', 'FSVEN', ['@ takes it on the edge of the box...', '@ gathers it on the edge of the box...']],
+    ['@ are on the attack now\\.\\.\\.', 'FSVEN', ['@ are coming forward now...', '@ are pushing forward now...']],
+    ['@ build from the back\\.\\.\\.', 'FSVEN', ['@ play it out from the back...', '@ start it from the back...']],
+    ['@ have the first spell of possession\\.\\.\\.', 'FSVEN', ['@ have the early possession...', '@ see most of the ball early on...']],
+    ['@ strides forward\\.\\.\\.', 'VEN', ['@ moves forward...', '@ pushes on...']],
+    ['@ is lurking in the six-yard area\\.\\.\\.', 'FSVEN', ['@ waits in the six-yard area...', '@ hovers in the six-yard box...']],
+    ['@ is arriving in the middle\\.\\.\\.', 'FSVEN', ['@ is coming in through the middle...', '@ arrives through the middle...']],
+    ['@ comes in at the far post\\.\\.\\.', 'FSVEN', ['@ arrives at the far post...', '@ is coming in at the back post...']],
+    ['@ gets there first\\.\\.\\.', 'FSVEN', ['@ is first to it...', '@ reaches it first...']],
+    ['Bodies everywhere\.\.\.', 'FSVEN', ['Bodies all over the place...', 'A crowd of bodies in there...', 'Players everywhere in the box...']],
+    ['A scramble in the box\.\.\.', 'FSVEN', ['A scramble in the area...', 'It is a scramble in there...', 'Scrambling in the box...']],
+    ['The ball drops in the six-yard box\.\.\.', 'FSVEN', ['The ball drops in the six-yard area...', 'It drops in the six-yard box...', 'The ball comes down in the six-yard box...']],
+    ['@ cannot hold it\.\.\.', 'FSVEN', ['@ cannot hold on to it...', '@ fails to hold it...', '@ cannot keep hold of it...']],
+    ['It spins away from @\.\.\.', 'FSVEN', ['It runs away from @...', 'It spins loose from @...', 'The ball spins away from @...']],
+    ['@ collects it near the half-way line, and @ advance\.\.\.', 'FSVEN', ['@ picks it up near the half-way line, and @ advance...', '@ collects it around the half-way line, and @ move up...']],
+    ['@ play it out from the back\.\.\.', 'FSVEN', ['@ work it out from the back...', '@ bring it out from the back...', '@ build from the back...']],
+    ['@ follows up\.\.\.', 'FSVEN', ['@ is following up...', '@ races in to follow up...', '@ follows in...']],
+    ['Here is @, moving it on for @\.\.\.', 'FSVEN', ['Here is @, bringing it on for @...', 'Here is @, carrying it forward for @...']],
+    ['@ hits it\.\.\.', 'FSVEN', ['@ strikes it...', '@ has a hit...']],
+    ['Looking for @\.\.\.', 'FSVEN', ['Searching for @...', 'Looking up for @...']],
+    ['Now @, in the old gold and moving forward\.\.\.', 'S', ['Now @, in the old gold, moving forward...', 'Now @ again, in the old gold and coming forward...']],
+    ['The first real move of the match from @\.\.\.', 'FSVEN', ['The first real attack of the match from @...', '@ put together the first real move of the match...']],
+    ['Into the box\.\.\.', 'FSVEN', ['Into the area...', 'In towards the box...']],
+    ['Here is @, under the lamps\.\.\.', 'FSVEN', ['Here is @ again, under the lamps...', 'Here comes @, under the lamps...']],
+    ['Here is @, collecting a loose ball for @\.\.\.', 'FSVEN', ['Here is @, picking up a loose ball for @...', 'Here is @, gathering a loose ball for @...']],
+    ['@ is first to the rebound\.\.\.', 'FSVEN', ['@ gets to the rebound first...', '@ is quickest to the rebound...']],
+    ['@ in on goal\.\.\.', 'FSVEN', ['@ is in on goal...', '@ bears down on goal...']],
+    ['Pushed forward to @\.\.\.', 'FSVEN', ['Worked forward to @...', 'Knocked forward to @...']],
+    ['Into @\.\.\.', 'FSVEN', ['In to @...', 'Played into @...']],
+    ['@ is off\.\.\.', 'FSVEN', ['@ sets off...', '@ is away...']],
+    ['It runs loose\.\.\.', 'FSVEN', ['The ball runs loose...', 'It breaks loose...']],
+    ['@ cannot catch him\.\.\.', 'FSVEN', ['@ cannot get to him...', '@ has no chance of catching him...']],
+    ['Now across to @, on the far wing\.\.\.', 'FSVEN', ['Switched across to @, on the far wing...', 'Across it goes to @, on the far wing...']],
+    ['Here is @, who has it and comes forward for @\.\.\.', 'FSVEN', ['Here is @, on the ball and coming forward for @...', 'Here is @, with the ball, coming forward for @...']],
+    ['@ wins it back for @, and they come forward\\.\\.\\.', 'FSVEN', ['@ wins it back for @, and they move forward...', '@ takes it back for @, and they come again...']]
+  ].map(function(r){ return {re: rx(r[0]), g: r[1], alts: r[2]}; });
+
+  /* ---------- situational lines : {P} the man on the ball, {T} his side ---------- */
+  var SIT = {
+    F: {
+      chase: ['{P} presses on, with {T} looking for the equaliser...', '{P} hurries it forward, the clock running down...', '{P} drives on as {T} chase the equaliser...', '{P} pushes forward, and {T} throw men up...'],
+      hold: ['{P} keeps hold of it, and {T} slow the game down...', '{P} takes his time, with {T} nursing their lead...', '{P} keeps it close, the minutes ticking away...', '{P} holds on to it, and {T} are in no hurry...'],
+      ten: ['{P} finds room, with {T} having the extra man...', '{P} has space to use against the ten men...', '{P} moves it into the open space...', '{P} looks up, and there is a spare man for {T}...'],
+      scored: ['{P} has scored already, and looks hungry for another...', '{P} is on the scoresheet today, and wants more...', '{P} has his goal, and is looking for a second...', '{P} is full of running after his goal...'],
+      wet: ['{P} keeps it along the deck on the wet turf...', '{P} finds the ball holding up in the mud...', '{P} moves it on over the heavy ground...', '{P} plays it carefully on the slippery turf...']
+    },
+    S: {
+      chase: ['{P} presses on, with {T} looking for the equaliser...', '{P} hurries it forward as the clock runs down...', '{P} drives on as {T} chase the equaliser...', '{P} pushes forward, and {T} throw men up...'],
+      hold: ['{P} keeps hold of it, and {T} slow the game down...', '{P} takes his time, with {T} nursing their lead...', '{P} keeps it close, the minutes ticking away...', '{P} holds on to it, and {T} are in no hurry...'],
+      ten: ['{P} finds room, with {T} having the extra man...', '{P} has space to use against the ten men...', '{P} moves it into the open space...', '{P} looks up, and there is a spare man for {T}...'],
+      scored: ['{P} has scored already, and looks hungry for another...', '{P} is on the scoresheet today, and wants more...', '{P} has his goal, and is looking for a second...', '{P} is full of running after his goal...'],
+      wet: ['{P} keeps it along the deck on the wet turf...', '{P} finds the ball holding up in the mud...', '{P} moves it on over the heavy ground...', '{P} plays it carefully on the slippery turf...']
+    },
+    V: {
+      chase: ['{P} drives forward, and {T} are pressing for the equaliser...', '{P} hurries it on, with time running out...', '{P} pushes up as {T} chase the equaliser...', '{P} goes at them, and {T} are throwing men forward...'],
+      hold: ['{P} keeps it, and {T} slow the tempo...', '{P} takes his time, with {T} protecting their lead...', '{P} keeps possession, running the clock down...', '{P} holds it up, and {T} are content to wait...'],
+      ten: ['{P} finds space, with {T} having the extra man...', '{P} has room against the ten men...', '{P} moves it into the space...', '{P} looks up, and {T} have a man spare...'],
+      scored: ['{P} has scored already, and looks hungry for another...', '{P} is on the scoresheet, and wants another...', '{P} has his goal, and is looking for a second...', '{P} is full of confidence after his goal...'],
+      wet: ['{P} keeps it along the deck on the wet surface...', '{P} finds the ball holding up in the mud...', '{P} moves it on over the heavy ground...', '{P} plays it carefully on the slippery surface...']
+    },
+    E: {
+      chase: ['{P} drives forward, and {T} are pressing for the equaliser...', '{P} hurries it on, with the clock ticking down...', '{P} pushes up as {T} chase the equaliser...', '{P} goes at them, and {T} are throwing men forward...'],
+      hold: ['{P} keeps it, and {T} slow the tempo...', '{P} takes his time, with {T} protecting their lead...', '{P} keeps possession, running the clock down...', '{P} holds it up, and {T} are content to wait...'],
+      ten: ['{P} finds space, with {T} having the extra man...', '{P} has room against the ten men...', '{P} moves it into the space...', '{P} looks up, and {T} have a man spare...'],
+      scored: ['{P} has scored already, and looks hungry for another...', '{P} is on the scoresheet, and wants another...', '{P} has his goal, and is looking for a second...', '{P} is full of confidence after his goal...'],
+      wet: ['{P} keeps it along the deck on the wet surface...', '{P} finds the ball holding up in the mud...', '{P} moves it on over the heavy pitch...', '{P} plays it carefully on the slippery surface...']
+    },
+    N: {
+      chase: ['{P} drives forward, and {T} are going for the equaliser...', '{P} hurries it on, with the clock ticking down...', '{P} pushes up as {T} chase the equaliser...', '{P} goes at them, and {T} are committing men forward...'],
+      hold: ['{P} keeps it, and {T} slow the tempo...', '{P} takes his time, with {T} protecting their lead...', '{P} keeps possession, running the clock down...', '{P} holds it up, and {T} are happy to wait...'],
+      ten: ['{P} finds space, with {T} having the extra man...', '{P} has room against the ten men...', '{P} moves it into the space...', '{P} looks up, and {T} have a man spare...'],
+      scored: ['{P} has scored already, and looks hungry for another...', '{P} is on the scoresheet, and wants another...', '{P} has his goal, and is looking for a second...', '{P} is full of confidence after his goal...'],
+      wet: ['{P} keeps it along the deck on the wet surface...', '{P} finds the ball holding up in the mud...', '{P} moves it on over the heavy pitch...', '{P} plays it carefully on the slippery surface...']
+    }
+  };
+  H.SIT = SIT; H.SYN = SYN.length;
+
+  /* ---------- who is who ---------- */
+  function meta(){ try { return eraCap && eraCap.cap && eraCap.cap.meta; } catch(e){ return null; } }
+  function teamName(side){ try { var m = meta(); return side === 'us' ? m.club : m.opp; } catch(e){ return ''; } }
+  function shortName(side){ try { var m = meta(); return RETRO_ERA_COMMENTARY.shortOf(teamName(side), teamName(side === 'us' ? 'opp' : 'us')); } catch(e){ return teamName(side); } }
+  function people(){
+    var out = [];
+    try { var m = meta(); ((m && m.who) || []).forEach(function(p){ if (p && p.n){ var say = ''; try { say = rmxSay(p); } catch(e){} out.push({n: p.n, say: say || p.n, team: p.team, off: !!p.off, gk: p.slot === 'GK' || /goalkeeper/i.test(p.pos || '')}); } }); } catch(e){}
+    return out;
+  }
+  function esc(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  /* the man on the ball at the end of a plain build-up line, or null */
+  function carrier(t, P){
+    var best = null;
+    P.forEach(function(p){
+      [p.say, p.n].forEach(function(nm){
+        if (!nm) return;
+        var at = -1;
+        if (t.indexOf(nm + ' ') === 0 || t.indexOf('Now ' + nm + ' ') === 0 || t.indexOf('Here is ' + nm + ',') === 0 || t.indexOf('Here comes ' + nm + ',') === 0) at = 0;
+        else { var re = new RegExp('\\b(?:for|to) ' + esc(nm) + '\\.\\.\\.$'); if (re.test(t)) at = 1; }
+        if (at >= 0 && (!best || nm.length > best.len)) best = {p: p, len: nm.length};
+      });
+    });
+    return best ? best.p : null;
+  }
+  function minuteOf(item){ var d = item.disp; if (typeof d === 'number') return d; var s = String(d == null ? '' : d); if (/^90\+/.test(s)) return 90; var m = s.match(/^(\d+)/); return m ? +m[1] : 0; }
+  function goalsOf(side, min){
+    var out = [];
+    try { var G = (side === 'us' ? live.usGoals : live.oppGoals) || []; G.forEach(function(g){ if (!g || g.og) return; var gm = g.min != null ? g.min : g.minute; if (gm != null && +gm < min) out.push(g.n); }); } catch(e){}
+    return out;
+  }
+  function wetPitch(){
+    try { var m = meta(); var s = (String(m.pitch || '') + ' ' + String(m.pitchText || '') + ' ' + String(m.weather || '')).toLowerCase(); return /heavy|mud|wet|soft|sodden|slippery|snow|sleet|sticky|boggy|waterlog/.test(s); } catch(e){ return false; }
+  }
+  function onPitch(side){ try { return rmPopWho(side).length; } catch(e){ return 11; } }
+
+  function penaltyish(it){
+    if (!it) return false;
+    var ev = it.ev || {};
+    return /^pen/i.test(String(ev.type || '')) || /^pen/i.test(String(ev.cat || '')) || ev.cat === 'penaltySetup' || it.popLabel === 'PENALTY' || /\bpenalt|spot-kick|from the spot|twelve yards/i.test(String(it.text || ''));
+  }
+  function penBusy(item){
+    if (penaltyish(item)) return true;
+    try { if (window.__rm630 && window.__rm630.penOpen) return true; } catch(e){}
+    return false;
+  }
+
+  function fillSyn(alt, m){ var i = 0; return alt.replace(/@/g, function(){ return m[++i]; }); }
+  function reword(t, g, isPass, pm){
+    var k0 = skel(t), cands = [];
+    if (isPass && pm){
+      var giver = pm[1].replace(/ (neatly|simply|calmly|quickly|coolly|deftly)$/, ''), hadAdv = giver !== pm[1];
+      VERBS.forEach(function(v){ ADVS.forEach(function(a){ if (a || !hadAdv || true) cands.push(giver + ' ' + (a ? a + ' ' : '') + v + ' ' + pm[3] + '...'); }); });
+    } else {
+      for (var i = 0; i < SYN.length; i++){
+        var r = SYN[i]; if (r.g.indexOf(g) < 0) continue;
+        var m = t.match(r.re); if (!m) continue;
+        r.alts.forEach(function(a){ cands.push(fillSyn(a, m)); });
+        break;
+      }
+    }
+    cands = cands.filter(function(c){ return c !== t && !known(skel(c)) && (!PASSANY.test(c) || isPass) && !/[\u2014\u2013]/.test(c); });
+    if (!cands.length) return null;
+    return cands[hash(t, H.matchNo, H.tick, 'rw632') % cands.length];
+  }
+
+  function situational(item, t, g, P){
+    var min = minuteOf(item), us = +item.us || 0, op = +item.opp || 0;
+    if (H.lastSitSeq != null && item.seq != null && H.lastSitSeq === item.seq) return null;
+    if (min - H.lastSitMin < 6) return null;
+    var c = carrier(t, P); if (!c || c.gk) return null;
+    if (/\b(shoots?|shot|drive|volley|header|heads?|lets fly|sight of goal|shapes|strikes?|hits|crack|goes for goal|go for goal|goes for it|has a dig|dig|effort|attempt|bearing|bears down|through on|in on goal|clean through|clear on goal|one-on-one|is in\b|lurking|waiting|far post|near post|back post|goalmouth|six-yard|arriving|comes in|coming in|rises|jumps|leap|up for it|free-kick|spot|penalty|save|keeper|goalkeeper|saved|blocked|deflect|behind|offside|foul|trips|pulls|brought down|challenge|down goes|hurt|injur|stretcher|goes down|booked|book|sent off|referee|whistle|flag|linesman|throw|goal-kick|kick-off|restart|half-time|full-time|interval|substitut|comes on|goes off|off for|replaced|manager|touchline|crowd|terrace|fans|supporters|steward|trainer|physio|takes aim|aim|lines up|unleash|curls|rifles|hammers|smashes|blasts|hooks|lobs|chips|flick|nods|stoops|dives|glances|tries|meets|corner|cross|rebound|scramble|wins|won|intercept|tackle|clear)/i.test(t)) return null;
+    var side = c.team, other = side === 'us' ? 'opp' : 'us';
+    var mine = side === 'us' ? us : op, theirs = side === 'us' ? op : us;
+    var cats = [];
+    if (min >= 75 && theirs - mine === 1) cats.push('chase');
+    if (min >= 78 && mine - theirs === 1) cats.push('hold');
+    if (onPitch(other) < 11 && onPitch(other) >= 9 && onPitch(side) >= onPitch(other) + 1) cats.push('ten');
+    if (goalsOf(side, min + 1).indexOf(c.n) >= 0) cats.push('scored');
+    if (wetPitch()) cats.push('wet');
+    cats = cats.filter(function(k){ return (H.sit[k] || 0) < 2; });
+    if (!cats.length) return null;
+    var h = hash(t, item.seq || 0, min, 'sit632');
+    if (h % 100 >= 55) return null;
+    var cat = cats[h % cats.length];
+    var Tn = shortName(side) || teamName(side), Pn = c.say;
+    var list = (SIT[g][cat] || []).map(function(s){ return s.replace(/\{P\}/g, Pn).replace(/\{T\}/g, Tn); });
+    var fresh = list.filter(function(s){ return !known(skel(s)); });
+    if (!fresh.length) return null;
+    var pick = fresh[h % fresh.length];
+    H.sit[cat] = (H.sit[cat] || 0) + 1; H.lastSitSeq = item.seq; H.lastSitMin = min;
+    H.sitLog.push({m: H.matchNo, min: item.disp, cat: cat, from: t, text: pick, g: g});
+    H.stats.sit++;
+    return pick;
+  }
+
+  function process(item){
+    if (!item || item.rm631Verdict || item.text == null || !live) return;
+    roll();
+    var t = String(item.text);
+    if (!/\.\.\.$/.test(t)) return;
+    if (!(item.stage === 'build' || item.popLive)) return;
+    try { if (typeof rmPopLabel === 'function' && /^(SAVE|BLOCKED|KEEPER|GOAL|SENT OFF|BOOKED|PENALTY|OFFSIDE|INJURY)$/.test(String(rmPopLabel(item) || ''))) return; } catch(e){}
+    if (item.v449pre) return;
+    H.stats.builds++;
+    var g = grp(voice()), pm = t.match(PASSRE), isPass = !!(pm && !/^(Into|Out|Wide)/.test(pm[1]));
+    var k = skel(t), rep = known(k);
+    if (rep){ H.stats.rep++; if (isPass && inPrev(k)) H.stats.passRep++; }
+    var out = null;
+    var safe = !penBusy(item) && !/^(corner|fk|th|cr|tb)/.test(String((item.ev || {}).type || '')) && !/^(corner|fk|pen)/i.test(String((item.ev || {}).cat || '')) && !/corner|free-kick|penalty|throw|wall|the spot/i.test(t);
+    if (!isPass && safe && !item.aftermath){
+      try { out = situational(item, t, g, people()); } catch(e){ out = null; }
+    }
+    if (!out && rep && !penBusy(item)){
+      out = reword(t, g, isPass, pm);
+      if (out){ H.stats.reworded++; if (isPass) H.stats.passReworded++; H.log.push({m: H.matchNo, from: t, to: out, pass: isPass}); }
+    }
+    if (out){ item.text = out; t = out; }
+    note(skel(t));
+  }
+
+  try {
+    if (typeof rmPopShow === 'function'){
+      var o632 = rmPopShow;
+      var show632 = function(item, instant){
+        try { process(item); } catch(e){ H.err = String(e && e.stack || e); }
+        return o632.apply(this, arguments);
+      };
+      try { for (var kk in o632) if (Object.prototype.hasOwnProperty.call(o632, kk)) show632[kk] = o632[kk]; } catch(e){}
+      rmPopShow = show632;
+    }
+  } catch(e){}
+})();
+/* end v632 */
 </script>
 </body></html>
