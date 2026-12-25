@@ -82801,7 +82801,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v632'; /* v632 : cross-match build-up and pass-link freshness, situational build-up lines (late chase, late lead, ten men, already scored, wet pitch) */
+var RETROMATCH_VERSION = 'v633'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -109682,7 +109682,7 @@ try {
     if (rep){ H.stats.rep++; if (isPass && inPrev(k)) H.stats.passRep++; }
     var out = null;
     var safe = !penBusy(item) && !/^(corner|fk|th|cr|tb)/.test(String((item.ev || {}).type || '')) && !/^(corner|fk|pen)/i.test(String((item.ev || {}).cat || '')) && !/corner|free-kick|penalty|throw|wall|the spot/i.test(t);
-    if (!isPass && safe && !item.aftermath){
+    if (!isPass && safe && !item.aftermath && !item.v633PreReb){
       try { out = situational(item, t, g, people()); } catch(e){ out = null; }
     }
     if (!out && rep && !penBusy(item)){
@@ -109706,5 +109706,469 @@ try {
   } catch(e){}
 })();
 /* end v632 */
+
+/* =================== v633 : MOVE-PHYSICS COHERENCE & SUSPENSEFUL REBOUND GOALS (Chris, t842u) ===================
+   Display text and staging only : no sim RNG change, no UI layout change, no scorer/minute/outcome change.
+   1. Move-physics coherence : locks shot range (long vs close) and delivery height (aerial cross vs low cross/cut-back) from
+      build-up through shot beat to final outcome across all eras.
+   2. Suspenseful goalkeeper save follow-ups : rebound goals use the exact same SAVE -> RMX_LOOSE1 -> RMX_LOOSE2 -> outcome
+      multi-beat flow as non-goal save follow-ups, holding the goal reveal, goal card and scoreboard update until the final
+      follow-up beat lands. */
+(function(){
+  var H633 = window.__rm633 = {
+    reboundGoals: 0,
+    coherenceFixes: 0,
+    rangeFixes: 0,
+    lowCrossFixes: 0,
+    aerialCrossFixes: 0,
+    shotFixes: 0,
+    lastDelivery: null,
+    lastDeliverySide: null,
+    lastDeliveryMin: -1,
+    doneReb: {},
+    doneCoh: {},
+    err: null
+  };
+
+  function hash633(){
+    var h = 2166136261;
+    for (var i = 0; i < arguments.length; i++){
+      var s = String(arguments[i] == null ? '' : arguments[i]);
+      for (var j = 0; j < s.length; j++){ h ^= s.charCodeAt(j); h = Math.imul(h, 16777619); }
+    }
+    return h >>> 0;
+  }
+
+  function pick633(arr, key){
+    if (!arr || !arr.length) return '';
+    return arr[hash633(key, (typeof eraCap !== 'undefined' && eraCap && eraCap.seed) || 1) % arr.length];
+  }
+
+  /* Regexes for move-physics classification */
+  var RE_LONG = /\b(25 yards|twenty-five yards|30 yards|thirty yards|20 yards|twenty yards|from distance|long range|from range|outside the (?:box|area)|edge of the (?:box|area)|piledriver|screamer|thunderbolt|rasping (?:drive|shot)|long-range)\b/i;
+  var RE_LONG_SHOT_BEAT = /\b(25 yards|twenty-five yards|30 yards|thirty yards|from distance|long range|from range|outside the (?:box|area)|edge of the (?:box|area)|lets fly|winds up|curls one|tries a curler|overhead kick|half-?volley|from outside)\b/i;
+  var RE_CLOSE = /\b(close range|close in|tap-?in|taps? (?:it )?(?:in|home)|pokes? (?:it )?(?:in|over)|poked|stabs? (?:it )?(?:in|past)|bundles? (?:it )?(?:in|home|over)|from a yard|from two yards|from three yards|from six yards|six-yard box|goalmouth|poacher'?s finish|on the spot|pushes it over the line|tucks? it (?:in|away) at the near post|forces it over|loose ball)\b/i;
+  var RE_CLOSE_BEAT = /\b(six-yard box|near post|far post|back post|cut back|squares? it|penalty spot|goalmouth|inside the six-yard)\b/i;
+  var RE_HEAD = /\b(header|heads?|headed|heading|nods?|nodded|glances?|glanced|stoops?)\b/i;
+  var RE_NOT_HEAD_FIN = /head(s|ed)? (?:it )?(?:away|clear|out|on|back|for|towards|down)|wins the header|header clear|long throw/i;
+  var RE_VOLLEY = /\b(volley|volleys|volleyed|half-?volley|overhead kick|bicycle kick|acrobatic|first-time|on the turn|sweeps it in)\b/i;
+  var RE_LOW_CROSS = /\b(low cross|crosses low|driven in low|drives? it in low|low ball|cut back|cuts? it back|cut-back|pulls? it back|pulled back|squares? it|squared|rolls? it across|across the face|skims? across|flashes? across)\b/i;
+  var RE_AERIAL_CROSS = /\b(floats?|lofts?|lofted|hung up|high ball|chipped|swings? it in|swung into|hangs one up|deep cross|to the far post|to the back post|goes up for it|rises|climbs above|go up together)\b/i;
+  var RE_GROUND_SHOT = /\b(low shot|low drive|drills? (?:it )?low|side-?foots?|slides? it|rolls? it|taps? it|pokes? it|crosses low|along the ground|low into|bottom corner|on the ground|skids|under the keeper|slips it under)\b/i;
+  var RE_RISE_BEAT = /\b(rises|climbs above|goes up for it|go up together)\b/i;
+  var RE_LOW_SHOT_BEAT = /\b(drives? it low|with the low shot)\b/i;
+  var RE_HIGH_MISS = /\b(over the bar|over the crossbar|over the top|high over|roof of the net|loops?)\b/i;
+  var RE_KP_PUNCH = /\b(punches? clear|claims? it|gathers? the cross|comes and punches|comes out and claims)\b/i;
+
+  function isHeaderFinish(text, type, cat){
+    if (type === 'goalHeader' || cat === 'crGoal_head') return true;
+    return RE_HEAD.test(text) && !RE_NOT_HEAD_FIN.test(text);
+  }
+
+  function isCloseFinish(text, type, cat){
+    if (type === 'goalClose' || type === 'goalScrappy' || cat === 'goalAssist_square') return true;
+    return RE_CLOSE.test(text);
+  }
+
+  function isLongFinish(text, type){
+    if (type === 'goalDrive') return true;
+    return RE_LONG.test(text);
+  }
+
+  function extractActor(text, fallback){
+    var s = String(text || '').trim();
+    var m = s.match(/^([A-Z][\w'\u00C0-\u017F-]+)(?:\s+(?:is|has|shoots|lets|goes|hits|strikes|tries|pulls|winds|takes|lashes|steadies|rises|climbs|attacks|drives|curls|drills|turns|gets|arrives|waits|lurks|meets|on|with|peels|drifts|comes|beats|cuts|spins|holds|makes|runs|bears|races|in|pounces|reacts|steps|lines))/);
+    if (m && !/^(The|A|An|In|It|He|They|Here|Now|Back|Into|Out|Over|Wide|From|Good|Only|Just|And|Another|Corner|Free|Penalty|Driven|Swung|Played|Chipped|Laid|Cut|Square|Flicked|Nodded|Threaded|Slid|Switched|Knocked|Delivered|Towards|Bodies|Hung)$/.test(m[1])) return m[1];
+    var m2 = s.match(/\b(?:for|to)\s+([A-Z][\w'\u00C0-\u017F-]+)(?:\.|,|\s|$)/);
+    if (m2 && !/^(The|A|An|Goal|Corner|Safety|Him|Her)$/.test(m2[1])) return m2[1];
+    return fallback || '';
+  }
+
+  function extractKeeper(text, defSide){
+    var m = String(text || '').match(/^([A-Z][\w'\u00C0-\u017F-]+)\s+(?:saves|gets down|punches|keeps out|comes|gathers|holds|tips|flings|dives|parries|beats|pushes|palms|blocks)/);
+    if (m && !/^(The|A|An|Fine|Good|Great|What)$/.test(m[1])) return m[1];
+    if (typeof rmPopWho === 'function' && (defSide === 'us' || defSide === 'opp')){
+      var gk = rmPopWho(defSide).filter(function(p){ return rmPopIsGK(p) && !p.off; })[0];
+      if (gk) return (typeof rmxSurname === 'function') ? rmxSurname(gk.n) : gk.n;
+    }
+    return 'The keeper';
+  }
+
+  function extractTail(text){
+    var t = String(text || '');
+    var pre = (t.match(/^(GOAL\s*:[^!]*!\s*)/) || ['', ''])[1];
+    var body = t.slice(pre.length);
+    var m = body.match(/^(.*?[.!])(\s+.*)?$/);
+    return { pre: pre, tail: (m && m[2]) ? m[2] : '' };
+  }
+
+  function outcomeOf(text, goal){
+    if (goal) return 'goal';
+    if (/\b(bar|post|upright|crossbar|woodwork)\b/i.test(text) && !/over the (?:cross)?bar|past the post|wide of the (?:far )?post/i.test(text)) return 'wood';
+    if (/saves?|saved|gets down|punch|gathers|holds|keeps out|tips|stop|blocks?|parr|palms|smothers/i.test(text)) return 'save';
+    if (/wide|past the post|off target|misses|drags it/i.test(text)) return 'wide';
+    return 'over';
+  }
+
+  var CLOSE_BEATS = [
+    "{F} gets on the end of it...",
+    "{F} is right in front of goal...",
+    "{F} is first to it in the box...",
+    "{F} reacts quickest in the six-yard box...",
+    "{F} pounces inside the area..."
+  ];
+  var LONG_BEATS = [
+    "{F} has space outside the box...",
+    "{F} lines one up from twenty yards...",
+    "{F} steps onto it outside the area...",
+    "{F} takes aim from distance...",
+    "{F} lets fly from outside the box..."
+  ];
+  var HEAD_SHOT_BEATS = [
+    "{F} rises to meet it...",
+    "{F} attacks it in the air...",
+    "{F} gets up ahead of his marker...",
+    "{F} climbs for the header..."
+  ];
+  var NONHEAD_BEATS = [
+    "{F} gets on the end of it...",
+    "{F} has a sight of goal...",
+    "{F} gets across his marker...",
+    "{F} arrives on the penalty spot..."
+  ];
+  var GENERIC_SHOT_BEATS = [
+    "{F} strikes it...",
+    "{F} goes for goal...",
+    "{F} has a go...",
+    "{F} hits it first time..."
+  ];
+  var FOOT_FIN = {
+    goal: ["{F} sweeps it home first time.", "{F} side-foots it past {K}.", "{F} drills it low into the corner.", "{F} turns it past {K} from close range."],
+    save: ["{K} gets down to save {F}'s low shot.", "{K} blocks {F}'s first-time effort.", "{K} keeps out {F}'s low drive."],
+    over: ["{F} gets his foot to it, but lifts it over the bar.", "{F} fires the cut-back over the crossbar."],
+    wide: ["{F} sweeps it wide of the post.", "{F} drags the low shot wide."],
+    wood: ["{F}'s low shot strikes the post!", "{F} fires it against the upright!"]
+  };
+  var HEAD_FIN = {
+    goal: ["{F} rises to head it past {K}!", "{F} plants a firm header into the corner!", "{F} meets the cross and nods it home!"],
+    save: ["{K} saves {F}'s firm header.", "{K} tips {F}'s header away."],
+    over: ["{F}'s header clears the crossbar.", "{F} gets up well, but heads it over."],
+    wide: ["{F} glances his header wide of the far post.", "{F}'s header drifts just wide."],
+    wood: ["{F} heads it against the crossbar!", "{F}'s header crashes off the post!"]
+  };
+
+  /* ---- PART 1: SUSPENSEFUL MULTI-BEAT REBOUND GOALS ---- */
+  var REB_SAVE_OPEN = [
+    "{K} parries {S}'s shot!",
+    "{K} gets a hand to {S}'s drive, but cannot hold it!",
+    "{K} beats {S}'s effort out into a dangerous area!",
+    "{K} dives to stop {S}, but pushes it back into play!"
+  ];
+  var REB_SAVE_CORNER = [
+    "{K} can only parry the header!",
+    "{K} beats the close-range effort out!",
+    "{K} palms it away, but only into the six-yard box!",
+    "{K} blocks the first effort, and it stays alive!"
+  ];
+  var REB_GOAL_LINES = [
+    "{P} tucks away the rebound!",
+    "{P} buries the rebound from close range!",
+    "{P} pounces on the loose ball and fires it home!",
+    "{P} is first to the rebound and slots it in!",
+    "{P} forces the loose ball over the line!"
+  ];
+
+  function v633ReboundQueue(){
+    if (typeof RM_POP === 'undefined' || !RM_POP.on || typeof eraReveal === 'undefined' || !eraReveal || !eraReveal.queue) return;
+    if (eraReveal.instant) return;
+    var q = eraReveal.queue, seen = {};
+    for (var i = 0; i < q.length; i++){
+      var it = q[i];
+      if (!it || it.seq == null || seen[it.seq] || H633.doneReb[it.seq]) continue;
+      seen[it.seq] = 1;
+      var grp = q.filter(function(x){ return x && x.seq === it.seq && !x.v633PreReb; });
+      if (!grp.length) continue;
+      var res = null;
+      for (var j = grp.length - 1; j >= 0; j--){
+        if (grp[j] && grp[j].ev && grp[j].ev.goal && !grp[j].popLive && grp[j].stage !== 'build'){ res = grp[j]; break; }
+      }
+      if (!res) continue;
+      H633.doneReb[it.seq] = 1;
+      var ev = res.ev || {}, t = String(res.type || ev.type || '');
+      if (typeof V451G !== 'undefined' && V451G) V451G.goals++;
+      if (!/^(goal|crGoal|cornerGoal|tbGoal)/.test(t) || /goalOwn/.test(t)) continue;
+      var P = ev.P; if (!P || !P.n) continue;
+      var key = String(it.seq) + '|' + P.n + '|' + (res.min || '');
+      var alreadyReb = /rebound|follows up|parr(?:y|ies|ied)|spills it|pushes it out/i.test(String(res.text || ''));
+      var h = hash633('reb633', key, (typeof eraCap !== 'undefined' && eraCap && eraCap.seed) || 1);
+      if (!alreadyReb && (h % 100) >= 16) continue;
+
+      var atk = ev.scoredFor || ev.side || 'us';
+      var def = atk === 'us' ? 'opp' : 'us';
+      var Kn = extractKeeper('', def);
+      var Ps = (typeof rmxSurname === 'function') ? rmxSurname(P.n) : P.n;
+      var isCorner = (t === 'cornerGoal') || grp.some(function(x){ return /\bcorner[- ]kick\b|\bcorner (?:to|for|from)\b|\bcorner flag\b/i.test(String(x.text || '')); });
+      var prev = grp[grp.indexOf(res) - 1];
+      var prevText = prev ? String(prev.text || '') : '';
+      var selfShot = !!(prev && prevText.indexOf(Ps) >= 0 && /goes for|lets fly|shoots|hits it|has a go|takes aim|drives|strikes|header|heads|volley|curls|crack/i.test(prevText));
+      var Sn = Ps;
+      if (!isCorner && !selfShot && ev.P2 && ev.P2.n && ev.P2.n !== P.n){
+        Sn = (typeof rmxSurname === 'function') ? rmxSurname(ev.P2.n) : ev.P2.n;
+      }
+
+      var pre = (typeof rmxPre === 'function') ? rmxPre(res) : { us: res.us, opp: res.opp };
+      var saveTpl = isCorner ? pick633(REB_SAVE_CORNER, key + 'sc') : pick633(REB_SAVE_OPEN, key + 'so');
+      var saveText = saveTpl.replace(/\{K\}/g, Kn).replace(/\{S\}/g, Sn);
+      saveText = saveText.charAt(0).toUpperCase() + saveText.slice(1);
+
+      var loose1Bank = (typeof RMX_LOOSE1 !== 'undefined' && RMX_LOOSE1.length) ? RMX_LOOSE1 : ['It runs loose...', 'The ball drops in the six-yard box...'];
+      var loose2Bank = (typeof RMX_LOOSE2 !== 'undefined' && RMX_LOOSE2.length) ? RMX_LOOSE2 : ['{V} follows up...', '{V} is first to the rebound...'];
+      var loose1Text = pick633(loose1Bank, key + 'l1').replace(/\{K\}/g, Kn);
+      var loose2Text = pick633(loose2Bank, key + 'l2').replace(/\{V\}/g, Ps);
+
+      var parts = extractTail(res.text);
+      var goalLine = pick633(REB_GOAL_LINES, key + 'gl').replace(/\{P\}/g, Ps);
+      res.text = parts.pre + goalLine + parts.tail;
+      res.v451follow = true;
+      res.v633rebound = true;
+      if (typeof V451G !== 'undefined' && V451G) V451G.follow++;
+      H633.reboundGoals++;
+
+      var bSave = {
+        ev: { type: 'rmRebSave', side: atk, min: res.min, us: pre.us, opp: pre.opp },
+        disp: res.disp, min: res.min, type: 'rmRebSave', seq: res.seq,
+        us: pre.us, opp: pre.opp, stage: 'line', popLive: false, popLabel: 'SAVE',
+        logIt: true, rmxFollow: true, v633PreReb: true, v633RebSave: true, text: saveText
+      };
+      var bLoose1 = {
+        ev: { type: 'rmRebLoose', side: atk, min: res.min, us: pre.us, opp: pre.opp },
+        disp: res.disp, min: res.min, type: 'rmRebLoose', seq: res.seq,
+        us: pre.us, opp: pre.opp, stage: 'build', popLive: true,
+        logIt: true, rmxFollow: true, v633PreReb: true, text: loose1Text
+      };
+      var bLoose2 = {
+        ev: { type: 'rmRebLoose', side: atk, min: res.min, us: pre.us, opp: pre.opp },
+        disp: res.disp, min: res.min, type: 'rmRebLoose', seq: res.seq,
+        us: pre.us, opp: pre.opp, stage: 'build', popLive: true,
+        logIt: true, rmxFollow: true, v633PreReb: true, text: loose2Text
+      };
+
+      var idx = q.indexOf(res);
+      if (idx >= 0){
+        q.splice(idx, 0, bSave, bLoose1, bLoose2);
+        i += 3;
+      }
+    }
+  }
+
+  /* ---- PART 2: MOVE-PHYSICS COHERENCE ---- */
+  function v633CoherenceQueue(){
+    if (typeof RM_POP === 'undefined' || !RM_POP.on || typeof eraReveal === 'undefined' || !eraReveal || !eraReveal.queue) return;
+    var q = eraReveal.queue, seen = {};
+    for (var i = 0; i < q.length; i++){
+      var it = q[i];
+      if (!it || it.seq == null || seen[it.seq] || H633.doneCoh[it.seq]) continue;
+      seen[it.seq] = 1;
+      var grp = q.filter(function(x){ return x && x.seq === it.seq; });
+      if (!grp.length) continue;
+      var res = null;
+      for (var j = grp.length - 1; j >= 0; j--){
+        var g = grp[j], lb = (typeof rmPopLabel === 'function') ? rmPopLabel(g) : '';
+        if (!g.popLive && g.stage !== 'build' && !g.v633PreReb && (g.stage === 'resolve' || (typeof rmxIsShotLabel === 'function' && rmxIsShotLabel(lb)) || (g.ev && g.ev.goal))){
+          res = g; break;
+        }
+      }
+      if (!res) continue;
+      H633.doneCoh[it.seq] = 1;
+
+      var ev = res.ev || {}, t = String(res.type || ev.type || ''), cat = String(ev.cat || '');
+      if (/^pen/i.test(t) || /^pen/i.test(cat)) continue;
+      var finText = String(res.text || '');
+      var atk = ev.goal ? (ev.scoredFor || ev.side) : ev.side;
+      var def = atk === 'us' ? 'opp' : 'us';
+      var P = ev.P || ev.P2;
+      var F = (P && P.n) ? ((typeof rmxSurname === 'function') ? rmxSurname(P.n) : P.n) : extractActor(finText, '');
+      var K = extractKeeper(finText, def);
+
+      var isHead = isHeaderFinish(finText, t, cat);
+      var isClose = isCloseFinish(finText, t, cat);
+      var isLong = isLongFinish(finText, t);
+      var isVolley = RE_VOLLEY.test(finText);
+      var isGround = RE_GROUND_SHOT.test(finText) && !isHead && !isVolley;
+      var isRebGoal = !!res.v633rebound;
+
+      var firstIdx = q.indexOf(grp[0]);
+      var preSet = [];
+      for (var bi = Math.max(0, firstIdx - 3); bi < firstIdx; bi++){
+        var bx = q[bi];
+        if (bx && bx.min === res.min && (bx.popLive || bx.stage === 'build' || /^(crSet|cornerSet|fkSet)$/.test(String((bx.ev && bx.ev.type) || bx.type || '')))){
+          preSet.push(bx);
+        }
+      }
+      var priors = preSet.concat(grp.slice(0, grp.indexOf(res)).filter(function(x){ return !x.v633PreReb; }));
+
+      /* 2a. Range coherence (long vs close) */
+      if (!isRebGoal && isClose){
+        for (var pi = 0; pi < priors.length; pi++){
+          var pb = priors[pi], pt = String(pb.text || '');
+          if (RE_LONG_SHOT_BEAT.test(pt) || RE_LONG.test(pt)){
+            var act = extractActor(pt, F);
+            if (act){
+              pb.text = pick633(CLOSE_BEATS, it.seq + 'cl' + pi).replace(/\{F\}/g, act);
+              H633.coherenceFixes++; H633.rangeFixes++;
+            }
+          }
+        }
+      } else if (!isRebGoal && isLong){
+        for (var pi2 = 0; pi2 < priors.length; pi2++){
+          var pb2 = priors[pi2], pt2 = String(pb2.text || '');
+          if (RE_CLOSE_BEAT.test(pt2) || RE_RISE_BEAT.test(pt2)){
+            var act2 = extractActor(pt2, F);
+            if (act2){
+              pb2.text = pick633(LONG_BEATS, it.seq + 'lg' + pi2).replace(/\{F\}/g, act2);
+              H633.coherenceFixes++; H633.rangeFixes++;
+            }
+          }
+        }
+      }
+
+      /* 2b. Low cross / cut-back -> Header coherence */
+      var hadQueuedLow = false;
+      if (isHead){
+        for (var li = 0; li < priors.length; li++){
+          var lbItem = priors[li], lt = String(lbItem.text || '');
+          if (RE_LOW_CROSS.test(lt)){
+            hadQueuedLow = true;
+            if (/^Driven in low/i.test(lt)){
+              lbItem.text = 'Swung into the box...';
+            } else if (/cuts? it back/i.test(lt)){
+              lbItem.text = lt.replace(/cuts? it back/i, 'whips a cross in');
+            } else if (/pulls? it back/i.test(lt)){
+              lbItem.text = lt.replace(/pulls? it back/i, 'floats a cross in');
+            } else if (/Cut back for/i.test(lt)){
+              lbItem.text = lt.replace(/Cut back for/i, 'Crossed in for');
+            } else if (/Square to/i.test(lt)){
+              lbItem.text = lt.replace(/Square to/i, 'Chipped in for');
+            } else {
+              lbItem.text = 'Whipped into the area...';
+            }
+            H633.coherenceFixes++; H633.lowCrossFixes++;
+          }
+        }
+        if (!hadQueuedLow && H633.lastDelivery === 'low' && H633.lastDeliverySide === atk && Math.abs((res.min || 0) - H633.lastDeliveryMin) <= 1 && F){
+          var outc = outcomeOf(finText, !!ev.goal);
+          var partsL = extractTail(finText);
+          res.text = partsL.pre + pick633(FOOT_FIN[outc] || FOOT_FIN.wide, it.seq + 'lf').replace(/\{F\}/g, F).replace(/\{K\}/g, K) + partsL.tail;
+          isHead = false;
+          H633.coherenceFixes++; H633.lowCrossFixes++;
+        }
+      }
+
+      /* 2c. Aerial cross -> Ground shot coherence */
+      var hadQueuedAerial = false;
+      if (isGround && !isRebGoal){
+        for (var ai = 0; ai < priors.length; ai++){
+          var abItem = priors[ai], at = String(abItem.text || '');
+          if (RE_AERIAL_CROSS.test(at)){
+            hadQueuedAerial = true;
+            if (/floats? it in|hung up in the air|swings? it in|swung into the box/i.test(at)){
+              abItem.text = 'Driven in low across the box...';
+            } else if (/goes up for it/i.test(at)){
+              abItem.text = at.replace(/goes up for it/i, 'arrives in the box');
+            } else if (RE_RISE_BEAT.test(at)){
+              var actA = extractActor(at, F);
+              abItem.text = actA ? pick633(NONHEAD_BEATS, it.seq + 'nh' + ai).replace(/\{F\}/g, actA) : 'Into the box...';
+            } else {
+              abItem.text = 'Driven low into the area...';
+            }
+            H633.coherenceFixes++; H633.aerialCrossFixes++;
+          }
+        }
+        if (!hadQueuedAerial && H633.lastDelivery === 'aerial' && H633.lastDeliverySide === atk && Math.abs((res.min || 0) - H633.lastDeliveryMin) <= 1 && F){
+          var outcA = outcomeOf(finText, !!ev.goal);
+          var partsA = extractTail(finText);
+          res.text = partsA.pre + pick633(HEAD_FIN[outcA] || HEAD_FIN.wide, it.seq + 'af').replace(/\{F\}/g, F).replace(/\{K\}/g, K) + partsA.tail;
+          isHead = true; isGround = false;
+          H633.coherenceFixes++; H633.aerialCrossFixes++;
+        }
+      }
+
+      /* 2d. Final shot-beat vs finish-beat contact coherence */
+      var shotBeat = priors.length ? priors[priors.length - 1] : null;
+      if (shotBeat && !isRebGoal){
+        var st = String(shotBeat.text || ''), sAct = extractActor(st, F);
+        if (isHead && sAct && (/\b(drives? it low|with the low shot|overhead kick|half-?volley|from distance|edge of the (?:box|area)|lets fly|with the right foot|with the left foot|curls one|tries a curler)\b/i.test(st))){
+          shotBeat.text = pick633(HEAD_SHOT_BEATS, it.seq + 'hs').replace(/\{F\}/g, sAct);
+          H633.coherenceFixes++; H633.shotFixes++;
+        } else if (!isHead && !RE_KP_PUNCH.test(finText) && sAct && RE_RISE_BEAT.test(st)){
+          shotBeat.text = pick633(NONHEAD_BEATS, it.seq + 'ns').replace(/\{F\}/g, sAct);
+          H633.coherenceFixes++; H633.shotFixes++;
+        } else if (RE_LOW_SHOT_BEAT.test(st) && RE_HIGH_MISS.test(finText) && sAct){
+          shotBeat.text = pick633(GENERIC_SHOT_BEATS, it.seq + 'gs').replace(/\{F\}/g, sAct);
+          H633.coherenceFixes++; H633.shotFixes++;
+        } else if (/overhead kick/i.test(st) && (isClose || isHead || isGround || isLong) && sAct){
+          shotBeat.text = pick633(GENERIC_SHOT_BEATS, it.seq + 'ok').replace(/\{F\}/g, sAct);
+          H633.coherenceFixes++; H633.shotFixes++;
+        }
+      }
+    }
+  }
+
+  /* ---- HOOKS ---- */
+  try {
+    if (typeof v451Follow === 'function'){
+      v451Follow = function(){ /* superseded by v633ReboundQueue */ };
+    }
+
+    if (typeof v451ChainQueue === 'function'){
+      var oChain633 = v451ChainQueue;
+      v451ChainQueue = function(){
+        var r = oChain633.apply(this, arguments);
+        try { v633ReboundQueue(); } catch (e) { H633.err = String(e && e.stack || e); }
+        try { v633CoherenceQueue(); } catch (e) { H633.err = String(e && e.stack || e); }
+        return r;
+      };
+    }
+
+    if (typeof rmxRestart === 'function'){
+      var oRestart633 = rmxRestart;
+      rmxRestart = function(item){
+        if (item && item.v633PreReb) return;
+        return oRestart633.apply(this, arguments);
+      };
+    }
+
+    if (typeof rmPopShow === 'function'){
+      var oShow633 = rmPopShow;
+      rmPopShow = function(item, instant){
+        var r = oShow633.apply(this, arguments);
+        try {
+          if (item && item.text){
+            var txt = String(item.text), ev = item.ev || {}, side = ev.goal ? (ev.scoredFor || ev.side) : ev.side;
+            var isLive = item.stage === 'build' || !!item.popLive || /^(crSet|cornerSet|fkSet)$/.test(String(ev.type || item.type || ''));
+            if (isLive){
+              if (RE_LOW_CROSS.test(txt)){ H633.lastDelivery = 'low'; H633.lastDeliverySide = side; H633.lastDeliveryMin = item.min || 0; }
+              else if (RE_AERIAL_CROSS.test(txt)){ H633.lastDelivery = 'aerial'; H633.lastDeliverySide = side; H633.lastDeliveryMin = item.min || 0; }
+            } else {
+              H633.lastDelivery = null; H633.lastDeliverySide = null; H633.lastDeliveryMin = -1;
+            }
+          }
+        } catch (e) {}
+        return r;
+      };
+    }
+
+    if (typeof rmxReset === 'function'){
+      var oReset633 = rmxReset;
+      rmxReset = function(){
+        var r = oReset633.apply(this, arguments);
+        H633.lastDelivery = null; H633.lastDeliverySide = null; H633.lastDeliveryMin = -1;
+        H633.doneReb = {}; H633.doneCoh = {};
+        return r;
+      };
+    }
+  } catch (e) { H633.err = String(e && e.stack || e); }
+})();
+/* end v633 */
 </script>
 </body></html>
