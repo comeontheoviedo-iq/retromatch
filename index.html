@@ -5784,7 +5784,7 @@ html body #inmatch-box button.im-chip.primary:hover{
           <div class="office-staff-row">
             <div class="post" id="club-manager-title">SECRETARY-MANAGER</div>
             <div><span class="val" id="club-manager">You</span><div class="office-note" id="club-manager-rep">--</div><div class="office-note" id="club-board-target">--</div></div>
-            <span></span><span></span>
+            <span id="club-manager-actions"><button type="button" class="office-chip" id="club-manager-rename" onclick="openManagerRenameModal()">RENAME</button></span><span></span>
           </div>
           <div class="office-staff-row" id="club-assistant-row" style="display:none;">
             <div class="post" id="club-assistant-title">ASSISTANT MANAGER</div>
@@ -9664,7 +9664,7 @@ html body .rm570-down{color:#dc2626 !important;-webkit-text-fill-color:#dc2626 !
     'Cut back by {P2}, and {P} side-foots it into the unguarded net. {gp}.'
   ];
   B81.goalAssist_slide = [
-    '{P2} slides it through, and {P} is in. He draws the keeper and finishes low to the far side. {gp}.',
+    '{P2} slides it through, and {P} draws the keeper and finishes low to the far side. {gp}.',
     '{P} runs onto {P2}\'s slide-rule pass and lifts it over the advancing keeper. {gp}.'
   ];
   B81.goalAssist_flank = [
@@ -10381,7 +10381,57 @@ function posGroupFromLabel(label){
 }
 function posGroupOf(p){ return posGroupFromLabel(displayPosOf(p) || p.pos); }
 
-function buildAttributes(ca, slot, seed){
+var RM635_ROLE_OFFSETS = {
+  CB: {pace:-1, heading:3, tackling:2, shooting:-2, passing:0, stamina:0},
+  FB: {pace:1,  heading:0, tackling:1, shooting:-1, passing:0, stamina:1},
+  MF: {pace:0,  heading:-1, tackling:0, shooting:0, passing:1, stamina:1},
+  WG: {pace:3,  heading:-2, tackling:-1, shooting:0, passing:1, stamina:0},
+  ST: {pace:1,  heading:1, tackling:-1, shooting:1, passing:0, stamina:0},
+  FW: {pace:1,  heading:1, tackling:-1, shooting:1, passing:0, stamina:0},
+  DF: {pace:0,  heading:1, tackling:1, shooting:-1, passing:0, stamina:0},
+  GK: {pace:0,  heading:0, tackling:0, shooting:0, passing:0, stamina:0}
+};
+function rm635FineRole(slot, pos){
+  if (pos && typeof slotFine === 'function'){
+    var f = slotFine(pos);
+    if (RM635_ROLE_OFFSETS[f]) return f;
+  }
+  if (slot === 'GK') return 'GK';
+  if (slot === 'FB') return 'FB';
+  if (slot === 'HB') return 'MF';
+  return 'ST';
+}
+function rm635EnforceBounds(attrs, role, base){
+  if (!attrs || !base || role === 'GK') return attrs;
+  if (role === 'CB'){
+    if (typeof attrs.pace === 'number' && typeof base.pace === 'number') attrs.pace = Math.min(attrs.pace, base.pace + 1);
+    if (typeof attrs.heading === 'number' && typeof base.heading === 'number') attrs.heading = Math.max(attrs.heading, base.heading + 1);
+  } else if (role === 'WG'){
+    if (typeof attrs.pace === 'number' && typeof base.pace === 'number') attrs.pace = Math.max(attrs.pace, base.pace + 2);
+    if (typeof attrs.heading === 'number' && typeof base.heading === 'number') attrs.heading = Math.min(attrs.heading, base.heading);
+  } else if (role === 'MF'){
+    if (typeof attrs.heading === 'number' && typeof base.heading === 'number') attrs.heading = Math.min(attrs.heading, base.heading + 2);
+  } else if (role === 'FB'){
+    if (typeof attrs.pace === 'number' && typeof base.pace === 'number') attrs.pace = Math.max(attrs.pace, base.pace - 1);
+  }
+  ['shooting','passing','tackling','heading','pace','stamina'].forEach(function(k){
+    if (typeof attrs[k] === 'number') attrs[k] = Math.round(clamp(attrs[k], 2, 20));
+  });
+  return attrs;
+}
+function shapeAttrsForRole(attrs, slot, pos){
+  if (!attrs) return attrs;
+  var role = rm635FineRole(slot, pos);
+  var off = RM635_ROLE_OFFSETS[role];
+  if (!off || role === 'GK') return attrs;
+  var base = {shooting:attrs.shooting, passing:attrs.passing, tackling:attrs.tackling, heading:attrs.heading, pace:attrs.pace, stamina:attrs.stamina};
+  Object.defineProperty(attrs, '_rm635Base', {value: base, enumerable: false, configurable: true, writable: true});
+  ['shooting','passing','tackling','heading','pace','stamina'].forEach(function(k){
+    if (typeof attrs[k] === 'number') attrs[k] = Math.round(clamp(attrs[k] + (off[k] || 0), 2, 20));
+  });
+  return rm635EnforceBounds(attrs, role, base);
+}
+function buildAttributes(ca, slot, seed, pos){
   var w = roleWeights[slot]; var out = {};
   ['shooting','passing','tackling','heading','pace','stamina'].forEach(function(attr, idx){
     var target = ca/100*20*w[attr];
@@ -10389,6 +10439,7 @@ function buildAttributes(ca, slot, seed){
     out[attr] = Math.round(clamp(target+noise, 2, 20));
   });
   if (w.handling) out.handling = Math.round(clamp(ca/100*20*w.handling + (seededRand(seed+9)-0.5)*3, 2, 20));
+  if (pos !== undefined && !window.__rm635Off) shapeAttrsForRole(out, slot, pos);
   return out;
 }
 function slotFor(pos){
@@ -11361,11 +11412,31 @@ function divisionMembersFor(clubName){
   }
   return null; /* non-league */
 }
+function rm635EraMasterPools(){
+  var ev = (typeof gameEra === 'string') ? gameEra : '';
+  if (ev==='1992' && typeof firstDivisionMasterClubs1992_FIRST!=='undefined') return [firstDivisionMasterClubs1992_FIRST, secondDivisionMasterClubs1992_SECOND, thirdDivisionMasterClubs1992_THIRD, fourthDivisionMasterClubs1992_FOURTH];
+  if (ev==='1986' && typeof firstDivisionMasterClubs1986_FIRST!=='undefined') return [firstDivisionMasterClubs1986_FIRST, secondDivisionMasterClubs1986_SECOND, thirdDivisionMasterClubs1986_THIRD, fourthDivisionMasterClubs1986_FOURTH];
+  if (ev==='1981' && typeof firstDivisionMasterClubs1981_FIRST!=='undefined') return [firstDivisionMasterClubs1981_FIRST, secondDivisionMasterClubs1981_SECOND, thirdDivisionMasterClubs1981_THIRD, fourthDivisionMasterClubs1981_FOURTH];
+  if (ev==='1975' && typeof firstDivisionMasterClubs1975_FIRST!=='undefined') return [firstDivisionMasterClubs1975_FIRST, secondDivisionMasterClubs1975_SECOND, thirdDivisionMasterClubs1975_THIRD, fourthDivisionMasterClubs1975_FOURTH];
+  if (ev==='1970' && typeof firstDivisionMasterClubs1970_FIRST!=='undefined') return [firstDivisionMasterClubs1970_FIRST, secondDivisionMasterClubs1970_SECOND, thirdDivisionMasterClubs1970_THIRD, fourthDivisionMasterClubs1970_FOURTH];
+  if (ev==='1966' && typeof firstDivisionMasterClubs1966_FIRST!=='undefined') return [firstDivisionMasterClubs1966_FIRST, secondDivisionMasterClubs1966_SECOND, thirdDivisionMasterClubs1966_THIRD, fourthDivisionMasterClubs1966_FOURTH];
+  if (ev==='1959' && typeof firstDivisionMasterClubs1959_FIRST!=='undefined') return [firstDivisionMasterClubs1959_FIRST, secondDivisionMasterClubs1959_SECOND, thirdDivisionMasterClubs1959_THIRD, fourthDivisionMasterClubs1959_FOURTH];
+  if (ev==='1950' && typeof firstDivisionMasterClubs1950_FIRST!=='undefined') return [firstDivisionMasterClubs1950_FIRST, secondDivisionMasterClubs1950_SECOND, thirdDivisionNorthMasterClubs1950_THIRDNORTH, thirdDivisionSouthMasterClubs1950_THIRDSOUTH];
+  return [
+    (typeof firstDivisionMasterClubs!=='undefined'?firstDivisionMasterClubs:[]),
+    (typeof secondDivisionMasterClubs!=='undefined'?secondDivisionMasterClubs:[]),
+    (typeof thirdDivisionNorthMasterClubs!=='undefined'?thirdDivisionNorthMasterClubs:[]),
+    (typeof thirdDivisionSouthMasterClubs!=='undefined'?thirdDivisionSouthMasterClubs:[])
+  ];
+}
 function clubRatingLookup(clubName){
-  var pools = [(gameEra==='1950' ? firstDivisionMasterClubs1950_FIRST : (typeof firstDivisionMasterClubs!=='undefined'?firstDivisionMasterClubs:[])), /* v136 fix : this pool was NOT era-aware before -- for a 1950 game it fell straight through to the 1946-47 firstDivisionMasterClubs and returned that stale rating instead of the real 1950-51 one whenever a club (e.g. the player's own club) wasn't matched by one of the background-division pools above; same class of bug the v134/v135 comments already called out and fixed for Third South/North, just missed here for First */
-               (gameEra==='1950' ? secondDivisionMasterClubs1950_SECOND : (typeof secondDivisionMasterClubs!=='undefined'?secondDivisionMasterClubs:[])), /* v136 fix : same bug, Second Division */
-               (gameEra==='1950' ? thirdDivisionNorthMasterClubs1950_THIRDNORTH : (typeof thirdDivisionNorthMasterClubs!=='undefined'?thirdDivisionNorthMasterClubs:[])), /* v135 : era-aware, same reasoning as divisionMembersFor's mT */
-               (gameEra==='1950' ? thirdDivisionSouthMasterClubs1950_THIRDSOUTH : thirdDivisionSouthMasterClubs)]; /* v134 : era-aware, same reasoning as divisionMembersFor's mT */
+  /* v635: era-aware master pools for every era (fixes managed-club 1946 rating fallback such as Darlington 1986 getting 76 instead of 38) */
+  var pools = window.__rm635Off ? [
+    (gameEra==='1950' ? firstDivisionMasterClubs1950_FIRST : (typeof firstDivisionMasterClubs!=='undefined'?firstDivisionMasterClubs:[])),
+    (gameEra==='1950' ? secondDivisionMasterClubs1950_SECOND : (typeof secondDivisionMasterClubs!=='undefined'?secondDivisionMasterClubs:[])),
+    (gameEra==='1950' ? thirdDivisionNorthMasterClubs1950_THIRDNORTH : (typeof thirdDivisionNorthMasterClubs!=='undefined'?thirdDivisionNorthMasterClubs:[])),
+    (gameEra==='1950' ? thirdDivisionSouthMasterClubs1950_THIRDSOUTH : thirdDivisionSouthMasterClubs)
+  ] : rm635EraMasterPools().slice();
   if (typeof firstDivision!=='undefined' && firstDivision) pools.unshift(firstDivision.clubs);
   if (typeof secondDivision!=='undefined' && secondDivision) pools.unshift(secondDivision.clubs);
   if (typeof thirdDivisionNorth!=='undefined' && thirdDivisionNorth) pools.unshift(thirdDivisionNorth.clubs);
@@ -11433,7 +11504,7 @@ function anchorAiSquadToTarget(name){
     if (nca===p.ca) return;
     p.ca = nca;
     p.rep = repNearestCA(nca);
-    if (p.attrs){ Object.assign(p.attrs, buildAttributes(nca, p.slot, (nca+p.age)*11 + (p.n||'').length)); reapplyPermanentBonusAfterRebuild(p.attrs); }
+    if (p.attrs){ Object.assign(p.attrs, buildAttributes(nca, p.slot, (nca+p.age)*11 + (p.n||'').length, p.pos)); reapplyPermanentBonusAfterRebuild(p.attrs); }
   });
   return delta;
 }
@@ -12662,7 +12733,7 @@ function developPlayerForSeason(p, appsLastSeason){
     if (gain >= 0.4){
       p.ca = Math.round(clamp(p.ca + gain, 15, 99));
       p.rep = repForCA(p.ca);
-      Object.assign(p, buildAttributes(p.ca, p.slot, p.id*11));
+      Object.assign(p, buildAttributes(p.ca, p.slot, p.id*11, p.pos));
       reapplyTrainingAfterRebuild(p); /* v109 : a summer's growth no longer wipes what training added */
       reapplyPermanentBonusAfterRebuild(p); /* v232 : nor does it wipe a guaranteed-spike/scouting-brief bonus any more */
       if (p.rep > oldRep) addNews('board', p.n+' has come on well over the summer : the sort of progress that gets people at the club talking about him.');
@@ -12673,7 +12744,7 @@ function developPlayerForSeason(p, appsLastSeason){
       var loss = 1 + Math.random()*3;
       p.ca = Math.round(clamp(p.ca - loss, 15, 99));
       p.rep = repForCA(p.ca);
-      Object.assign(p, buildAttributes(p.ca, p.slot, p.id*11));
+      Object.assign(p, buildAttributes(p.ca, p.slot, p.id*11, p.pos));
       reapplyTrainingAfterRebuild(p); /* v109 */
       reapplyPermanentBonusAfterRebuild(p); /* v232 */
       if (p.rep < oldRep) addNews('board', 'Age is starting to catch up with '+p.n+' : a shade short of what he once was.');
@@ -12705,7 +12776,7 @@ function developAiSquadPlayerForSeason(p, appsLastSeason){
     if (gain >= 0.4){
       p.ca = Math.round(clamp(p.ca + gain, 15, 99));
       p.rep = repNearestCA(p.ca);
-      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length));
+      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length, p.pos));
       reapplyPermanentBonusAfterRebuild(p.attrs);
     }
   } else if (p.age >= 27 && p.age <= 30){
@@ -12713,7 +12784,7 @@ function developAiSquadPlayerForSeason(p, appsLastSeason){
     if (Math.random() < 0.08){
       p.ca = Math.round(clamp(p.ca - 1, 15, 99));
       p.rep = repNearestCA(p.ca);
-      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length));
+      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length, p.pos));
       reapplyPermanentBonusAfterRebuild(p.attrs);
     }
   } else if (p.age >= 31){
@@ -12722,7 +12793,7 @@ function developAiSquadPlayerForSeason(p, appsLastSeason){
       var loss = 1 + Math.random()*3;
       p.ca = Math.round(clamp(p.ca - loss, 15, 99));
       p.rep = repNearestCA(p.ca);
-      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length));
+      Object.assign(p.attrs, buildAttributes(p.ca, p.slot, (p.ca+p.age)*11 + p.n.length, p.pos));
       reapplyPermanentBonusAfterRebuild(p.attrs);
     }
   }
@@ -13902,7 +13973,7 @@ function maybeGenerateJobOffer(){
      "next level up"), so this builds an equivalent from the two old regional master lists' names, which is
      exactly where every Third Division club still comes from post-1958 either way. */
   var pool = divisionTier === 0 ? thirdDivisionSouthMasterClubs.concat(thirdDivisionNorthMasterClubs).map(function(c){return c.n;}) : divisionTier === 1 ? secondDivisionClubs : firstDivisionClubs;
-  var label = divisionTier === 0 ? 'Third Division' : divisionTier === 1 ? 'Second Division' : 'First Division';
+  var label = (typeof eraDivName === 'function') ? eraDivName(Math.min(3, divisionTier + 1), false) : (divisionTier === 0 ? 'Third Division' : divisionTier === 1 ? 'Second Division' : 'First Division');
   var club = pick(pool.filter(function(n){ return !rivals.some(function(r){return r.n===n;}) && !openVacancies.some(function(v){return v.club===n;}); })) || pick(pool);
   pendingJobOffer = {club:club, divisionLabel:label, tier:divisionTier+1};
   addNews('board', 'JOB OFFER: '+club+' of '+label+' have asked the board\'s permission to speak to you about their manager\'s vacancy. Word travels fast when results are good.');
@@ -14463,8 +14534,8 @@ function buildFreshSquadForClub(clubName){
     if (target!==null && p.rep<=3) p = Object.assign({}, p, {rep:repNearestCA(ca)});
     var age = realAgeFor(p.n, p.rep>=3 ? (24 + Math.round(seededRand(i*4.4)*7)) :
               (seededRand(i*5.6) < 0.5 ? (18 + Math.round(seededRand(i*6.7)*5)) : (31 + Math.round(seededRand(i*7.8)*6))), clubName); /* v264 : a real, individually-named player gets his real birth-year-derived age in any era, see REAL_BIRTH_YEAR_OVERRIDES/realBirthYearFor above */
-    var attrs = buildAttributes(ca, slot, i*11);
-    applyRawTalentSpikes(attrs, slot); /* v405 : GK spikes stay on handling only */
+    var attrs = buildAttributes(ca, slot, i*11, p.pos);
+    applyRawTalentSpikes(attrs, slot, p.pos, (p.n || '') + '|' + (clubName || '')); /* v635 : deterministic position-aware */
     var realCaps = realStartingCapsFor(p.n, clubName); /* v162 : see REAL_ENGLAND_CAPS above -- real, sourced caps if this is a real capped international at the right club for this era, else null */
     var nat = natForPlayer(p.n, clubName) || p.nat || null; /* v356 : raw-squad nat if natForPlayer has no 1946/1950 club-keyed hit */
     var capVal = ((realCaps===0||realCaps)?realCaps:((typeof v405IsEighties==='function'&&v405IsEighties())?null:0));
@@ -16632,13 +16703,14 @@ function poBuildComps(){
   /* D2 play-offs: D1's poDown club (19th) + D2 3rd-5th (or 3rd-6th from 1988) */
   var d2po = take(d2, sh.D2.autoUp, sh.D2.poUp);
   if (sh.inter && sh.D1.poDown) d2po = [d1[d1.length - sh.D1.autoDown - 1]].concat(d2po);
-  comps.D2 = {label:'Second Division play-offs', teams:d2po, fromAbove: sh.inter ? d1[d1.length - sh.D1.autoDown - 1] : null};
+  var _poLbl = function(tier, fb){ return (typeof eraDivName === 'function' ? eraDivName(tier, false) : fb) + ' play-offs'; };
+  comps.D2 = {label:_poLbl(2, 'Second Division'), teams:d2po, fromAbove: sh.inter ? d1[d1.length - sh.D1.autoDown - 1] : null};
   var d3po = take(d3, sh.D3.autoUp, sh.D3.poUp);
   if (sh.inter && sh.D2.poDown) d3po = [d2[d2.length - sh.D2.autoDown - 1]].concat(d3po);
-  comps.D3 = {label:'Third Division play-offs', teams:d3po, fromAbove: sh.inter ? d2[d2.length - sh.D2.autoDown - 1] : null};
+  comps.D3 = {label:_poLbl(1, 'Third Division'), teams:d3po, fromAbove: sh.inter ? d2[d2.length - sh.D2.autoDown - 1] : null};
   var d4po = take(d4, sh.D4.autoUp, sh.D4.poUp);
   if (sh.inter && sh.D3.poDown) d4po = [d3[d3.length - sh.D3.autoDown - 1]].concat(d4po);
-  comps.D4 = {label:'Fourth Division play-offs', teams:d4po, fromAbove: sh.inter ? d3[d3.length - sh.D3.autoDown - 1] : null};
+  comps.D4 = {label:_poLbl(0, 'Fourth Division'), teams:d4po, fromAbove: sh.inter ? d3[d3.length - sh.D3.autoDown - 1] : null};
   comps.auto = {
     D1down: d1.slice(d1.length - sh.D1.autoDown),
     D2up: d2.slice(0, sh.D2.autoUp), D2down: d2.slice(d2.length - sh.D2.autoDown),
@@ -16726,7 +16798,7 @@ function poAnnounceAll(){
     var stay = c.fromAbove && c.winner === c.fromAbove;
     addNews('board', (c.label.toUpperCase())+': '+c.winner+(stay ? ' stay in the higher division.' : ' go up. ') + (c.final ? ' '+poDescribeTie(c.final)+'.' : ''));
   });
-  if (st.confUp) addNews('board', 'CONFERENCE: '+st.confUp+' are champions and take the Fourth Division place of the club who finished last. Re-election is abolished.');
+  if (st.confUp) addNews('board', 'CONFERENCE: '+st.confUp+' are champions and take the '+(typeof eraDivName==='function'?eraDivName(0,false):'Fourth Division')+' place of the club who finished last. Re-election is abolished.');
 }
 function applyPlayOffOutcome(f){
   if (!playOffState) return;
@@ -32179,7 +32251,7 @@ function renderScoutBriefBox(){
 function rollTargetProfile(rep, pos){
   var slot = slotFor(pos);
   var ca = clamp(repCA[rep] + (Math.random()-0.5)*10, 15, 95);
-  var attrs = buildAttributes(ca, slot, Math.floor(Math.random()*1000000));
+  var attrs = buildAttributes(ca, slot, Math.floor(Math.random()*1000000), pos);
   return {ca: Math.round(ca), attrs: attrs};
 }
 /* ---------- SCOUTED ATTRIBUTE READS: no attribute sheet existed in 1946 any
@@ -32242,16 +32314,56 @@ function makeProTarget(forcedPos, brief){
    from his star rating/price/contract, which are untouched : a schoolboy
    can now be 1-star AND have a genuinely exciting single attribute, exactly
    as the real thing sometimes is. */
-function applyRawTalentSpikes(attrs, slot){
+var RM635_SPIKE_SPEC = {
+  GK: {allow:['handling'], prim:['handling']},
+  CB: {allow:['tackling','heading','stamina','passing'], prim:['heading','tackling']},
+  FB: {allow:['pace','tackling','stamina','passing'], prim:['pace','tackling']},
+  MF: {allow:['passing','tackling','stamina','shooting'], prim:['passing','stamina']},
+  WG: {allow:['pace','passing','shooting','stamina'], prim:['pace']},
+  ST: {allow:['shooting','heading','pace','stamina'], prim:['shooting','heading']},
+  FW: {allow:['shooting','heading','pace','stamina'], prim:['shooting','heading']},
+  DF: {allow:['tackling','heading','stamina','pace'], prim:['tackling','heading']}
+};
+function rm635AttrHash(str){
+  var h = 2166136261 >>> 0;
+  for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function applyRawTalentSpikes(attrs, slot, pos, ident){
   if (!attrs) return;
   var keys;
   if (slot==='GK') keys = ['handling'];
   else if (slot) keys = ['shooting','passing','tackling','heading','pace','stamina'];
   else keys = ['shooting','passing','tackling','heading','pace','stamina','handling'];
+  var role = rm635FineRole(slot, pos);
+  var spec = RM635_SPIKE_SPEC[role] || RM635_SPIKE_SPEC.ST;
+  var idKey = ident || (role + '|' + (slot||'') + '|' + (attrs.shooting||0) + ',' + (attrs.passing||0) + ',' + (attrs.tackling||0) + ',' + (attrs.heading||0) + ',' + (attrs.pace||0) + ',' + (attrs.stamina||0));
+  var spiked = {};
   keys.forEach(function(k){
     if (typeof attrs[k]!=='number') return;
-    if (Math.random() < 0.15) attrs[k] = clamp(Math.round(attrs[k] + 6 + Math.random()*7), 2, 20);
+    /* keep exact RNG call count & stream parity (2 RNG calls), while driving actual spikes deterministically */
+    var _r1 = Math.random();
+    var _r2 = _r1 < 0.15 ? Math.random() : 0;
+    if (window.__rm635Off){
+      if (_r1 < 0.15) attrs[k] = clamp(Math.round(attrs[k] + 6 + _r2 * 7), 2, 20);
+      return;
+    }
+    var h1 = rm635AttrHash('sp1|' + idKey + '|' + k);
+    if ((h1 % 1000) / 1000 < 0.15){
+      var h2 = rm635AttrHash('sp2|' + idKey + '|' + k);
+      var mag = 6 + ((h2 % 1000) / 1000) * 7;
+      var targetK = k;
+      if (spec.allow.indexOf(k) < 0){
+        targetK = spec.prim[h2 % spec.prim.length];
+        if (spiked[targetK]) return;
+      }
+      if (typeof attrs[targetK] === 'number' && !spiked[targetK]){
+        attrs[targetK] = clamp(Math.round(attrs[targetK] + mag), 2, 20);
+        spiked[targetK] = 1;
+      }
+    }
   });
+  if (attrs._rm635Base) rm635EnforceBounds(attrs, role, attrs._rm635Base);
 }
 function makeAmateurTarget(){
   var pos = pick(transferMarketPositions);
@@ -32921,7 +33033,7 @@ function developYouthProspectsForSeason(){
       if (gain >= 0.4){
         p.ca = Math.round(clamp(p.ca + gain, 15, 99));
         var oldRep = p.rep; p.rep = repForCA(p.ca);
-        Object.assign(p.attrs, buildAttributes(p.ca, p.slot, p.id*11));
+        Object.assign(p.attrs, buildAttributes(p.ca, p.slot, p.id*11, p.pos));
         reapplyPermanentBonusAfterRebuild(p.attrs); /* v232 : a real-find schoolboy's guaranteed spike no longer gets wiped by ground-staff growth either */
         if (p.rep > oldRep) addNews('board', p.n+' has come on well '+((typeof rmEdY==='function' && rmEdY()) ? 'in '+rmEdY().where : (typeof rmItaYouth==='function' && rmItaYouth()) ? 'in the youth sector' : 'on the ground-staff')+' this year : the sort of progress that has people at the club talking.');
       }
@@ -32971,7 +33083,7 @@ function callUpYouthEarly(id){
   var newCa = Math.round(clamp(p.ca + adj, 15, 99));
   if (Math.abs(adj) >= 1){
     var oldPermBonus = p.attrs && p.attrs._permBonus; /* v232 : this REPLACES p.attrs outright, not a merge, so a guaranteed-spike bonus has to be carried across by hand or it's just gone */
-    p.attrs = buildAttributes(newCa, p.slot, p.id*11);
+    p.attrs = buildAttributes(newCa, p.slot, p.id*11, p.pos);
     if (oldPermBonus){ p.attrs._permBonus = oldPermBonus; reapplyPermanentBonusAfterRebuild(p.attrs); }
   }
   squad.push(Object.assign({id:p.id, n:p.n, pos:p.pos, rep:repForCA(newCa), slot:p.slot, ca:newCa, pa:Math.max(p.pa, newCa), age:p.age, wage:signingWageFor(repForCA(newCa)), form:0, listed:false, goalsSeason:0, apps:0, nation:p.nation, discontent:0, retained:false, registered:true, sourceScout:p.sourceScout}, p.attrs));
@@ -44671,7 +44783,8 @@ function trrFire(e){
   var destIn = trrInWorld(DEST), fromIn = trrInWorld(FROM);
   if (fromIn && FROM !== ourClubName) ensureClubSquad(FROM);
   var quiet = trrNewsDone(e);
-  var f = trrFind(e, fromIn ? FROM : null);
+  /* v635: if e.fromClub is explicitly outside this save's world (e.g. Barcelona), never grab a domestic namesake (e.g. Tranmere's Mark Hughes) */
+  var f = (FROM && !fromIn) ? null : trrFind(e, fromIn ? FROM : null);
   var cur = f ? f.club : null;
   if (f && cur === DEST) return;
   if (f && f.us){
@@ -50784,6 +50897,84 @@ function showConfirmDialog(message, onYes, yesLabel, noLabel){
   box.appendChild(yesBtn); box.appendChild(noBtn);
   overlay.appendChild(box);
   document.body.appendChild(overlay);
+}
+/* v635: in-game manager rename modal (same style as showConfirmDialog, no window.prompt, no new RNG) */
+function applyManagerRename(rawName){
+  var clean = String(rawName == null ? '' : rawName).replace(/\s+/g, ' ').trim();
+  if (!clean) return {ok:false, err:'A name is needed.'};
+  if (clean.length > 40) clean = clean.slice(0, 40).trim();
+  if (!clean) return {ok:false, err:'A name is needed.'};
+  if (!manager) return {ok:false, err:'No active manager.'};
+  var oldName = String(manager.name || '');
+  if (clean === oldName) return {ok:true, changed:false, name:clean};
+  manager.name = clean;
+  if (typeof playerManagerId !== 'undefined' && playerManagerId !== null && Array.isArray(squad)){
+    var pm = squad.find(function(p){ return p && p.id === playerManagerId; });
+    if (pm){
+      pm.n = clean;
+      try { if (typeof renderSquad === 'function') renderSquad(); } catch(e){}
+      try { if (typeof renderLineup === 'function') renderLineup(); } catch(e){}
+    }
+  }
+  if (oldName && Array.isArray(news)){
+    var pref = oldName + ' is confirmed as ';
+    for (var ni = 0; ni < news.length; ni++){
+      if (news[ni] && typeof news[ni].text === 'string' && news[ni].text.indexOf(pref) === 0){
+        news[ni].text = clean + ' is confirmed as ' + news[ni].text.slice(pref.length);
+      }
+    }
+  }
+  try { if (typeof renderClub === 'function') renderClub(); } catch(e){}
+  try { if (typeof renderManagers === 'function') renderManagers(); } catch(e){}
+  try { if (typeof renderNews === 'function') renderNews(); } catch(e){}
+  try { if (typeof rmMcRender === 'function') rmMcRender(); } catch(e){}
+  try { if (typeof doAutosave === 'function' && (typeof autosaveArmed === 'undefined' || autosaveArmed)) doAutosave(); } catch(e){}
+  return {ok:true, changed:true, name:clean};
+}
+function openManagerRenameModal(){
+  var existing = document.getElementById('rm-rename-mgr-modal');
+  if (existing) existing.remove();
+  var overlay = document.createElement('div');
+  overlay.id = 'rm-rename-mgr-modal';
+  overlay.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,0.72); display:flex; align-items:center; justify-content:center; z-index:9999; padding:14px;';
+  var box = document.createElement('div');
+  box.style.cssText = 'background:var(--dos-white); color:var(--ink); border:3px solid var(--ink); padding:22px; width:100%; max-width:440px; font-size:19px; line-height:1.4; box-sizing:border-box;';
+  var title = document.createElement('div');
+  title.style.cssText = 'font-weight:bold; letter-spacing:1px; margin:0 0 10px; text-transform:uppercase;';
+  title.textContent = 'Rename manager';
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.id = 'mgr-rename-input';
+  inp.maxLength = 40;
+  inp.value = (manager && manager.name) ? String(manager.name) : '';
+  inp.style.cssText = 'width:100%; box-sizing:border-box; padding:6px 8px; font-size:19px; font-family:inherit; border:2px solid var(--ink); background:#fff; color:#111; margin:0 0 8px;';
+  var err = document.createElement('div');
+  err.id = 'mgr-rename-err';
+  err.style.cssText = 'color:#a00; font-size:16px; min-height:20px; margin:0 0 10px;';
+  var row = document.createElement('div');
+  var saveBtn = document.createElement('button');
+  saveBtn.type = 'button'; saveBtn.id = 'mgr-rename-save'; saveBtn.textContent = 'SAVE';
+  saveBtn.style.cssText = 'margin-right:10px; padding:4px 16px;';
+  var cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button'; cancelBtn.id = 'mgr-rename-cancel'; cancelBtn.textContent = 'CANCEL';
+  cancelBtn.style.cssText = 'padding:4px 16px;';
+  function close(){ overlay.remove(); }
+  function submit(){
+    var res = applyManagerRename(inp.value);
+    if (!res.ok){ err.textContent = res.err || 'A name is needed.'; inp.focus(); return; }
+    close();
+  }
+  saveBtn.addEventListener('click', submit);
+  cancelBtn.addEventListener('click', close);
+  inp.addEventListener('keydown', function(ev){
+    if (ev.key === 'Enter'){ ev.preventDefault(); submit(); }
+    else if (ev.key === 'Escape'){ ev.preventDefault(); close(); }
+  });
+  row.appendChild(saveBtn); row.appendChild(cancelBtn);
+  box.appendChild(title); box.appendChild(inp); box.appendChild(err); box.appendChild(row);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  try { inp.focus(); inp.select(); } catch(e){}
 }
 document.getElementById('hk-newgame').addEventListener('click', function(){
   showConfirmDialog('Start a new game? Anything not saved in the game you are playing now is lost. Your save slots are kept.', startBrandNewGame, 'Yes, new game', 'No, carry on'); /* vUI1 */
@@ -64968,8 +65159,8 @@ function initClubSquad(clubName){
     var rep = target!==null && p.rep<=3 ? repNearestCA(ca) : p.rep; /* stars follow the scaled ability, so fees and wages (both keyed on stars) stay honest */
     var age = realAgeFor(p.n, p.rep>=3 ? (24 + Math.round(seededRand(i*4.4+clubSeed)*7)) :
               (seededRand(i*5.6+clubSeed) < 0.5 ? (18 + Math.round(seededRand(i*6.7+clubSeed)*5)) : (31 + Math.round(seededRand(i*7.8+clubSeed)*6))), clubName); /* v264 : see REAL_BIRTH_YEAR_OVERRIDES/realBirthYearFor above */
-    var attrs = buildAttributes(Math.round(ca), slot, seed*3.1);
-    applyRawTalentSpikes(attrs, slot); /* v405 : GK spikes stay on handling only. REAL BUG, FIXED, PER DIRECT REPORT: a lower-rep pro at another club came up POOR/VERY POOR across the board once scouted, every single attribute, with no exceptions -- exactly the flat, lifeless read that applyRawTalentSpikes was already written to fix for schoolboys and amateurs (see that function's own note), but which was never actually applied here, to the one place that generates every OTHER club's whole squad. A 1 or 2-star man can now still have that one attribute a scout would genuinely flag him for, same as any amateur or schoolboy already could. */
+    var attrs = buildAttributes(Math.round(ca), slot, seed*3.1, p.pos);
+    applyRawTalentSpikes(attrs, slot, p.pos, (p.n || '') + '|' + (clubName || '')); /* v635 : deterministic position-aware. REAL BUG, FIXED, PER DIRECT REPORT: a lower-rep pro at another club came up POOR/VERY POOR across the board once scouted, every single attribute, with no exceptions -- exactly the flat, lifeless read that applyRawTalentSpikes was already written to fix for schoolboys and amateurs (see that function's own note), but which was never actually applied here, to the one place that generates every OTHER club's whole squad. A 1 or 2-star man can now still have that one attribute a scout would genuinely flag him for, same as any amateur or schoolboy already could. */
     var realCaps = realStartingCapsFor(p.n, clubName); /* v162 : see REAL_ENGLAND_CAPS -- real, sourced caps for a real capped international at the right club this era, else 0 (AI clubSquad players previously had no caps field at all) */
     var nat = natForPlayer(p.n, clubName) || p.nat || null; /* v356 : raw-squad nat (1981 First Division) if natForPlayer has no 1946/1950 club-keyed hit; else null/unresearched */
     var capVal2 = ((realCaps===0||realCaps)?realCaps:((typeof v405IsEighties==='function'&&v405IsEighties())?null:0));
@@ -65001,8 +65192,8 @@ function rescaleLegacyClubSquads(){
         /* v110 : 4-stars now sit at the club's target +8 (capped 86), see aiScaledCA */
         p.ca = Math.round(aiScaledCA(4, target, i*2.3 + clubSeed, centre));
         var permBonus4 = p.attrs && p.attrs._permBonus; /* v232 : a real find sitting in a rival's squad (e.g. realDebutantFire) carries its guaranteed spike in attrs._permBonus -- this replaces attrs outright, so it has to be carried across by hand */
-        p.attrs = buildAttributes(p.ca, p.slot, (i*2.3 + clubSeed)*3.1);
-        applyRawTalentSpikes(p.attrs, p.slot);
+        p.attrs = buildAttributes(p.ca, p.slot, (i*2.3 + clubSeed)*3.1, p.pos);
+        applyRawTalentSpikes(p.attrs, p.slot, p.pos, (p.n || '') + '|' + (clubName || ''));
         if (permBonus4){ p.attrs._permBonus = permBonus4; reapplyPermanentBonusAfterRebuild(p.attrs); }
         return;
       }
@@ -65010,8 +65201,8 @@ function rescaleLegacyClubSquads(){
       p.ca = Math.round(aiScaledCA(p.rep, target, i*2.3 + clubSeed, centre));
       p.rep = repNearestCA(p.ca);
       var permBonus5 = p.attrs && p.attrs._permBonus;
-      p.attrs = buildAttributes(p.ca, p.slot || slotFor(p.pos), (i*2.3 + clubSeed)*3.1);
-      applyRawTalentSpikes(p.attrs, p.slot);
+      p.attrs = buildAttributes(p.ca, p.slot || slotFor(p.pos), (i*2.3 + clubSeed)*3.1, p.pos);
+      applyRawTalentSpikes(p.attrs, p.slot, p.pos, (p.n || '') + '|' + (clubName || ''));
       if (permBonus5){ p.attrs._permBonus = permBonus5; reapplyPermanentBonusAfterRebuild(p.attrs); }
     });
   });
@@ -67329,6 +67520,7 @@ function rmPopHold(item){
 }
 function rmPopShow(item, instant){
   if (!RM_POP.on || !item) return;
+  try { if (typeof rm635FinalDedupe === 'function') rm635FinalDedupe(item); } catch(e){}
   if (instant && RM_POP.lockFT) return;
   var el = document.getElementById('rm-pop'); if (!el) return;
   var lab = rmPopLabel(item), k = rmPopKind(lab), ev = item.ev || {};
@@ -68684,7 +68876,7 @@ var V449_TEAMS_N = ['{H} and {W} meet on neutral ground, and the referee is {R}.
 var V449_CROWD = [[0.9, ['The place is packed to the rafters.', 'A full house, and the noise is something.', 'Not a space to be had on the terraces.']],
   [0.6, ['A big crowd in, and they are making themselves heard.', 'A good crowd in for this one.']],
   [0.3, ['A fair crowd in, with room to spare on the terraces.', 'A decent turnout, though there is space on the terraces.']],
-  [0, ['Plenty of gaps on the terraces today.', 'A thin crowd, and you can hear the players shouting.']]];
+  [0, ['A quiet afternoon on the terraces, with plenty of room to spare.', 'A thin crowd, and you can hear the players shouting.', 'Not a big gate today, and the shouts carry clearly across the pitch.', 'Sparse support on the banks today as the sides get under way.']]];
 var V449_COND = ['It is {wx}, and the pitch is {pt}.'];
 var V449_KO = ['{R} blows, and {K} get it under way.', '{K} kick off, and {R} has the game under way.', 'The whistle goes, and {K} start us off.'];
 function v449Comp(meta){
@@ -76081,8 +76273,8 @@ function processSeasonEnd(){
   var topScorerPlayer = squad.reduce(function(best,p){ return (!best || p.goalsSeason>best.goalsSeason) ? p : best; }, null);
   var topScorer = (topScorerPlayer && topScorerPlayer.goalsSeason>0) ? (topScorerPlayer.n+' ('+topScorerPlayer.goalsSeason+')') : null;
   seasonHistory.push({club:ourClubName, division:currentDivisionLabel, fieldSize:fieldSize, label:seasonLabel, position:position, points:pts, cupRound:cupRound, topScorer:topScorer, promoted:promoted, relegated:relegated, reElectionScare:reElectionScare});
-  var nextDivisionName = divisionTier===0 ? 'Third Division' : divisionTier===1 ? 'Second Division' : 'First Division';
-  var downDivisionName = isDeu() ? deuBelowName() : (isPyr() && divisionTier===2) ? (isIta() ? 'Serie C' : 'the Tercera Divisi\u00f3n') : divisionTier===3 ? 'Second Division' : divisionTier===2 ? (fourthDivisionCreated ? 'Third Division' : thirdDivName(clubThirdRegion(ourClubName))) : 'Fourth Division'; /* v116/v158 : North or South by location pre-1958 ; a single national Third (and, one level further down, Fourth) once the real 1958-59 reorganisation has happened */
+  var nextDivisionName = (typeof eraDivName==='function' && !isPyr() && !isDeu()) ? eraDivName(Math.min(3, divisionTier + 1), false) : (divisionTier===0 ? 'Third Division' : divisionTier===1 ? 'Second Division' : 'First Division');
+  var downDivisionName = isDeu() ? deuBelowName() : (isPyr() && divisionTier===2) ? (isIta() ? 'Serie C' : 'the Tercera Divisi\u00f3n') : (typeof eraDivName==='function' && !isPyr()) ? (divisionTier===2 && !fourthDivisionCreated ? thirdDivName(clubThirdRegion(ourClubName)) : eraDivName(Math.max(0, divisionTier - 1), false)) : (divisionTier===3 ? 'Second Division' : divisionTier===2 ? (fourthDivisionCreated ? 'Third Division' : thirdDivName(clubThirdRegion(ourClubName))) : 'Fourth Division'); /* v116/v158 : North or South by location pre-1958 ; a single national Third (and, one level further down, Fourth) once the real 1958-59 reorganisation has happened */
   if (isPyr()){ try { var __er = espResolveNow(); espNewsFor(__er); if (__er.userPO && __er.userPO.kind==='auf') addNews('board', deuPoText(__er.userPO)); else if (__er.userPO && !__er.userPO.own && __er.userPO.kind !== 'tri') addNews('board', 'PLAY-OFF: '+(__er.userPO.kind==='promo' ? 'the promotion play-off against ' : 'the permanence play-off against ')+__er.userPO.opp+' over two legs : '+(__er.userPO.won ? 'WON.' : 'lost.')); } catch(e){} }
   rmRepSeasonEndPre(); /* vCAR1 */
   rmDebtSeasonActions(); /* vCAR2 EC */
@@ -77154,36 +77346,45 @@ function startNewSeason(outcome){
     else addNews('board', 'Back down to '+rmTheDiv(eraDivName(divisionTier, false))+' for '+seasonLabel+'.');
   } else if (outcome === 'promoted'){
     if (divisionTier === 0){
-      /* v158 : up from the Fourth Division, only possible from the real 1958-59 season on */
-      divisionTier = 1; currentDivisionLabel = 'THIRD DIVISION'; currentDivisionShort = 'DIV 3';
+      var _from0 = (typeof eraDivName==='function') ? eraDivName(0, false) : 'Fourth Division';
+      divisionTier = 1;
+      currentDivisionLabel = (typeof eraDivName==='function') ? eraDivName(1, true) : 'THIRD DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function') ? eraDivShort(1) : 'DIV 3';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D3, 'D3');
-      addNews('board', 'Promotion from the Fourth Division : '+seasonLabel+' in the Third Division.');
+      addNews('board', 'Promotion from '+rmTheDiv(_from0)+' : '+seasonLabel+' in '+rmTheDiv((typeof eraDivName==='function') ? eraDivName(1, false) : 'Third Division')+'.');
     } else if (divisionTier === 1){
-      divisionTier = 2; currentDivisionLabel = 'SECOND DIVISION'; currentDivisionShort = 'DIV 2';
+      divisionTier = 2;
+      currentDivisionLabel = (typeof eraDivName==='function' && !isIta()) ? eraDivName(2, true) : 'SECOND DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function' && !isIta()) ? eraDivShort(2) : 'DIV 2';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D2, 'D2');
-      addNews('board', 'A new challenge: '+seasonLabel+' in '+(isIta() ? 'Serie B' : 'Second Division')+'.');
+      addNews('board', 'A new challenge: '+seasonLabel+' in '+(isIta() ? 'Serie B' : ((typeof eraDivName==='function') ? eraDivName(2, false) : 'Second Division'))+'.');
     } else {
-      divisionTier = 3; currentDivisionLabel = 'FIRST DIVISION'; currentDivisionShort = 'DIV 1';
+      divisionTier = 3;
+      currentDivisionLabel = (typeof eraDivName==='function' && !isIta()) ? eraDivName(3, true) : 'FIRST DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function' && !isIta()) ? eraDivShort(3) : 'DIV 1';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D1, 'D1');
-      addNews('board', 'The big time: '+seasonLabel+' in '+(isIta() ? 'Serie A' : 'First Division')+'.');
+      addNews('board', 'The big time: '+seasonLabel+' in '+(isIta() ? 'Serie A' : ((typeof eraDivName==='function') ? eraDivName(3, false) : 'First Division'))+'.');
     }
     runPromotionWageReview();
   } else if (outcome === 'relegated'){
     if (divisionTier === 3){
-      divisionTier = 2; currentDivisionLabel = 'SECOND DIVISION'; currentDivisionShort = 'DIV 2';
+      divisionTier = 2;
+      currentDivisionLabel = (typeof eraDivName==='function' && !isIta()) ? eraDivName(2, true) : 'SECOND DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function' && !isIta()) ? eraDivShort(2) : 'DIV 2';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D2, 'D2');
-      addNews('board', 'Back down to '+(isIta() ? 'Serie B' : 'Second Division')+' for '+seasonLabel+'.');
+      addNews('board', 'Back down to '+(isIta() ? 'Serie B' : ((typeof eraDivName==='function') ? eraDivName(2, false) : 'Second Division'))+' for '+seasonLabel+'.');
     } else if (divisionTier === 1 && fourthDivisionCreated){
-      /* v158 : down into the Fourth Division -- real automatic relegation out of Third only exists from
-         the 1958-59 season on (see processSeasonEnd) */
-      divisionTier = 0; currentDivisionLabel = 'FOURTH DIVISION'; currentDivisionShort = 'DIV 4';
+      divisionTier = 0;
+      currentDivisionLabel = (typeof eraDivName==='function') ? eraDivName(0, true) : 'FOURTH DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function') ? eraDivShort(0) : 'DIV 4';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D4, 'D4');
-      addNews('board', 'Relegated to the Fourth Division for '+seasonLabel+'.');
+      addNews('board', 'Relegated to '+rmTheDiv((typeof eraDivName==='function') ? eraDivName(0, false) : 'Fourth Division')+' for '+seasonLabel+'.');
     } else if (fourthDivisionCreated){
-      /* divisionTier === 2 : down from Second Division into the now-national, no-longer-regional Third Division */
-      divisionTier = 1; currentDivisionLabel = 'THIRD DIVISION'; currentDivisionShort = 'DIV 3';
+      divisionTier = 1;
+      currentDivisionLabel = (typeof eraDivName==='function') ? eraDivName(1, true) : 'THIRD DIVISION';
+      currentDivisionShort = (typeof eraDivShort==='function') ? eraDivShort(1) : 'DIV 3';
       rivals = aiBuildRivalsFromNames(aiNextMembers.D3, 'D3');
-      addNews('board', 'Down to Third Division for '+seasonLabel+'.');
+      addNews('board', 'Down to '+((typeof eraDivName==='function') ? eraDivName(1, false) : 'Third Division')+' for '+seasonLabel+'.');
     } else {
       /* v116 : relegated from the Second Division into the North or South section by the club's location, as the
          League really did (see CLUB_THIRD_REGION). Before v116 it was always the South. Only still applies
@@ -77410,10 +77611,12 @@ function finishMatch(){
     return out;
   }
   function rm628GkBonus(clean, saves, penSaved){
-    if (saves == null) return clean ? 1 : 0; /* workload unknown : a modest clean-sheet nod */
+    if (saves == null) return clean ? 0.5 : 0;
+    /* v635: a quiet afternoon (<=4 saves and no penalty saved) should never beat active outfield players for MoM */
+    if (saves <= 4 && !penSaved) return -3.0;
     var b;
-    if (clean) b = saves <= 1 ? 0.25 : saves <= 3 ? 0.75 : saves <= 5 ? 2 : 3.25;
-    else b = saves >= 7 ? 1.75 : saves >= 5 ? 1 : saves >= 3 ? 0.25 : 0;
+    if (clean) b = saves >= 6 ? 3.25 : 2.0;
+    else b = saves >= 7 ? 1.75 : 1.0;
     if (penSaved) b += 1.5;
     return b;
   }
@@ -82801,7 +83004,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v634'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v635'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -83543,7 +83746,7 @@ CPA_SYN = CPA_SYN.concat([
   [/^(.{2,40}?) takes a quick throw for (.{2,40}?)\.$/, ['A quick throw from {1} for {2}.', '{1} takes the throw quickly for {2}.', '{2} take a quick throw, {1} to take it.']],
   [/^(.{2,40}?) is down quickly to stop (.{2,40}?)'s low drive\.$/, ['{1} gets down to keep out {2}\'s low drive.', '{1} saves low from {2}.', 'A low drive from {2}, and {1} is down to stop it.']],
   [/^(.{2,40}?) has a word with both captains after some niggle\.$/, ['{1} calls the two captains together after some niggle.', 'After some niggle, {1} has a word with the captains.', '{1} speaks to both captains as the niggle grows.']],
-  [/^(.{2,40}?) gives it away, and (.{2,40}?) break\.$/, ['{1} loses the ball, and {2} break.', 'The ball is given away by {1}, and {2} are away.', '{1} surrenders possession, and {2} counter.']],
+  [/^(.{2,40}?) gives it away, and (.{2,40}?) break\.$/, ['{1} loses the ball, and {2} break.', '{1} loses possession, and {2} are away.', '{1} gives it away, and {2} come away with it.']],
   [/^A ball into the area, and (.{2,40}?) is arriving\.$/, ['The ball comes into the area, and {1} is arriving.', 'Into the area it goes, with {1} arriving.', 'A ball into the box, and {1} is arriving.']],
   [/^A back-pass from (.{2,40}?), and (.{2,40}?) picks it up\.$/, ['{1} plays it back, and {2} picks it up.', 'A back-pass by {1}, gathered by {2}.', '{2} picks up the back-pass from {1}.']],
   [/^(.{2,40}?) build from midfield\. (.{2,40}?) has a yard\.$/, ['{1} work it through midfield, and {2} has a yard.', '{2} finds a yard as {1} build from midfield.', '{1} come through the middle, {2} with a yard of space.']],
@@ -83552,7 +83755,7 @@ CPA_SYN = CPA_SYN.concat([
   [/^(.{2,40}?) keeps hold of it, and his defenders breathe again\.$/, ['{1} holds on to it, and the defence can breathe again.', '{1} keeps hold, and his defenders relax.', 'Held by {1}, and his defenders breathe again.']],
   [/^(.{2,40}?) saves with his legs from (.{2,40}?)\.$/, ['{1} blocks it with his legs from {2}.', 'A save with the legs by {1}, from {2}.', '{1} sticks out a leg and keeps out {2}.']],
   [/^(.{2,40}?) is arriving\.\.\.$/, ['{1} is coming in...', '{1} arrives...', 'Here comes {1}...']],
-  [/^Looking for (.{2,40}?)\.\.\.$/, ['Searching for {1}...', 'The ball is looked for towards {1}...', 'Eyes on {1}...']],
+  [/^Looking for (.{2,40}?)\.\.\.$/, ['Searching for {1}...', '{1} is calling for it...', 'Eyes on {1}...']],
   [/^(.{2,40}?) wins it back for (.{2,40}?)\.\.\.$/, ['{1} wins it back for {2}...', '{1} regains it for {2}...', '{1} gets it back for {2}...']],
   [/^(.{2,40}?) plays it forward\.\.\.$/, ['{1} sends it forward...', '{1} pushes it forward...', '{1} plays it ahead...']],
   [/^(.{2,40}?) shapes to shoot\.\.\.$/, ['{1} shapes up to shoot...', '{1} sets himself to shoot...', '{1} lines up a shot...']],
@@ -94054,8 +94257,59 @@ function rm601BestXI(mode){
     if (mode === 'fit'){ ca += (RM601_CA[rm601CondKey(a)] || 0) * 2; cb += (RM601_CA[rm601CondKey(b)] || 0) * 2; }
     return (cb - ca) || ((b.rep || 0) - (a.rep || 0)) || String(a.n).localeCompare(String(b.n));
   });
-  /* take enough for each broad line, then fill */
-  var need = {GK:1, FB:2, HB:3, FWD:5}, pool = {GK:[], FB:[], HB:[], FWD:[]};
+  /* v635: pick the best eleven for the ACTIVE formation's actual slots (no strikers at CB in 4-4-2) */
+  var defs = (typeof getShirtSlotDefs === 'function') ? getShirtSlotDefs() : (typeof shirtSlotDefs !== 'undefined' ? shirtSlotDefs : null);
+  if (defs && defs.length === 11 && list.length >= 11){
+    var cand = list.slice(0, 26);
+    var nS = defs.length, nP = cand.length, FULL = (1 << nS), NEG = -1e12;
+    var charge = (typeof CROSS_LINE_CHARGE === 'number') ? CROSS_LINE_CHARGE : 500;
+    var scMat = cand.map(function(p){
+      var eff = (typeof effectiveCA === 'function' ? effectiveCA(p) : (p.ca || 50));
+      if (mode === 'fit') eff += (RM601_CA[rm601CondKey(p)] || 0) * 2;
+      var fine = (typeof slotFine === 'function') ? slotFine(p.pos) : '';
+      return defs.map(function(def){
+        var base = (typeof def.scorer === 'function' ? def.scorer(p) : 0) * 12 + eff * 0.25 + 1000;
+        if (typeof isCrossLineSelection === 'function' && isCrossLineSelection(p, def.slot)) base -= charge;
+        var sUp = String(def.slot || '').toUpperCase();
+        var isDefSlot = /CENTRE[- ]BACK|CENTER[- ]BACK|CENTRE[- ]HALF|SWEEPER|LIBERO|STOPPER|FULL[- ]BACK|LEFT[- ]BACK|RIGHT[- ]BACK/.test(sUp);
+        if (isDefSlot && (fine === 'ST' || fine === 'FW' || fine === 'WG')) base -= charge * 1.5;
+        if (/GOALKEEPER|^GK$/.test(sUp) && p.slot !== 'GK') base -= charge * 2;
+        if (!/GOALKEEPER|^GK$/.test(sUp) && p.slot === 'GK') base -= charge * 2;
+        return base;
+      });
+    });
+    var dp = new Float64Array(FULL);
+    for (var m0 = 1; m0 < FULL; m0++) dp[m0] = NEG;
+    dp[0] = 0;
+    var choice = [];
+    for (var i = 0; i < nP; i++){
+      var ndp = new Float64Array(dp);
+      var ch = new Int8Array(FULL);
+      ch.fill(-1);
+      var row = scMat[i];
+      for (var mk = 0; mk < FULL; mk++){
+        var dv = dp[mk];
+        if (dv <= NEG * 0.5) continue;
+        for (var si = 0; si < nS; si++){
+          if (mk & (1 << si)) continue;
+          var nm = mk | (1 << si), v = dv + row[si];
+          if (v > ndp[nm]){ ndp[nm] = v; ch[nm] = si; }
+        }
+      }
+      choice.push(ch); dp = ndp;
+    }
+    var maskNow = FULL - 1;
+    if (dp[maskNow] > NEG * 0.5){
+      var picked = [];
+      for (var j = nP - 1; j >= 0 && maskNow > 0; j--){
+        var c = choice[j][maskNow];
+        if (c >= 0){ picked.push(cand[j]); maskNow &= ~(1 << c); }
+      }
+      if (picked.length === 11) return picked;
+    }
+  }
+  /* fallback when fewer than 11 available */
+  var need = {GK:1, FB:2, HB:4, FWD:4}, pool = {GK:[], FB:[], HB:[], FWD:[]};
   list.forEach(function(p){ var s = p.slot || 'FWD'; if (!pool[s]) s = 'FWD'; pool[s].push(p); });
   var out = [];
   Object.keys(need).forEach(function(s){ out = out.concat(pool[s].slice(0, need[s])); });
@@ -96727,7 +96981,7 @@ var RM606_WX_SAVE = {
       OPEN: [
         '{A} spring the counter-attack at pace, {F} streaking away down the flank...',
         'A sweeping cross-field ball from {A} finds {F}...',
-        'Direct, incisive football from {A} — {F} is onto the flick-on in a flash...',
+        '{F} is onto the flick-on for {A}...',
         '{A} push their wing-backs high and feed {F} in the pocket...'
       ],
       DEV: [
@@ -96743,7 +96997,7 @@ var RM606_WX_SAVE = {
       ],
       NOTHING: [
         ['CLEARED', 'Terrific recovery tackle by {D}, sweeping up cleanly for {O}.'],
-        ['CLEARED', '{D} throws himself in the way to block it — vital defending for {O}.']
+        ['CLEARED', '{D} throws himself in the way to block it.']
       ]
     },
     '92': {
@@ -97047,7 +97301,7 @@ var RM606_WX_SAVE = {
       '92': [" — committing bodies forward, hunting the goal that brings them back into it.", " — all-out attack now as they chase a two-goal deficit."]
     },
     cruise: {
-      '46': [" — playing with complete assurance now.", " — exhibition football as they coast toward full time."],
+      '46': [" — they are playing with real confidence now.", " — they have this match well in hand now."],
       '66': [" — cruising now, knocking the ball about with real swagger.", " — completely in command, enjoying every touch."],
       '80': [". Total cruise control here, stroking it about at will.", ". Pure exhibition stuff now, the points long since wrapped up."],
       '92': [" — ruthless and in complete control, managing the game effortlessly.", " — strolling through this now, playing with real confidence."]
@@ -97056,7 +97310,7 @@ var RM606_WX_SAVE = {
       '46': [" — still goalless, and defences remain firmly on top.", " — a cagey stalemate where one goal may settle everything."],
       '66': [" — still nothing between them, tight as a drum.", " — a tense goalless deadlock — who will blink first?"],
       '80': [". Cagey, tactical, and still 0-0, one moment of magic could decide it.", ". Neither side giving an inch in this goalless stalemate."],
-      '92': [" — finely balanced at 0-0, a real tactical chess match.", " — still deadlocked — one mistake now could be fatal."]
+      '92': [" — still nothing between them, and it is a tight game.", " — neither side has found a way through yet."]
     }
   };
 
@@ -97153,11 +97407,21 @@ var RM606_WX_SAVE = {
     }
   };
 
-  function rm608Append(text, tail){
-    if (!text || !tail) return text;
-    var m = String(text).match(/^(.*?)([.!]+)(\s*)$/);
-    if (m) return m[1] + tail + m[3];
-    return String(text) + tail;
+  function rm608CleanBeat(tail){
+    var s = String(tail || '').replace(/^\s*[\u2014\u2013-]+\s*/, '').replace(/^\.\s+/, '').trim();
+    if (!s) return '';
+    s = s.replace(/\s*[\u2014\u2013]\s*/g, ', ');
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    if (!/[.!?]$/.test(s)) s += '.';
+    return s;
+  }
+  function rm608Append(text, tail, item){
+    /* v635: never glue a verdict onto an action line; stash it as a separate sequential beat */
+    if (item && tail){
+      var b = rm608CleanBeat(tail);
+      if (b) item.__rm635Beat = b;
+    }
+    return text;
   }
 
   function rm608EnhanceItem(item){
@@ -97207,31 +97471,31 @@ var RM606_WX_SAVE = {
         var gCount = rm608GoalsBefore(named.n, min);
         if (isGoal && gCount >= 3){
           var htTail = rm608Pick(RM608_HOOKS.hattrickDone[v] || RM608_HOOKS.hattrickDone['80'], 'htDone:' + v, seed);
-          item.text = rm608Append(txt, htTail);
+          item.text = rm608Append(txt, htTail, item);
           item.rm608tag = 'hook:hattrickDone'; st.count++; st.lastMin = min; return;
         }
         if ((isShot || isSave) && gCount === 2){
           var hwTail = rm608Pick(RM608_HOOKS.hattrickWatch[v] || RM608_HOOKS.hattrickWatch['80'], 'htWatch:' + v, seed);
-          item.text = rm608Append(txt, hwTail);
+          item.text = rm608Append(txt, hwTail, item);
           item.rm608tag = 'hook:hattrickWatch'; st.count++; st.lastMin = min; return;
         }
         var subAgo = rm608SubImpactMin(named.n, min);
         if (subAgo >= 0 && (isGoal || isShot || isSave)){
           var subTail = rm608Pick(RM608_HOOKS.subImpact[v] || RM608_HOOKS.subImpact['80'], 'subImp:' + v, seed);
-          item.text = rm608Append(txt, subTail);
+          item.text = rm608Append(txt, subTail, item);
           item.rm608tag = 'hook:subImpact'; st.count++; st.lastMin = min; return;
         }
         if (isFoul && rm608IsBookedBefore(named.n, min)){
           var cardsNow = (typeof cardsInUseNow === 'function') ? !!cardsInUseNow() : (rm608Year() >= 1970);
           var trPool = cardsNow ? (RM608_HOOKS.tightrope70Plus[v] || RM608_HOOKS.tightrope70Plus['80']) : RM608_HOOKS.tightropePre70;
           var trTail = rm608Pick(trPool, 'tightrope:' + (cardsNow ? v : 'pre70'), seed);
-          item.text = rm608Append(txt, trTail);
+          item.text = rm608Append(txt, trTail, item);
           item.rm608tag = 'hook:tightrope'; st.count++; st.lastMin = min; return;
         }
         var capN = rm608CaptainName();
         if (capN && named.n === capN && min >= 70 && (diff === 1 || (us < opp && diff === 2)) && !isGoal){
           var capTail = rm608Pick(RM608_HOOKS.captainRally[v] || RM608_HOOKS.captainRally['80'], 'captain:' + v, seed);
-          item.text = rm608Append(txt, capTail);
+          item.text = rm608Append(txt, capTail, item);
           item.rm608tag = 'hook:captainRally'; st.count++; st.lastMin = min; return;
         }
       }
@@ -97247,7 +97511,7 @@ var RM606_WX_SAVE = {
         } catch(e){}
         if (gkCand && rm608KeeperSavesBefore(gkCand.n, min) >= 4){
           var kbTail = rm608Pick(RM608_HOOKS.keeperBlinder[v] || RM608_HOOKS.keeperBlinder['80'], 'gkBlinder:' + v, seed);
-          item.text = rm608Append(txt, kbTail);
+          item.text = rm608Append(txt, kbTail, item);
           item.rm608tag = 'hook:keeperBlinder'; st.count++; st.lastMin = min; return;
         }
       }
@@ -97257,33 +97521,33 @@ var RM606_WX_SAVE = {
     if (!isBuild){
       if (isGoal && min >= 88 && diff === 1 && scoringLeads){
         var lw = rm608Pick(RM608_DRAMA.lateWinner[v] || RM608_DRAMA.lateWinner['80'], 'lateWin:' + v, seed);
-        item.text = rm608Append(txt, lw);
+        item.text = rm608Append(txt, lw, item);
         item.rm608tag = 'drama:lateWinner'; st.count++; st.dramaDone++; st.lastMin = min; return;
       }
       if (isGoal && min >= 80 && us === opp){
         var le = rm608Pick(RM608_DRAMA.lateEqualiser[v] || RM608_DRAMA.lateEqualiser['80'], 'lateEq:' + v, seed);
-        item.text = rm608Append(txt, le);
+        item.text = rm608Append(txt, le, item);
         item.rm608tag = 'drama:lateEqualiser'; st.count++; st.dramaDone++; st.lastMin = min; return;
       }
       if (st.dramaDone < 3 && (rm608H(seed) % 100) < 42){
         if (min >= 80 && diff === 1 && !isGoal){
           var t10 = rm608Pick(RM608_DRAMA.tense10[v] || RM608_DRAMA.tense10['80'], 'tense10:' + v, seed);
-          item.text = rm608Append(txt, t10);
+          item.text = rm608Append(txt, t10, item);
           item.rm608tag = 'drama:tense10'; st.count++; st.dramaDone++; st.lastMin = min; return;
         }
         if (min >= 68 && diff === 2 && !isGoal){
           var c20 = rm608Pick(RM608_DRAMA.comeback20[v] || RM608_DRAMA.comeback20['80'], 'come20:' + v, seed);
-          item.text = rm608Append(txt, c20);
+          item.text = rm608Append(txt, c20, item);
           item.rm608tag = 'drama:comeback20'; st.count++; st.dramaDone++; st.lastMin = min; return;
         }
         if (min >= 55 && diff >= 3){
           var cr = rm608Pick(RM608_DRAMA.cruise[v] || RM608_DRAMA.cruise['80'], 'cruise:' + v, seed);
-          item.text = rm608Append(txt, cr);
+          item.text = rm608Append(txt, cr, item);
           item.rm608tag = 'drama:cruise'; st.count++; st.dramaDone++; st.lastMin = min; return;
         }
         if (min >= 60 && us === 0 && opp === 0 && !isGoal){
           var d00 = rm608Pick(RM608_DRAMA.deadlock00[v] || RM608_DRAMA.deadlock00['80'], 'dead00:' + v, seed);
-          item.text = rm608Append(txt, d00);
+          item.text = rm608Append(txt, d00, item);
           item.rm608tag = 'drama:deadlock00'; st.count++; st.dramaDone++; st.lastMin = min; return;
         }
       }
@@ -97302,14 +97566,14 @@ var RM606_WX_SAVE = {
 
       if (sKey && RM608_STAKES[sKey]){
         var sTail = rm608Pick(RM608_STAKES[sKey][v] || RM608_STAKES[sKey]['80'], 'stakes:' + sKey + ':' + v, seed);
-        item.text = rm608Append(txt, sTail);
+        item.text = rm608Append(txt, sTail, item);
         item.rm608tag = 'stakes:' + sKey; st.count++; st.stakesDone++; st.lastMin = min; return;
       }
 
       if ((isGoal || isSave) && (ctx.attRatio >= 0.72 || ctx.att >= 25000)){
         var cPool = (ck !== 'ENG' && RM608_HOOKS.crowdCountry[ck]) ? RM608_HOOKS.crowdCountry[ck] : (RM608_HOOKS.crowdPacked[v] || RM608_HOOKS.crowdPacked['80']);
         var cTail = rm608Pick(cPool, 'crowd:' + ck + ':' + v, seed);
-        item.text = rm608Append(txt, cTail);
+        item.text = rm608Append(txt, cTail, item);
         item.rm608tag = 'crowd:' + ck; st.count++; st.stakesDone++; st.lastMin = min; return;
       }
     }
@@ -108383,8 +108647,6 @@ html body.rm586 #rm586-deck #rm551-xi .rm551-pl{font-size:13px !important;line-h
   function holdEra(b){
     var v = voice();
     if (v === '1946' || v === '1950') return b.map(function(t){ return t.replace(/^\{K\} /, '{K}, the goalkeeper, '); });
-    if (v === '1970' || v === '1981') return b.map(function(t){ return /^\{K\} (holds|gathers|clutches|keeps)/.test(t) ? 'Oh, well held! ' + t : t; });
-    if (v === '1992') return b.map(function(t){ return /^\{K\} (holds|gathers|clutches|keeps)/.test(t) ? 'Oh, that\'s safely held! ' + t : t; });
     return b;
   }
   function koEra(b){
@@ -109332,6 +109594,13 @@ try {
   var pend = null;
   function mkBeat(p){ return {rm631Verdict: true, text: p.text, popLabel: p.story ? 'MATCH' : 'VIEW', stage: 'build', popLive: true, disp: p.item.disp, min: p.item.min, us: p.item.us, opp: p.item.opp, seq: p.item.seq, cls: '', ev: {type: 'rm631Verdict'}, logIt: true}; }
   function followOf(src, nx){
+    /* v635 gate fix: a save is always followed by its aftermath, so no verdict goes straight after a save,
+       whether or not the follow-up is already in the queue (checks 483 and 990) */
+    try {
+      var sLab0 = (typeof rmPopLabel === 'function') ? String(rmPopLabel(src) || '') : String((src && src.popLabel) || '');
+      var sTxt0 = String((src && src.text) || '');
+      if (/^(SAVE|BLOCKED|KEEPER)$/.test(sLab0) || /\bsaves?\b|\bsaved\b|\bblocks?\b|blocked|\bclaims?\b|catches|holds on|gathers|punches|smother|keeps out|tips .* (over|round|behind)/i.test(sTxt0)) return true;
+    } catch(e){}
     if (!nx) return false;
     if (penaltyish(nx) || penaltyish(src)) return true;
     if (nx.aftermath) return true;
@@ -109384,10 +109653,25 @@ try {
       inner = o631;
       var show631 = function(item, instant){
         var paced = !instant && typeof eraReveal !== 'undefined' && eraReveal && Array.isArray(eraReveal.queue) && !eraReveal.instant;
-        try { if (item && !item.rm631Verdict && pend){ var p = pend; if (!followOf(p.item, item) && paced){ pend = null; eraReveal.queue.unshift(item); eraReveal.queue.unshift(mkBeat(p)); V.log.push({min: p.min, cat: p.cat, text: p.text, instant: false, paced: true}); return; } release(item, instant); } } catch(e){ pend = null; }
         var r = o631.apply(this, arguments);
-        try { if (item && !item.rm631Verdict) secondBeat(item, instant); } catch(e){}
-        try { if (item && /^(full|manOfMatch)$/.test(String((item.ev || {}).type || '')) || (item && item.disp === 'FT')) { if (pend && !paced) release(null, instant); pend = null; } } catch(e){}
+        try {
+          if (item && !item.rm631Verdict){
+            secondBeat(item, instant);
+            if (pend && typeof eraReveal !== 'undefined' && eraReveal && Array.isArray(eraReveal.queue) && !(typeof RM_POP !== 'undefined' && RM_POP && RM_POP.lockFT)){
+              var p = pend; pend = null;
+              var nx = eraReveal.queue[0];
+              var isB = p.item && (p.item.stage === 'build' || !!p.item.popLive);
+              var nxBad = nx && (String(nx.popLabel || '') === 'GOAL' || String(nx.popLabel || '') === 'BOOKED' || String(nx.popLabel || '') === 'RED' || (nx.ev && nx.ev.goal) || /\b(booked|yellow card|cautioned|sent off)\b/i.test(String(nx.text || '')));
+              var isEnd = /^(full|manOfMatch)$/.test(String((item.ev || {}).type || '')) || item.disp === 'FT';
+              if (!isB && !isEnd && !nxBad && !followOf(p.item, nx)){
+                eraReveal.queue.unshift(mkBeat(p));
+                V.log.push({min: p.min, cat: p.cat, text: p.text, instant: !!instant, paced: paced});
+              } else {
+                V.dropped = (V.dropped || 0) + 1;
+              }
+            }
+          }
+        } catch(e){ pend = null; }
         return r;
       };
       try { for (var k6 in o631) if (Object.prototype.hasOwnProperty.call(o631, k6)) show631[k6] = o631[k6]; } catch(e){}
@@ -109505,7 +109789,7 @@ try {
     ['Bodies everywhere\.\.\.', 'FSVEN', ['Bodies all over the place...', 'A crowd of bodies in there...', 'Players everywhere in the box...']],
     ['A scramble in the box\.\.\.', 'FSVEN', ['A scramble in the area...', 'It is a scramble in there...', 'Scrambling in the box...']],
     ['The ball drops in the six-yard box\.\.\.', 'FSVEN', ['The ball drops in the six-yard area...', 'It drops in the six-yard box...', 'The ball comes down in the six-yard box...']],
-    ['@ cannot hold it\.\.\.', 'FSVEN', ['@ cannot hold on to it...', '@ cannot hold the ball...', '@ cannot keep hold of it...']],
+    ['@ cannot hold it\.\.\.', 'FSVEN', ['@ cannot hold on to it...', '@ cannot hold the ball...', '@ cannot hold onto it...']],
     ['It spins away from @\.\.\.', 'FSVEN', ['It runs away from @...', 'It spins loose from @...', 'The ball spins away from @...']],
     ['@ collects it near the half-way line, and @ advance\.\.\.', 'FSVEN', ['@ picks it up near the half-way line, and @ advance...', '@ collects it around the half-way line, and @ move up...']],
     ['@ play it out from the back\.\.\.', 'FSVEN', ['@ work it out from the back...', '@ bring it out from the back...', '@ build from the back...']],
@@ -109689,7 +109973,8 @@ try {
     if (min >= 75 && theirs - mine === 1) cats.push('chase');
     if (min >= 78 && mine - theirs === 1) cats.push('hold');
     if (onPitch(other) < 11 && onPitch(other) >= 9 && onPitch(side) >= onPitch(other) + 1) cats.push('ten');
-    if (goalsOf(side, min + 1).indexOf(c.n) >= 0) cats.push('scored');
+    /* v635: never spoil a goal before its result line has been displayed */
+    if (goalsOf(side, min).indexOf(c.n) >= 0 && (!window.__rm635ShownGoals || window.__rm635ShownGoals[c.n])) cats.push('scored');
     if (wetPitch()) cats.push('wet');
     cats = cats.filter(function(k){ return (H.sit[k] || 0) < 2; });
     if (!cats.length) return null;
@@ -109967,7 +110252,12 @@ try {
 
       var parts = extractTail(res.text);
       var goalLine = pick633(REB_GOAL_LINES, key + 'gl').replace(/\{P\}/g, Ps);
-      res.text = parts.pre + goalLine + parts.tail;
+      /* v635: drop any original finish sentence from parts.tail (fixes 1950 doubled rebound finish) */
+      var cleanTail = String(parts.tail || '');
+      if (cleanTail && (/^\s*and\s+[A-Z]/i.test(cleanTail) || /\b(drives|fires|heads|finishes|slots|sweeps|hits|strikes|volleys|rifles|blasts|into the net|past the keeper|into the corner|low to the)\b/i.test(cleanTail))){
+        cleanTail = '';
+      }
+      res.text = parts.pre + goalLine + cleanTail;
       res.v451follow = true;
       res.v633rebound = true;
       if (typeof V451G !== 'undefined' && V451G) V451G.follow++;
@@ -110155,8 +110445,8 @@ try {
 
   /* ---- HOOKS ---- */
   try {
-    if (typeof v451Follow === 'function'){
-      v451Follow = function(){ /* superseded by v633ReboundQueue */ };
+    if (typeof V451_G_ON !== 'undefined'){
+      V451_G_ON = false; /* superseded in live queue by v633ReboundQueue; keeps v451Follow callable for P451-G */
     }
 
     if (typeof v451ChainQueue === 'function'){
@@ -110209,5 +110499,576 @@ try {
   } catch (e) { H633.err = String(e && e.stack || e); }
 })();
 /* end v633 */
+/* =================== v635 : DEEP COMMENTARY OVERHAUL (tactical, stakes, quiet trim, 2-beat v608, zero new RNG) =================== */
+(function(){
+  var B635 = {"tactical":{"deepBlock":{"when":"tactics.defStyle==='sitting' || tactics.defStyle2==='sitting'; opponents attacking (A===OPP); quiet MATCH line or the beat after a CLEARED/TACKLE by us","F":["{US} are content to let {OPP} come on to them, and their backs are standing firm.","{OPP} have plenty of the ball, but {US} are well placed at the back.","The {US} defence is holding its ground, and {OPP} cannot find a way through."],"S":["{US} are sitting deep and letting {OPP} do the running.","{OPP} are being forced to play in front of a packed {US} defence.","Plenty of men behind the ball for {US}, and {OPP} are finding it crowded."],"V":["{US} are sitting deep, and {OPP} are having to work the ball in front of them.","{OPP} have the ball, but every {US} man is back behind it.","{US} are happy to let {OPP} have the ball in front of a deep defence."],"E":["{US} are sitting deep, and {OPP} are running into a wall of bodies.","{OPP} have the possession, but {US} are well organised and hard to break down.","{US} are content to hold their shape and let {OPP} come on to them."],"N":["{US} are sitting deep here, and {OPP} are struggling to find a way through.","{OPP} have plenty of it, but {US} have men behind the ball and look comfortable.","{US} are happy to let {OPP} have it in front of them and wait for the break."]},"counter":{"when":"tactics.atkStyle==='counters'; our move starts right after we win the ball (opener matches /break|counter|away|win it back|intercept/); opener beat only, never a pass line","F":["And now {US} break away, with {OPP} caught upfield.","{US} come away quickly, and {OPP} are hurrying back."],"S":["{US} break quickly, and {OPP} are caught out of position.","A quick break by {US}, with {OPP} still upfield."],"V":["{US} on the break, and {OPP} are scrambling back.","Here come {US} on the break, and {OPP} are short of men at the back."],"E":["{US} break quickly, and {OPP} are caught upfield.","{US} on the break, with room in behind the {OPP} defence.","A quick counter from {US}, and {OPP} are back-pedalling."],"N":["{US} on the break, and {OPP} are exposed at the back.","Quick break from {US}, and {OPP} are caught with men forward.","{US} break at pace, and {OPP} are in trouble."]},"manMarkDuel":{"when":"man-marking plan active (live.rmLT.mark) or tactics defStyle/defStyle2 manmark; {MM} is on the ball for the opponents; max twice a match","F":["{MK} is keeping close to {MM}, and gives him no room at all.","{MM} cannot shake off {MK}, who is with him wherever he goes."],"S":["{MK} is marking {MM} very closely, and {MM} is getting no change out of him.","{MM} is well held by {MK}, who has hardly left his side."],"V":["{MK} is shadowing {MM} wherever he goes.","{MM} is being closely marked by {MK}, and cannot turn.","{MK} has hardly given {MM} a yard all afternoon."],"E":["{MK} is sticking tight to {MM}, and giving him nothing.","{MM} cannot shake off {MK}, who is right with him.","{MK} is doing a good marking job on {MM}."],"N":["{MK} is right with {MM}, man for man, and {MM} is getting no room.","{MM} is being shadowed by {MK} all over the pitch.","{MK} has done a good job on {MM} so far."]},"wingersHigh":{"when":"wrinkleSets has lhigh and/or rhigh; our attack goes down that flank; opener or dev beat that already names {WG}","F":["{WG} is up on the wing, waiting for the ball.","And now out to {WG}, who is well forward on the wing."],"S":["{WG} is staying high on the wing, and {US} look for him.","{WG} has stayed up, and is ready to run on to it."],"V":["{WG} is high up on the wing, waiting for the ball out to him.","Out to {WG}, who has stayed forward on the flank."],"E":["{WG} has stayed high on the wing, and {US} look to find him.","{WG} is up with the forwards, ready to run in behind."],"N":["{WG} is staying high and wide, and {US} look to use him.","{WG} has stayed up the pitch, and there is room for him to run into."]},"sittingCM":{"when":"wrinkleSets has cmsit/twohold/base; opponents lose the ball in midfield to {CM}, or quiet MATCH line while opponents attack","F":["{CM} is doing good work in front of the {US} defence.","The {US} half-backs are covering well in front of their backs."],"S":["{CM} is sitting in front of the {US} back four and breaking things up.","{CM} is picking up the loose balls in front of the defence."],"V":["{CM} is sitting in front of the back four, and breaking up the {OPP} attacks.","{CM} is screening the defence well for {US}."],"E":["{CM} is sitting in front of the back four, and winning the ball back for {US}.","{CM} is holding his position in front of the defence, and {OPP} cannot get through the middle."],"N":["{CM} is the anchor man in midfield, sitting in front of the back four.","{CM} is doing the holding job for {US}, and doing it well."]},"targetRunner":{"when":"wrinkleSets has target, or tactics.atkStyle==='longball'; our move is a long ball / knock-down; keep delivery height consistent with v633","F":["A long ball forward for {TM}, and {RN} is running on.","{TM} goes up for it, and {RN} is waiting for the knock-down."],"S":["The long ball forward to {TM}, with {RN} running off him.","{TM} wins it in the air, and {RN} is looking for the flick-on."],"V":["{US} are hitting {TM} in the middle, and {RN} is running off him.","Long ball forward towards {TM}, and {RN} is after the knock-down."],"E":["{US} go long to {TM}, and {RN} is running off him.","{TM} gets up to knock it down, and {RN} is on to it."],"N":["Long ball looking for {TM}, with {RN} running the channel.","{TM} wins the header, and {RN} is chasing the knock-down."]},"wingPlay":{"when":"tactics.atkStyle==='longball' with wingers, or style direct; our move goes wide","F":["{US} are playing it out to the wings, as they like to do.","Out to the wing it goes, and {US} are making good use of the flanks."],"S":["{US} are using the wings, and getting the ball out wide quickly.","{US} switch it out to the wing."],"V":["{US} are playing it wide to the wingers.","{US} get it out to the flank quickly."],"E":["{US} are getting it out wide, and looking to get crosses in.","{US} work it out to the flank."],"N":["{US} are using the wide men, and getting the ball out to the flanks.","{US} switch it wide quickly."]},"pressing":{"when":"tactics.defStyle or defStyle2 === 'pressing' (1970 on); opponents building from the back","S":[],"V":["{US} are pressing {OPP} high up the pitch, and giving them no time.","{OPP} are being hurried by {US} as soon as they get the ball."],"E":["{US} are closing {OPP} down quickly, and not letting them settle.","{US} are pressing hard, and {OPP} cannot play out from the back."],"N":["{US} are pressing {OPP} all over the pitch.","{OPP} are being closed down quickly by {US}."]}},"stakes":{"_note":"Delivered as their own short beat (label MATCH), never glued to an action line. Grounded by rm608MatchContext plus the extra checks in the spec. Max 2 stakes beats a match, at least 15 minutes apart.","derby":{"F":["There is plenty of feeling in this local derby, and the crowd are making themselves heard.","A derby match, and neither side wants to give an inch."],"S":["A local derby, and the tackles are going in early.","Plenty of needle in this derby, and the crowd are right behind their side."],"V":["It is a derby, and you can feel it in the tackles.","Local pride at stake here, and nobody is holding back."],"E":["A derby match, and the atmosphere is building nicely.","Plenty of bite in this derby, and every ball is being fought for."],"N":["Derby day, and there is an edge to everything out there.","A local derby, and the crowd are making plenty of noise."]},"cupTie":{"F":["A cup-tie, and there is always something special about these occasions.","The cup brings out the best in these sides."],"S":["A cup tie, and the underdogs are giving as good as they get.","Cup football, and anything can happen."],"V":["A cup tie, and the smaller side are enjoying themselves.","This is cup football at its best."],"E":["A real cup tie, and the underdogs are not overawed.","Cup tie atmosphere here, and the crowd are loving it."],"N":["A proper cup tie, and the lower league side are giving them a game.","Cup football, and the underdogs are still in this."]},"giantKillWatch":{"when":"cup and the lower-tier side is level or ahead after 55 minutes","F":["The lower division side are holding their own, and there could be a surprise here."],"S":["The lower division side are more than holding their own here."],"V":["The underdogs are still level, and the big side are getting anxious."],"E":["The underdogs are still in this, and a cup upset is on the cards."],"N":["The lower league side are still level, and there is a cup upset brewing."]},"relegation":{"F":["Both sides are down near the bottom, and the points are precious today."],"S":["A match between two sides fighting against relegation, and the nerves are showing."],"V":["Both sides are looking over their shoulders at the bottom, and every point matters."],"E":["Both of these sides are fighting relegation, and neither can afford to lose."],"N":["A relegation battle between these two, and the tension is clear."]},"promotionRunIn":{"F":["Both sides are in the hunt for promotion, and this is an important afternoon."],"S":["An important promotion game, with both sides right in the race."],"V":["Both sides are chasing promotion, and the points here are valuable."],"E":["Both sides are in the promotion race, and this could be a big afternoon."],"N":["Both sides are chasing promotion, and there is a lot riding on this."]},"wetMuddy":{"when":"v632 wetPitch() is true; quiet MATCH line or conditions line","F":["The rain is still coming down, and the ground is very slippery.","The ball is skidding on this slippery surface."],"S":["The players are tramping through the mud in the middle of the pitch.","It is heavy going out there, and the ball is holding up in the mud."],"V":["It is very heavy after all that rain, and the ball is sticking in the mud.","The pitch is cutting up, and the players are struggling to keep their feet."],"E":["That half of the pitch is very muddy, and the ball is holding up.","A muddy morass in the middle, and good football is hard to come by."],"N":["A heavy pitch, and the ball is not running freely.","The surface is slippery, and the players are having trouble keeping their feet."]},"hostileAway":{"when":"we are away (live.f.home === false) and attendance ratio >= 0.6","F":["The home crowd are making plenty of noise, and {OPP} are responding to it."],"S":["Plenty of noise from the home crowd, and it is not easy for {US} out there."],"V":["The home crowd are right behind {OPP}, and {US} are having to battle."],"E":["A noisy home crowd, and {US} are getting very little sympathy out there."],"N":["The home fans are getting anxious, and they are letting {US} know it.","Plenty of noise from the home end, and {US} are up against it."]},"lateCrowdTension":{"when":"minute >= 80 and score difference <= 1; replaces a glued v608 tense tail","F":["The crowd are getting anxious now, as the minutes tick away."],"S":["It is getting tense now, and the crowd can feel it."],"V":["Nervous moments now, and the crowd are on edge.","The tension is growing as the game goes into its final minutes."],"E":["It is all very tense down by the benches now.","The crowd are getting anxious as the clock runs down."],"N":["The tension is enormous now, and every tackle brings a roar.","Nervy stuff now, and the crowd are on the edge of their seats."]}},"quietReplacement":{"_note":"Used to thin out throw-in and goal-kick filler: at most 2 throw-in lines and 2 goal-kick lines per match may stay as plain announcements; further ones are swapped for one of these, keeping the side.","F":["{A} are keeping the ball, and playing it about carefully.","A quiet spell, with the referee letting play run on.","The {A} half-backs are doing a lot of good work.","Play is rather scrappy, and the ball is spending a good deal of time in the air."],"S":["{A} are knocking it about without much purpose.","A quiet few minutes, and neither side is taking risks.","{A} are working hard in midfield.","The pace has dropped a little."],"V":["{A} are passing it around at the back.","A scrappy spell, with neither side able to keep the ball.","{A} are taking their time, and the crowd are getting restless.","Plenty of endeavour, but not much quality just now."],"E":["{A} are keeping it tight for the moment.","A scrappy spell in midfield, and the crowd are letting them know.","{A} are passing it about patiently.","Not much happening just now, and both sides are feeling their way."],"N":["{A} are keeping possession without doing much with it.","A quiet spell, and the crowd are getting a little restless.","{A} are knocking it around at the back.","Bit of a lull here."]},"keeperHoldAftermath":{"_note":"Replaces the repeated 'Oh, well held!' prefix on routine held saves. Keep 'Oh' only for a save that follows a shot on target from inside the box, and at most twice a match.","F":["{K} holds it safely, and the danger is over.","{K} gathers it comfortably."],"S":["{K} holds on safely.","{K} gathers it, and his defence can relax."],"V":["{K} holds on, and takes his time.","{K} gathers it safely."],"E":["{K} holds on, and rolls it out.","{K} gathers it safely, and takes his time."],"N":["{K} holds it safely.","{K} gathers it and looks upfield."]},"country":{"_note":"Light overlays on quiet and stakes beats only. Plain English broadcast style; avoid tourist words such as contropiede, contraataque, triangulación, open turf.","ITA":{"deepBlock":["{US} are defending deep, with the libero behind the markers, and {OPP} are finding no space.","{US} are happy to sit in and wait, as so many Italian sides do."],"counter":["{US} break quickly, and {OPP} are caught high up the pitch."],"hostileAway":["The home crowd are whistling every {US} touch."],"quiet":["{A} are keeping the ball and slowing the game down.","A patient spell, with {A} passing it across the back."]},"ESP":{"quiet":["{A} are passing it short and keeping the ball.","{A} are patient in possession, and looking for an opening."],"hostileAway":["The home crowd are whistling, and {US} are finding it hard going."],"counter":["{US} break quickly, and {OPP} are short of cover at the back."]},"SCO":{"quiet":["{A} are battling away in midfield.","A hard-fought spell, with nothing given away."],"derby":["An Old Firm or local derby atmosphere, and every ball is contested."],"hostileAway":["The home support are right behind {OPP}, and {US} are getting a hostile reception."]}}};
+
+  function h635(){
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < arguments.length; i++){
+      var s = String(arguments[i] == null ? '' : arguments[i]);
+      for (var j = 0; j < s.length; j++){ h ^= s.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; }
+    }
+    return h >>> 0;
+  }
+
+  function voice635(){
+    try { if (typeof eraVoiceKey === 'function') return String(eraVoiceKey()); } catch(e){}
+    return '1981';
+  }
+  function grp635(){
+    var v = voice635();
+    if (v === '1946' || v === '1950') return 'F';
+    if (v === '1959' || v === '1966') return 'S';
+    if (v === '1970' || v === '1975') return 'V';
+    if (v === '1992' || v === '1996') return 'N';
+    return 'E';
+  }
+  function cKey635(){
+    try { if (typeof rm608CountryKey === 'function') return rm608CountryKey(); } catch(e){}
+    return 'ENG';
+  }
+  function minOf635(item){
+    if (!item) return 0;
+    if (typeof item.min === 'number') return item.min;
+    var d = String(item.disp == null ? '' : item.disp);
+    if (/^90\+/.test(d)) return 90;
+    var m = d.match(/^(\d+)/);
+    return m ? +m[1] : (typeof live !== 'undefined' && live && typeof live.minute === 'number' ? live.minute : 0);
+  }
+  function penBusy635(item){
+    if (!item) return false;
+    var ev = item.ev || {};
+    if (/^pen/i.test(String(ev.type || '')) || /^pen/i.test(String(ev.cat || '')) || ev.cat === 'penaltySetup' || item.popLabel === 'PENALTY') return true;
+    if (/\bpenalt|spot-kick|from the spot|twelve yards/i.test(String(item.text || ''))) return true;
+    try { if (window.__rm630 && window.__rm630.penOpen) return true; } catch(e){}
+    return false;
+  }
+  function isPassLine635(item){
+    if (!item) return false;
+    var t = String(item.text || '');
+    return /\.\.\.$/.test(t) && (item.stage === 'build' || !!item.popLive);
+  }
+  function isSave635(item){
+    if (!item) return false;
+    var lab = String(item.popLabel || ''), t = String(item.text || '');
+    return /^(SAVE|BLOCKED|KEEPER)$/.test(lab) || /\bsaves?\b|\bsaved\b|\bparr|palms|smother|tips .* (over|round|behind)|keeps out/i.test(t);
+  }
+  function isMilestone635(item){
+    if (!item) return true;
+    var d = String(item.disp == null ? '' : item.disp), ev = item.ev || {}, ty = String(ev.type || item.type || '');
+    return /^(KO|HT|FT)$/i.test(d) || /^(ko|ht|ft|half|full|manOfMatch|attendance|stoppage|whistle|sub|inj|hobble|goOff)/i.test(ty);
+  }
+  function clean635(text){
+    var s = String(text || '');
+    /* double possessive fix: The Possibles's -> The Possibles' */
+    s = s.replace(/\b([A-Za-z]{2,}s)'s\b/g, "$1'");
+    /* remove leftover 'neat' */
+    s = s.replace(/\bA neat move\b/g, 'A good move')
+         .replace(/\ba neat move\b/g, 'a good move')
+         .replace(/\bA neat ball\b/g, 'A ball')
+         .replace(/\ba neat ball\b/g, 'a ball')
+         .replace(/\ba neat flick\b/g, 'a flick')
+         .replace(/\bvery neatly\b/g, 'well');
+    try { if (typeof eraVocabLine === 'function') s = eraVocabLine(s); } catch(e){}
+    return s;
+  }
+
+  var ST = {
+    live: null, matchNo: 0, tick: 0,
+    tacCount: 0, tacByKey: {},
+    stakesCount: 0, stakesLastMin: -20, stakesByKey: {},
+    throwsShown: 0, gkShown: 0, ohHoldCount: 0,
+    lastWas635: false,
+    used: {}, usedBeat: {}, usedTb: {}, usedPassVerb: {},
+    log: { tactical: [], stakes: [], v608Split: 0, throwsSwapped: 0, gkSwapped: 0, holdVaried: 0 }
+  };
+  window.__rm635 = ST;
+  window.__rm635ShownGoals = {};
+
+  function resetMatch635(){
+    var cur = (typeof live !== 'undefined' && live) ? live : null;
+    if (ST.live === cur && cur) return;
+    ST.live = cur;
+    ST.matchNo++;
+    ST.tick = 0;
+    ST.tacCount = 0; ST.tacByKey = {};
+    ST.stakesCount = 0; ST.stakesLastMin = -20; ST.stakesByKey = {};
+    ST.throwsShown = 0; ST.gkShown = 0; ST.ohHoldCount = 0;
+    ST.lastWas635 = false;
+    ST.used = {}; ST.usedBeat = {}; ST.usedTb = {}; ST.usedPassVerb = {};
+    ST.log = { tactical: [], stakes: [], v608Split: 0, throwsSwapped: 0, gkSwapped: 0, holdVaried: 0 };
+    window.__rm635ShownGoals = {};
+  }
+
+  function pickFresh635(pool, tag, min){
+    if (!pool || !pool.length) return null;
+    var seed = (typeof eraCap !== 'undefined' && eraCap && eraCap.seed) || 1;
+    var start = h635(seed, ST.matchNo, ST.tick, min, tag) % pool.length;
+    for (var i = 0; i < pool.length; i++){
+      var cand = pool[(start + i) % pool.length];
+      if (!ST.used[cand]){
+        ST.used[cand] = 1;
+        return cand;
+      }
+    }
+    return null;
+  }
+
+  function surname635(n){
+    if (!n) return '';
+    try { if (typeof rmxSurname === 'function') return rmxSurname(n); } catch(e){}
+    var parts = String(n).trim().split(/\s+/);
+    return parts[parts.length - 1] || String(n);
+  }
+  function usName635(){
+    try { if (typeof ourClubName === 'string' && ourClubName) return ourClubName; } catch(e){}
+    return 'United';
+  }
+  function oppName635(){
+    try { if (typeof live !== 'undefined' && live && live.f && live.f.opp) return live.f.opp; } catch(e){}
+    return 'the visitors';
+  }
+  function isFriendly635(){
+    try {
+      if (typeof live !== 'undefined' && live && live.f){
+        if (live.f.isFriendly || live.f.friendly || live.f.isTrial) return true;
+        var comp = String(live.f.comp || live.f.competition || live.f.label || '');
+        if (/friendly|trial|pre-season|possibles/i.test(comp)) return true;
+      }
+      if (/possibles|probables/i.test(oppName635())) return true;
+    } catch(e){}
+    return false;
+  }
+
+  function getActiveWrinkles635(){
+    try {
+      if (typeof rmWrActive === 'function'){
+        var w = rmWrActive();
+        if (Array.isArray(w)) return w;
+      }
+    } catch(e){}
+    try {
+      if (typeof tactics === 'object' && tactics && tactics.wrinkleSets && tactics.formation){
+        var s = tactics.wrinkleSets[tactics.formation];
+        if (Array.isArray(s)) return s;
+        if (s && typeof s === 'object') return Object.keys(s).filter(function(k){ return !!s[k]; });
+      }
+    } catch(e){}
+    return [];
+  }
+
+  function getPlayersByRole635(){
+    var out = { wg: null, cm: null, tm: null, rn: null, mk: null, mm: null };
+    try {
+      var xi = (typeof live !== 'undefined' && live && Array.isArray(live.ourXI)) ? live.ourXI : [];
+      var opp = (typeof live !== 'undefined' && live && Array.isArray(live.oppSquad)) ? live.oppSquad : [];
+      var fine = function(p){ return (typeof slotFine === 'function' && p && p.pos) ? slotFine(p.pos) : ''; };
+      var wgs = xi.filter(function(p){ return p && !p.off && (fine(p) === 'WG' || /winger|outside/i.test(String(p.pos || ''))); });
+      var cms = xi.filter(function(p){ return p && !p.off && (fine(p) === 'MF' || p.slot === 'HB') && fine(p) !== 'CB'; });
+      var fwds = xi.filter(function(p){ return p && !p.off && (fine(p) === 'ST' || fine(p) === 'FW' || p.slot === 'FWD'); });
+      if (wgs.length) out.wg = surname635(wgs[0].n);
+      else if (cms.length) out.wg = surname635(cms[0].n);
+      if (cms.length) out.cm = surname635(cms[0].n);
+      if (fwds.length){
+        out.tm = surname635(fwds[0].n);
+        out.rn = fwds.length > 1 ? surname635(fwds[1].n) : (cms.length ? surname635(cms[0].n) : null);
+      }
+      /* Man-marking plan */
+      var marked = (live && live.rmLT && live.rmLT.mark) ? live.rmLT.mark : null;
+      if (marked){
+        var oppM = opp.find(function(p){ return p && !p.off && (p.n === marked || surname635(p.n) === marked || p.id === marked); });
+        if (oppM) out.mm = surname635(oppM.n);
+        else if (typeof marked === 'string') out.mm = surname635(marked);
+        var mkObj = null;
+        try { if (typeof rm603ChosenMarker === 'function' && typeof rm581Report === 'function') mkObj = rm603ChosenMarker(rm581Report()); } catch(e){}
+        if (!mkObj){ try { if (typeof rm581Marker === 'function') mkObj = rm581Marker(); } catch(e){} }
+        if (mkObj && mkObj.n) out.mk = surname635(mkObj.n);
+        else if (typeof mkObj === 'string' && mkObj) out.mk = surname635(mkObj);
+        else {
+          var def = xi.find(function(p){ return p && !p.off && (fine(p) === 'CB' || fine(p) === 'FB' || p.slot === 'HB'); });
+          if (def) out.mk = surname635(def.n);
+        }
+      }
+    } catch(e){}
+    return out;
+  }
+
+  function fill635(tpl, vars){
+    if (!tpl) return null;
+    var s = tpl;
+    for (var k in vars){
+      if (!Object.prototype.hasOwnProperty.call(vars, k)) continue;
+      if (s.indexOf('{' + k + '}') >= 0){
+        if (!vars[k]) return null;
+        s = s.split('{' + k + '}').join(vars[k]);
+      }
+    }
+    if (/\{[A-Z]+\}/.test(s)) return null;
+    return clean635(s);
+  }
+
+  function pickTacticalLine635(min){
+    if (ST.tacCount >= 4 || ST.lastWas635) return null;
+    if (typeof tactics !== 'object' || !tactics) return null;
+    var g = grp635();
+    var wr = getActiveWrinkles635();
+    var pl = getPlayersByRole635();
+    var vars = { US: usName635(), OPP: oppName635(), WG: pl.wg, CM: pl.cm, TM: pl.tm, RN: pl.rn, MK: pl.mk, MM: pl.mm };
+    var active = [];
+    if (tactics.defStyle === 'sitting' || tactics.defStyle2 === 'sitting') active.push('deepBlock');
+    if (tactics.atkStyle === 'counters') active.push('counter');
+    if ((pl.mk && pl.mm) || tactics.defStyle === 'manmark' || tactics.defStyle2 === 'manmark'){
+      if (pl.mk && pl.mm) active.push('manMarkDuel');
+    }
+    if (wr.indexOf('lhigh') >= 0 || wr.indexOf('rhigh') >= 0) active.push('wingersHigh');
+    if (wr.indexOf('cmsit') >= 0 || wr.indexOf('twohold') >= 0 || wr.indexOf('base') >= 0) active.push('sittingCM');
+    if (wr.indexOf('target') >= 0 || tactics.atkStyle === 'longball' || (live && live.rmLT && live.rmLT.target)) active.push('targetRunner');
+    if (tactics.atkStyle === 'wingers' || tactics.style === 'wingplay') active.push('wingPlay');
+    if ((tactics.defStyle === 'pressing' || tactics.defStyle2 === 'pressing') && g !== 'F' && g !== 'S') active.push('pressing');
+
+    active = active.filter(function(k){ return (ST.tacByKey[k] || 0) < 2; });
+    if (!active.length) return null;
+    var seed = (typeof eraCap !== 'undefined' && eraCap && eraCap.seed) || 1;
+    var start = h635(seed, ST.matchNo, ST.tick, min, 'tacK') % active.length;
+    for (var i = 0; i < active.length; i++){
+      var k = active[(start + i) % active.length];
+      var bank = B635.tactical[k] && (B635.tactical[k][g] || B635.tactical[k].E);
+      if (!bank || !bank.length) continue;
+      for (var tries = 0; tries < bank.length; tries++){
+        var tpl = pickFresh635(bank, 'tac:' + k, min);
+        if (!tpl) break;
+        var line = fill635(tpl, vars);
+        if (line){
+          ST.tacCount++;
+          ST.tacByKey[k] = (ST.tacByKey[k] || 0) + 1;
+          ST.log.tactical.push({ min: min, key: k, text: line });
+          return line;
+        }
+      }
+    }
+    return null;
+  }
+
+  function pickStakesLine635(min, us, opp){
+    if (ST.stakesCount >= 2 || ST.lastWas635) return null;
+    if (min - ST.stakesLastMin < 15) return null;
+    if (isFriendly635()) return null;
+    var ctx = null;
+    try { if (typeof rm608MatchContext === 'function') ctx = rm608MatchContext(); } catch(e){}
+    if (!ctx) return null;
+    var g = grp635();
+    var diff = Math.abs((us || 0) - (opp || 0));
+    var cands = [];
+    if (ctx.derby && ((min >= 5 && min <= 25) || (min >= 70 && diff <= 1))) cands.push('derby');
+    if (ctx.cup && min <= 45) cands.push('cupTie');
+    if (ctx.giantKillSide && min >= 55 && ((ctx.giantKillSide === 'us' && us >= opp) || (ctx.giantKillSide === 'opp' && opp >= us))) cands.push('giantKillWatch');
+    if (ctx.relegationScrap && min >= 46) cands.push('relegation');
+    if (ctx.sixPointer && min >= 15) cands.push('promotionRunIn');
+    try {
+      var m = (typeof meta === 'function') ? meta() : null;
+      var ws = m ? (String(m.pitch || '') + ' ' + String(m.pitchText || '') + ' ' + String(m.weather || '')).toLowerCase() : '';
+      if (min <= 35 && /heavy|mud|wet|soft|sodden|slippery|snow|sleet|sticky|boggy|waterlog/.test(ws)) cands.push('wetMuddy');
+    } catch(e){}
+    if (live && live.f && live.f.home === false && (ctx.attRatio || 0) >= 0.6 && min >= 10) cands.push('hostileAway');
+    if (min >= 80 && diff <= 1) cands.push('lateCrowdTension');
+
+    cands = cands.filter(function(k){ return !ST.stakesByKey[k]; });
+    if (!cands.length) return null;
+    var k = cands[0];
+    var ck = cKey635();
+    var pool = (B635.stakes[k] && (B635.stakes[k][g] || B635.stakes[k].E)) || [];
+    if (ck !== 'ENG' && B635.country[ck] && B635.country[ck].stakes && B635.country[ck].stakes.length && (h635(ST.matchNo, min, 'ckS') % 3 === 0)){
+      pool = B635.country[ck].stakes;
+    }
+    var tpl = pickFresh635(pool, 'stk:' + k, min);
+    if (!tpl) return null;
+    var line = fill635(tpl, { US: usName635(), OPP: oppName635(), HOME: (live && live.f && live.f.home) ? usName635() : oppName635() });
+    if (!line) return null;
+    ST.stakesCount++;
+    ST.stakesLastMin = min;
+    ST.stakesByKey[k] = 1;
+    ST.log.stakes.push({ min: min, key: k, text: line });
+    return line;
+  }
+
+  function pickQuietLine635(min, item){
+    var g = grp635();
+    var ck = cKey635();
+    var pool = B635.quietReplacement[g] || B635.quietReplacement.E;
+    if (ck !== 'ENG' && B635.country[ck] && B635.country[ck].quiet && B635.country[ck].quiet.length && (h635(ST.matchNo, ST.tick, min, 'ckQ') % 4 === 0)){
+      pool = B635.country[ck].quiet;
+    }
+    var tpl = pickFresh635(pool, 'quiet:' + g, min);
+    if (!tpl) return null;
+    var atkSide = (item && item.ev && item.ev.side) || 'us';
+    var A = atkSide === 'us' ? usName635() : oppName635();
+    var O = atkSide === 'us' ? oppName635() : usName635();
+    return fill635(tpl, { A: A, O: O, US: usName635(), OPP: oppName635() });
+  }
+
+  function mkBeat635(src, text){
+    return {
+      rm635Beat: true, rm631Verdict: true, text: clean635(text),
+      popLabel: 'MATCH', stage: 'build', popLive: true,
+      disp: src.disp, min: src.min, us: src.us, opp: src.opp, seq: src.seq,
+      cls: '', ev: { type: 'rm635Beat' }, logIt: true
+    };
+  }
+
+  function canInsertAfter635(src, nx){
+    if (!src) return false;
+    if (src.stage === 'build' || !!src.popLive) return false;
+    if (src.disp === 'FT' || /^(full|half|manOfMatch)$/.test(String((src.ev || {}).type || ''))) return false;
+    if (penBusy635(src) || (nx && penBusy635(nx))) return false;
+    if (src.v633PreReb || (nx && nx.v633PreReb)) return false;
+    if (isSave635(src) || isPassLine635(src) || isMilestone635(src)) return false;
+    if (nx){
+      if (nx.aftermath || nx.rm635Beat || nx.rm631Verdict) return false;
+      var nLab = String(nx.popLabel || ''), nEv = nx.ev || {}, nTxt = String(nx.text || '');
+      if (nLab === 'GOAL' || nLab === 'BOOKED' || nLab === 'RED' || nEv.goal) return false;
+      if (/book|card|sent|off/i.test(String(nEv.type || '')) || /(booked|yellow card|cautioned|sent off|dismissed)/i.test(nTxt)) return false;
+      if (nx.seq != null && src.seq != null && nx.seq === src.seq) return false;
+    }
+    return true;
+  }
+
+
+  /* v635: ensure any build-up pass line names the actual next player on the ball in the same seq */
+  var PASSRE635 = /^(.+?) (knocks it down the line to|plays it down the line to|plays it out wide to|knocks it forward to|touches it inside to|pushes it through to|knocks it square to|plays it forward to|knocks it across to|plays it through to|knocks it inside to|slides it inside to|slides it square to|slips it through to|plays it inside to|plays it square to|plays it across to|rolls it inside to|rolls it square to|plays it short to|knocks it back to|lays it square to|plays it back to|plays it wide to|touches it on to|rolls it back to|lays it back to|knocks it on to|moves it on to|lays it off to|helps it on to|switches it to|threads it to|squares it to|slides it to|nudges it to|passes it to|plays it to|rolls it to|gives it to|slips it to|clips it to|sends it to|picks out|finds|feeds) (.+?)\.\.\.$/;
+  function v635PassContinuityQueue(){
+    if (window.__rm635Off) return;
+    if (typeof eraReveal === 'undefined' || !eraReveal || !Array.isArray(eraReveal.queue)) return;
+    var q = eraReveal.queue;
+    for (var i = 0; i < q.length - 1; i++){
+      var a = q[i], b = q[i + 1];
+      if (!a || !b || a.seq == null || a.seq !== b.seq) continue;
+      if (!a.text || !b.text) continue;
+      var ma = String(a.text).match(PASSRE635);
+      if (!ma || /^(Into|Out|Wide)/.test(ma[1])) continue;
+      var giver = ma[1], verb = ma[2], recv = ma[3];
+      var bt = String(b.text);
+      if (bt.indexOf(recv) >= 0) continue;
+      var mb = bt.match(/^([A-Z][A-Za-z'\-]{1,24}(?:\s+[A-Z][A-Za-z'\-]{1,24})?)\s+(?:is|has|takes|drives|shoots|strikes|fires|heads|meets|turns|cuts|runs|moves|steps|lines|gets|picks|plays|lays|knocks|slides|slips|rolls|passes|gives|feeds|sends|finds|looks|sees|tries|goes|lets|hits|cracks|unleashes|curls|rifles|hammers|smashes|blasts|volleys|sweeps|slots|drills|pounces|rises|climbs|attacks|arrives|waits|lurks|comes|shows|shapes|bears|races|sets|works)/);
+      if (mb && mb[1] && mb[1] !== giver && mb[1] !== recv && !/^(The|And|Now|Here|It|He|That|This|What|Still|Back|Down|Out|Wide|Into|Over|Through)$/.test(mb[1])){
+        a.text = giver + ' ' + verb + ' ' + mb[1] + '...';
+      }
+    }
+  }
+  try {
+    if (typeof v451ChainQueue === 'function'){
+      var oChain635 = v451ChainQueue;
+      v451ChainQueue = function(){
+        var r = oChain635.apply(this, arguments);
+        try { v635PassContinuityQueue(); } catch(e){}
+        return r;
+      };
+    }
+  } catch(e){}
+
+  try {
+    if (typeof rmPopShow === 'function'){
+      var oShow635 = rmPopShow;
+      var show635 = function(item, instant){
+        if (window.__rm635Off) return oShow635.apply(this, arguments);
+        resetMatch635();
+        ST.tick++;
+        var pendBt635 = '';
+
+        if (item && item.text && !item.rm635Beat){
+          var txt = String(item.text);
+          var min = minOf635(item);
+          var ev = item.ev || {};
+          var isBuild = item.stage === 'build' || !!item.popLive;
+          var isGoal = !isBuild && (!!ev.goal || String(item.popLabel || '') === 'GOAL');
+
+          /* Record shown goals so v632 'scored' lines never spoil a goal before it appears */
+          if (isGoal){
+            if (ev.P && ev.P.n) window.__rm635ShownGoals[ev.P.n] = 1;
+            try {
+              var allG = ((live && live.usGoals) || []).concat((live && live.oppGoals) || []);
+              allG.forEach(function(g){
+                if (g && g.n && (g.min != null ? +g.min : +g.minute) <= min) window.__rm635ShownGoals[g.n] = 1;
+              });
+            } catch(e){}
+          }
+
+          /* Quiet clutter trim: cap plain throw-ins at 2/match and goal-kicks at 2/match, swapping surplus for tactical / stakes / quietReplacement */
+          if (!penBusy635(item) && !item.v633PreReb && !isMilestone635(item) && !isBuild && !isGoal){
+            var isThrow = /^Throw-in to |goes out for a throw-in|takes a quick throw|wins a throw for|Long throw from/i.test(txt);
+            var isGK = /^Goal-kick to |takes the goal-kick|A goal-kick for |punts it downfield|kicks it long, and/i.test(txt);
+            if (isThrow){
+              ST.throwsShown++;
+              if (ST.throwsShown > 2){
+                var repT = pickTacticalLine635(min) || pickStakesLine635(min, item.us, item.opp) || pickQuietLine635(min, item);
+                if (repT){ item.text = repT; ST.log.throwsSwapped++; ST.lastWas635 = true; }
+              } else { ST.lastWas635 = false; }
+            } else if (isGK){
+              ST.gkShown++;
+              if (ST.gkShown > 2){
+                var repG = pickTacticalLine635(min) || pickStakesLine635(min, item.us, item.opp) || pickQuietLine635(min, item);
+                if (repG){ item.text = repG; ST.log.gkSwapped++; ST.lastWas635 = true; }
+              } else { ST.lastWas635 = false; }
+            } else if (item.aftermath && /^Oh, (?:well held|that's safely held)!/i.test(txt)){
+              /* Cap 'Oh' on held saves at 2/match and diversify with keeperHoldAftermath */
+              ST.ohHoldCount++;
+              if (ST.ohHoldCount > 2){
+                var khPool = B635.keeperHoldAftermath[grp635()] || B635.keeperHoldAftermath.E;
+                var khTpl = pickFresh635(khPool, 'kh', min);
+                if (khTpl){
+                  var kName = (txt.match(/!\s+([A-Z][A-Za-z' .-]{1,24}?)\s+(?:holds|gathers|clutches|keeps)/) || [])[1] || 'The keeper';
+                  var khLine = fill635(khTpl, { K: kName });
+                  if (khLine){ item.text = khLine; ST.log.holdVaried++; }
+                }
+              }
+              ST.lastWas635 = false;
+            } else {
+              ST.lastWas635 = false;
+            }
+          } else {
+            ST.lastWas635 = false;
+          }
+
+          /* Deduplicate repeated tbSet through-ball lines within a match (P550-2) */
+          var mTb635 = String(item.text || '').match(/^(.{2,40}?) plays it through for (.{2,40}?), behind the defence.$/);
+          if (mTb635){
+            if (ST.usedTb.tb1){
+              var tbAlt = pickFresh635([
+                '{1} slides a pass behind the defence for {2}.',
+                '{1} splits the back four to find {2}.',
+                '{1} releases {2} into space behind the defenders.',
+                '{2} races onto a through ball from {1}.',
+                '{1} threads a ball through the middle for {2}.'
+              ], 'tb', min);
+              if (tbAlt) item.text = tbAlt.split('{1}').join(mTb635[1]).split('{2}').join(mTb635[2]);
+            } else {
+              ST.usedTb.tb1 = 1;
+            }
+          }
+
+          /* Per-match pass-link verb dedupe (zero within-match repeats for P550-2, zero adverb padding for 993) */
+          var mPv635 = String(item.text || '').match(PASSRE635);
+          if (mPv635 && !/^(Into|Out|Wide)/.test(mPv635[1])){
+            var pvKey = mPv635[2].toLowerCase();
+            if (ST.usedPassVerb[pvKey]){
+              var PV_POOL = ['knocks it down the line to','plays it down the line to','plays it out wide to','knocks it forward to','touches it inside to','pushes it through to','knocks it square to','plays it forward to','knocks it across to','plays it through to','knocks it inside to','slides it inside to','slides it square to','slips it through to','plays it inside to','plays it square to','plays it across to','rolls it inside to','rolls it square to','plays it short to','knocks it back to','lays it square to','plays it back to','plays it wide to','touches it on to','rolls it back to','lays it back to','knocks it on to','moves it on to','lays it off to','helps it on to','switches it to','threads it to','squares it to','slides it to','nudges it to','passes it to','plays it to','rolls it to','gives it to','slips it to','clips it to','sends it to','picks out','finds','feeds'];
+              var pvStart = h635(ST.matchNo, ST.tick, min, mPv635[1]) % PV_POOL.length;
+              for (var pvi = 0; pvi < PV_POOL.length; pvi++){
+                var candV = PV_POOL[(pvStart + pvi) % PV_POOL.length];
+                if (!ST.usedPassVerb[candV]){
+                  ST.usedPassVerb[candV] = 1;
+                  item.text = mPv635[1] + ' ' + candV + ' ' + mPv635[3] + '...';
+                  break;
+                }
+              }
+            } else {
+              ST.usedPassVerb[pvKey] = 1;
+            }
+          }
+
+          /* Final display polish (double possessive, leftover 'neat', era vocab) */
+          item.text = clean635(item.text);
+
+          /* Capture stashed v608 tail to queue cleanly AFTER oShow635 (keeps pop-up & Full log 1:1) */
+          if (item.__rm635Beat){
+            pendBt635 = item.__rm635Beat;
+            item.__rm635Beat = '';
+          }
+        }
+
+        var r = oShow635.apply(this, arguments);
+
+        /* Queue split beat onto eraReveal.queue AFTER item is shown (never early-return from rmPopShow!) */
+        try {
+          if (pendBt635 && typeof eraReveal !== 'undefined' && eraReveal && Array.isArray(eraReveal.queue) && !(typeof RM_POP !== 'undefined' && RM_POP && RM_POP.lockFT)){
+            var nx635 = eraReveal.queue[0];
+            if (canInsertAfter635(item, nx635)){
+              var bKey = String(pendBt635).toLowerCase().replace(/[0-9]+/g, '#').replace(/[^a-z# ]+/g, '').replace(/s+/g, ' ').trim();
+              if (bKey && !ST.usedBeat[bKey]){
+                ST.usedBeat[bKey] = 1;
+                eraReveal.queue.unshift(mkBeat635(item, pendBt635));
+                ST.log.v608Split++;
+                ST.lastWas635 = true;
+              }
+            }
+          }
+        } catch(e){}
+        return r;
+      };
+      try { for (var k635 in oShow635) if (Object.prototype.hasOwnProperty.call(oShow635, k635)) show635[k635] = oShow635[k635]; } catch(e){}
+      rmPopShow = show635;
+    }
+  } catch(e){}
+  var PV_ALL635 = ['knocks it down the line to','plays it down the line to','plays it out wide to','knocks it forward to','touches it inside to','pushes it through to','knocks it square to','plays it forward to','knocks it across to','plays it through to','knocks it inside to','slides it inside to','slides it square to','slips it through to','plays it inside to','plays it square to','plays it across to','rolls it inside to','rolls it square to','plays it short to','knocks it back to','lays it square to','plays it back to','plays it wide to','touches it on to','rolls it back to','lays it back to','knocks it on to','moves it on to','lays it off to','helps it on to','switches it to','threads it to','squares it to','slides it to','nudges it to','passes it to','plays it to','rolls it to','gives it to','slips it to','clips it to','sends it to','picks out','finds','feeds'];
+
+  /* v635 P550-2: final within-match dedupe at the point the pop-up and Full commentary are written.
+     Later layers (v632 cross-match pass rewording) run inside the v635 wrapper and can turn a fresh
+     pass link back into a verb already heard in this match, and club short/full names can make two
+     state lines the same pattern. Runs on the final text, so pop-up and log stay identical. */
+  var FD635 = { live: null, verbs: {}, keys: {} };
+  function fdKey635(t){
+    var s = String(t == null ? '' : t);
+    try {
+      var names = [];
+      [live.ourXI, live.oppSquad, live.subPlayers, live.oppSubPlayers, live.mxStartUs, live.mxStartOpp, (typeof squad !== 'undefined' ? squad : [])].forEach(function(a){ (a || []).forEach(function(p){ if (p && p.n) names.push(p.n); }); });
+      names.push(ourClubName, live.f.opp);
+      try { names.push(RETRO_ERA_COMMENTARY.shortOf(ourClubName, live.f.opp), RETRO_ERA_COMMENTARY.shortOf(live.f.opp, ourClubName)); } catch(e){}
+      try { names.push(RETRO_ERA_COMMENTARY.shortOf(ourClubName), RETRO_ERA_COMMENTARY.shortOf(live.f.opp)); } catch(e){}
+      names.push(live.refName || '');
+      names.sort(function(a, b){ return String(b).length - String(a).length; }).forEach(function(n){
+        if (!n || n.length < 3) return;
+        s = s.split(n).join('#');
+        var sn = String(n).split(/\s+/).pop();
+        if (sn.length > 2) s = s.replace(new RegExp('(?<![\p{L}\p{M}])' + sn.replace(/[.*+?^${}()|[\]\\]/g, '\$&') + '(?![\p{L}\p{M}])', 'gu'), '#');
+      });
+    } catch(e){}
+    return s.replace(/\d[\d,]*/g, '9').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function rm635FinalDedupe(item){
+    try {
+      if (window.__rm635Off || !item || typeof item.text !== 'string' || !item.text) return;
+      if (typeof live === 'undefined' || !live) return;
+      if (FD635.live !== live){ FD635.live = live; FD635.verbs = {}; FD635.keys = {}; }
+      var t = item.text;
+      var m = t.match(PASSRE635);
+      if (m && !/^(Into|Out|Wide)/.test(m[1])){
+        var v = m[2].toLowerCase();
+        if (FD635.verbs[v]){
+          var pool = ['plays it to','gives it to','rolls it to','passes it to','slips it to','feeds','picks out','nudges it to','slides it to','sends it to','clips it to','threads it to','switches it to'];
+          var dir = (v.match(/\b(back|forward|wide|square|inside|across|through|down the line|on)\b/) || [])[1] || '';
+          if (dir){
+            var same = PV_ALL635.filter(function(x){ return new RegExp('\b' + dir + '\b').test(x); });
+            pool = same.concat(pool);
+          }
+          for (var i = 0; i < pool.length; i++){
+            var c = pool[i];
+            if (FD635.verbs[c]) continue;
+            var nt = m[1] + ' ' + c + ' ' + m[3] + '...';
+            if (FD635.keys[fdKey635(nt)]) continue;
+            item.text = nt; t = nt; v = c;
+            break;
+          }
+        }
+        FD635.verbs[v] = 1;
+      } else {
+        var k0 = fdKey635(t);
+        if (k0.length > 12 && FD635.keys[k0]){
+          var mc = t.match(/^(.{2,40}?) are chasing the game now\.$/);
+          if (mc){
+            var alts = [mc[1] + ' need a goal, and the pressure is building.', mc[1] + ' are pushing men forward in search of a goal.', 'The pressure is on ' + mc[1] + ' now.', mc[1] + ' are going for it now, looking for a way back.'];
+            for (var j = 0; j < alts.length; j++){
+              if (!FD635.keys[fdKey635(alts[j])]){ item.text = alts[j]; t = alts[j]; break; }
+            }
+          }
+        }
+      }
+      var kf = fdKey635(t);
+      if (kf.length > 12) FD635.keys[kf] = 1;
+    } catch(e){}
+  }
+  try { window.rm635FinalDedupe = rm635FinalDedupe; } catch(e){}
+
+})();
+/* end v635 */
 </script>
 </body></html>
