@@ -37292,6 +37292,11 @@ var V451H_GRADE = [[0, 'NATURAL'], [0.10, 'NEAR-NATURAL'], [0.25, 'NEXT DOOR'], 
 function v451GradeOf(c){ var g = V451H_GRADE[0][1]; V451H_GRADE.forEach(function(r){ if (c >= r[0] - 1e-9) g = r[1]; }); return g; }
 function v451PosCost(p, slotName, shape){
   if (!p || !slotName) return {cost: 0, raw: 0, grade: 'NATURAL'};
+  if (!shape && slotName !== 'GOALKEEPER' && typeof window !== 'undefined' && window.RM_CT && window.RM_CT.customFitCost){
+    var customAct = window.RM_CT.active();
+    var customCell = customAct ? window.RM_CT.cellForSlotName(customAct,slotName) : null;
+    if (customCell) return window.RM_CT.customFitCost(p,customCell);
+  }
   var lbl = v451SlotLabel(slotName, shape), P = v451PosPts(p), raw;
   if (lbl === 'GK') raw = P.gk ? 0 : 1.6;
   else {
@@ -84053,7 +84058,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v640'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v641'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -91525,7 +91530,7 @@ function rm582FbOrMid(p){
   if (/goalkeeper/.test(s)) return false;
   return /(left|right|full|wing) ?back/.test(s) || /midfield|wing half|left half|right half|half back/.test(s);
 }
-function rm582SwNat(p, slotName, shape){ if (rm582Off() || !p) return false; var l = null; try { l = v451SlotLabel(slotName, shape); } catch(e){} return l === 'SW' && rm582FbOrMid(p); }
+function rm582SwNat(p, slotName, shape){ if (rm582Off() || !p) return false; if (!shape && slotName !== 'GOALKEEPER' && typeof window !== 'undefined' && window.RM_CT && window.RM_CT.active() && window.RM_CT.cellForSlotName(window.RM_CT.active(),slotName)) return false; var l = null; try { l = v451SlotLabel(slotName, shape); } catch(e){} return l === 'SW' && rm582FbOrMid(p); }
 if (typeof v451PosCost === 'function'){ var o582PC = v451PosCost; v451PosCost = rm582Keep(function(p, slotName, shape){ if (rm582SwNat(p, slotName, shape)) return {cost: 0, raw: 0, grade: 'NATURAL', slotLbl: 'SW'}; return o582PC.apply(this, arguments); }, o582PC); }
 if (typeof isCrossLineSelection === 'function'){ var o582XL = isCrossLineSelection; isCrossLineSelection = rm582Keep(function(p, slotName){ if (rm582SwNat(p, slotName)) return false; return o582XL.apply(this, arguments); }, o582XL); }
 if (typeof scoreEraShirt === 'function'){ var o582SE = scoreEraShirt; scoreEraShirt = rm582Keep(function(p, slot, shape){ var r = o582SE.apply(this, arguments); try { if (rm582SwNat(p, slot, shape) && !(r >= 1.8)) r = 1.8; } catch(e){} return r; }, o582SE); }
@@ -114480,7 +114485,7 @@ try {
     return Math.max(0.65, 1 - 0.12 * noveltyOf(t, year).length);
   }
 
-  /* Deterministic 10-cell -> 10 outfield shirt index mapping (indices 1..10 of formationSlotLabels) */
+  /* Previous mapping, retained only to migrate saves from v638 to v640. */
   var SHIRT_PREF = [
     null, // 0: GK
     { line:1, side:1 },  // 1: RIGHT-BACK
@@ -114495,7 +114500,7 @@ try {
     { line:5, side:-1 }  // 10: OUTSIDE-LEFT
   ];
 
-  function cellShirtMap(t){
+  function legacyCellShirtMap(t){
     var cells = cellsOf(t);
     if (cells.length !== 10) return null;
     /* Deterministic sort of cells by band asc, ch asc */
@@ -114523,6 +114528,145 @@ try {
       used[pr.si] = 1; usedC[pr.ci] = 1;
       map[pr.si] = { cell: cells[pr.ci], cellIdx: pr.ci };
       cellToShirt[pr.ci] = pr.si;
+    }
+    return { byShirt: map, byCell: cellToShirt };
+  }
+
+  /* Traditional shirt numbers by football role and side. Index 0 is the goalkeeper. */
+  function shirtCost(c, shirt, cells){
+    var r = c.role, ch = Number(c.ch), b = Number(c.band);
+    var left = ch < 2, right = ch > 2;
+    var prefs;
+    var defs = cells.filter(function(x){ return x.band <= 1; });
+    var wideDefs = cells.filter(function(x){ return x.role === 'fullback' || x.role === 'wingback'; });
+    var hasRight = wideDefs.some(function(x){ return x.ch > 2; });
+    var hasLeft = wideDefs.some(function(x){ return x.ch < 2; });
+    var hasRightWide = cells.some(function(x){ return x.ch === 4 && (x.role === 'wide' || x.role === 'winger' || x.role === 'inside'); });
+    var hasLeftWide = cells.some(function(x){ return x.ch === 0 && (x.role === 'wide' || x.role === 'winger' || x.role === 'inside'); });
+
+    if (r === 'fullback' || r === 'wingback'){
+      if (right) prefs = [2,4,6,5,8,3,10,7,9,11];
+      else prefs = [3,6,4,5,8,2,10,11,9,7];
+      if (b > 1) prefs = right ? [2,7,4,6,8,5,10,3,9,11] : [3,11,6,4,8,5,10,2,9,7];
+    } else if (r === 'cb' || r === 'stopper' || r === 'sweeper' || r === 'libero'){
+      if (right) prefs = [6,5,4,2,8,3,10,9,7,11];
+      else if (left) prefs = [5,6,4,3,8,2,10,9,11,7];
+      else prefs = [5,6,4,8,2,3,10,9,7,11];
+      if (r === 'sweeper' || r === 'libero') prefs = [5,6,4,8,2,3,10,9,7,11];
+      if (defs.length === 2 && !hasRight && !hasLeft){
+        prefs = right ? [2,5,6,4,3,8,10,9,7,11] : left ? [3,6,5,4,2,8,10,9,11,7] : [5,6,2,3,4,8,10,9,7,11];
+      } else {
+        if (!hasRight && right) prefs.splice(3,0,2);
+        if (!hasLeft && left) prefs.splice(3,0,3);
+      }
+    } else if (r === 'sit'){
+      prefs = [4,6,8,5,10,2,3,7,11,9];
+    } else if (r === 'central' || r === 'box'){
+      if (right) prefs = [8,4,6,10,7,5,11,2,9,3];
+      else if (left) prefs = [8,4,6,10,11,5,7,3,9,2];
+      else prefs = [8,4,6,10,5,7,11,2,3,9];
+      if (r === 'box') prefs = [8,4,10,6,right ? 7 : left ? 11 : 5,5,7,11,9,2,3];
+    } else if (r === 'playmaker'){
+      prefs = [10,8,4,6,7,11,9,5,2,3];
+    } else if (r === 'wide' || r === 'winger' || r === 'inside'){
+      if (right) prefs = [7,8,10,4,6,9,2,5,11,3];
+      else prefs = [11,10,8,6,4,9,3,5,7,2];
+    } else if (r === 'target' || r === 'poacher'){
+      prefs = r === 'target' ? [9,10,8,7,11,4,6,5,2,3] : [9,10,8,11,7,4,6,5,3,2];
+    } else if (r === 'deep'){
+      prefs = [10,9,8,7,11,4,6,5,2,3];
+    } else prefs = [8,4,6,10,5,7,11,9,2,3];
+
+    prefs = prefs.filter(function(x, i){ return prefs.indexOf(x) === i; });
+    var rank = prefs.indexOf(shirt);
+    var cost = rank < 0 ? 100 : [0,6,12,20,30,40,50,65,80,100,110][rank];
+
+    /* Keep the traditional full-back and wide shirts for their own sides. */
+    if ((shirt === 2 && right && (r === 'fullback' || r === 'wingback')) ||
+        (shirt === 3 && left && (r === 'fullback' || r === 'wingback'))) cost -= 30;
+    if (shirt === 7 && hasRightWide && !(right && ['wide','winger','inside'].indexOf(r) >= 0)) cost += 35;
+    if (shirt === 11 && hasLeftWide && !(left && ['wide','winger','inside'].indexOf(r) >= 0)) cost += 35;
+    if ((r === 'cb' || r === 'stopper' || r === 'sweeper' || r === 'libero') && (shirt === 7 || shirt === 11 || shirt === 9)) cost += 100;
+    if ((r === 'fullback' || r === 'wingback') && ((right && shirt === 11) || (left && shirt === 7) || (b <= 1 && (shirt === 7 || shirt === 11)))) cost += 100;
+    if (r === 'poacher'){
+      var targets = cells.some(function(x){ return x.role === 'target'; });
+      if (targets && shirt === 10) cost -= 7;
+    }
+    /* With five defensive players, give the whole back line the defensive shirts. */
+    var defensiveCount = defs.length + cells.filter(function(x){ return x.band > 1 && x.role === 'wingback'; }).length;
+    var centralDef = ['cb','stopper','sweeper','libero'].indexOf(r) >= 0;
+    if (defensiveCount >= 5 && centralDef && shirt === 4) cost = 8;
+    if (defensiveCount >= 5 && centralDef && shirt === 8) cost += 30;
+
+    /* A narrow formation gives the spare wide shirts to midfielders before strikers. */
+    if (['target','poacher','deep'].indexOf(r) >= 0 && (shirt === 7 || shirt === 11)) cost += 18;
+    if (['central','box','sit'].indexOf(r) >= 0 && ((shirt === 7 && !hasRightWide && ch >= 2) || (shirt === 11 && !hasLeftWide && ch <= 2))) cost -= 12;
+    if (r === 'playmaker' && shirt === 10) cost -= 10;
+    if (r === 'central' && defs.length === 2 && !hasRight && !hasLeft){
+      if (shirt === 4) cost = right ? 0 : left ? 8 : cost;
+      if (shirt === 6) cost = left ? 0 : right ? 8 : cost;
+    }
+    if ((r === 'target' || r === 'poacher') && shirt === 9) cost -= 12;
+    if ((r === 'target' || r === 'poacher') && shirt === 8) cost += 15;
+    if (r === 'deep' && shirt === 9 && cells.some(function(x){ return x.role === 'target' || x.role === 'poacher'; })) cost += 20;
+    if (r === 'poacher' && shirt === 10 && !cells.some(function(x){ return x.role === 'deep'; })) cost -= 5;
+    if (r === 'playmaker' && shirt === 8 && cells.filter(function(x){ return x.role === 'target' || x.role === 'poacher'; }).length >= 2) cost -= 8;
+    if (r === 'wingback' && ((right && shirt === 2) || (left && shirt === 3))) cost -= 20;
+    return cost;
+  }
+
+  var _shirtCacheKey = '', _shirtCache = null;
+  function cellShirtMap(t){
+    var cells = cellsOf(t);
+    if (cells.length !== 10) return null;
+    var key = cells.map(function(c){ return c.band + ':' + c.ch + ':' + c.role; }).join('|');
+    if (key !== _shirtCacheKey || !_shirtCache){
+      var order = cells.map(function(c, idx){ return idx; }).sort(function(a, b){
+        return (cells[a].band - cells[b].band) || (cells[a].ch - cells[b].ch) || (a - b);
+      });
+      var costs = order.map(function(ci){
+        var row = [];
+        for (var s = 2; s <= 11; s++) row.push(shirtCost(cells[ci], s, cells));
+        return row;
+      });
+      /* Hungarian minimum-cost assignment, deterministic for a given shape. */
+      var n = 10, u = [], v = [], p = [], way = [];
+      for (var z = 0; z <= n; z++){ u.push(0); v.push(0); p.push(0); way.push(0); }
+      for (var i = 1; i <= n; i++){
+        p[0] = i;
+        var j0 = 0, minv = [], used = [];
+        for (var j = 0; j <= n; j++){ minv.push(Infinity); used.push(false); }
+        do {
+          used[j0] = true;
+          var i0 = p[j0], delta = Infinity, j1 = 0;
+          for (var k = 1; k <= n; k++){
+            if (!used[k]){
+              var cur = costs[i0 - 1][k - 1] - u[i0] - v[k];
+              if (cur < minv[k]){ minv[k] = cur; way[k] = j0; }
+              if (minv[k] < delta){ delta = minv[k]; j1 = k; }
+            }
+          }
+          for (var q = 0; q <= n; q++){
+            if (used[q]){ u[p[q]] += delta; v[q] -= delta; }
+            else minv[q] -= delta;
+          }
+          j0 = j1;
+        } while (p[j0] !== 0);
+        do {
+          var j2 = way[j0];
+          p[j0] = p[j2];
+          j0 = j2;
+        } while (j0 !== 0);
+      }
+      _shirtCache = [];
+      for (var a = 1; a <= n; a++) _shirtCache[a] = order[p[a] - 1];
+      _shirtCacheKey = key;
+    }
+    var map = {}, cellToShirt = {};
+    for (var si = 1; si <= 10; si++){
+      var idx = _shirtCache[si];
+      map[si] = { cell: cells[idx], cellIdx: idx };
+      cellToShirt[idx] = si;
     }
     return { byShirt: map, byCell: cellToShirt };
   }
@@ -114559,14 +114703,139 @@ try {
     return 'ST';
   }
 
+  /* Custom tactics: fit by the player's listed position(s), independent of shirt number.
+     Era presets continue to use their existing positional calculation. */
+  var FIT_COLS = ['sw','cb','fb','fbOpp','wb','wbOpp','sit','cm','am','wide','wideOpp','wing','wingOpp','inside','insideOpp','st','deep'];
+  var FIT_TABLE = {
+    GK: 'X X X X X X X X X X X X X X X X X',
+    CB: 'N N G G G O G O O O O X X X X X X',
+    SW: 'N N G G G O G O O O O X X X X X X',
+    DF: 'N N N N N N G O O O O X X X X X X',
+    FB: 'G G N G N G G O O G O O O O O X X',
+    WB: 'O G N G N G G G O N G G O G O X X',
+    DM: 'G G G O G O N N G G O O O O O X O',
+    CM: 'O O O O G O N N N G G G O G O O G',
+    AM: 'X O X X O O G N N G G G O N G G N',
+    WM: 'O O G O G O G G G N G N G N G O G',
+    WH: 'G O G O N G N N G N G G O G O O G',
+    HB: 'G G G G N G N N G N G G O G O O G',
+    WG: 'X X O X O X O G G N G N G N G G G',
+    IF: 'X O X X O X G N N G G G O N G G N',
+    ST: 'X X X X X X X O G O O G O G O N N',
+    FW: 'X X X X X X X O G G O G G G G N N',
+    SS: 'X X X X X X X O N G O G O N G N N'
+  };
+
+  function fitCategory(k){
+    var side = /\bleft\b/.test(k) ? -1 : /\bright\b/.test(k) ? 1 : 0;
+    var abbr = {
+      gk:['GK',0], keeper:['GK',0], cb:['CB',0], cd:['CB',0], sw:['SW',0], df:['DF',0], d:['DF',0],
+      fb:['FB',0], lb:['FB',-1], rb:['FB',1], wb:['WB',0], lwb:['WB',-1], rwb:['WB',1],
+      dm:['DM',0], cdm:['DM',0], mf:['CM',0], m:['CM',0], cm:['CM',0], am:['AM',0], cam:['AM',0],
+      lm:['WM',-1], rm:['WM',1], lw:['WG',-1], rw:['WG',1],
+      fw:['FW',0], f:['FW',0], fwd:['FW',0], st:['ST',0], cf:['ST',0], ss:['SS',0]
+    };
+    if (abbr[k]) return abbr[k];
+    if (/goalkeeper|goal keeper/.test(k)) return ['GK',0];
+    if (/wing ?back/.test(k)) return ['WB',side];
+    if (/sweeper|libero/.test(k)) return ['SW',0];
+    if (/(centre|center|central) (back|half|defender)|stopper/.test(k)) return ['CB',0];
+    if (/full ?back|(left|right) back/.test(k)) return ['FB',side];
+    if (/^defender/.test(k)) return ['DF',0];
+    if (/defensive mid|holding mid|sitting mid/.test(k)) return ['DM',0];
+    if (/attacking mid|playmaker/.test(k)) return ['AM',0];
+    if (/(left|right|wing) half/.test(k)) return ['WH',side];
+    if (/half back/.test(k)) return ['HB',0];
+    if (/(left|right|wide) mid/.test(k)) return ['WM',side];
+    if (/mid/.test(k)) return ['CM',0];
+    if (/inside left|inside right/.test(k)) return ['IF',side];
+    if (/inside/.test(k)) return ['IF',0];
+    if (/wing|outside/.test(k)) return ['WG',side];
+    if (/second striker|deep lying|false 9|false nine/.test(k)) return ['SS',0];
+    if (/striker|(centre|center) forward|target man|poacher/.test(k)) return ['ST',0];
+    if (/forward|attacker/.test(k)) return ['FW',0];
+    return null;
+  }
+
+  var _fitParseCache = Object.create(null), _fitParseCount = 0;
+  function parseFitCategories(pos){
+    var key = String(pos || '');
+    if (_fitParseCache[key]) return _fitParseCache[key];
+    var cats = [];
+    key.toLowerCase().split('/').forEach(function(part){
+      var k = part.replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
+      if (!k) return;
+      var cat = fitCategory(k);
+      if (cat) cats.push(cat);
+    });
+    if (_fitParseCount > 500){ _fitParseCache = Object.create(null); _fitParseCount = 0; }
+    _fitParseCache[key] = cats; _fitParseCount++;
+    return cats;
+  }
+
+  function customFitRaw(p, c){
+    if (!p || !c) return null;
+    if (p.slot === 'GK') return 1.3;
+    var cats = parseFitCategories(p.pos);
+    if (!cats.length){
+      cats = [];
+      var fallback = {FB:'FB',HB:'HB',FWD:'FW'};
+      if (fallback[p.slot]) cats.push([fallback[p.slot],0]);
+      else return 0;
+    }
+    var r = c.role, side = c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0;
+    var best = 9;
+    cats.forEach(function(cat){
+      var type = cat[0], ps = cat[1];
+      if (type === 'GK'){ best = Math.min(best,1.3); return; }
+      var opp = !!(ps && side && ps !== side);
+      var col;
+      if (r === 'sweeper' || r === 'libero') col = 'sw';
+      else if (r === 'cb' || r === 'stopper') col = 'cb';
+      else if (r === 'fullback') col = opp ? 'fbOpp' : 'fb';
+      else if (r === 'wingback') col = opp ? 'wbOpp' : 'wb';
+      else if (r === 'sit') col = 'sit';
+      else if (r === 'central' || r === 'box') col = 'cm';
+      else if (r === 'playmaker') col = 'am';
+      else if (r === 'wide') col = opp ? 'wideOpp' : 'wide';
+      else if (r === 'winger') col = opp ? 'wingOpp' : 'wing';
+      else if (r === 'inside') col = opp ? 'insideOpp' : 'inside';
+      else if (r === 'deep') col = 'deep';
+      else col = 'st';
+      var ch = FIT_TABLE[type].split(' ')[FIT_COLS.indexOf(col)];
+      var cost = ch === 'N' ? 0 : ch === 'G' ? 0.2 : ch === 'O' ? 0.6 : 1;
+      if (r === 'sit' && type !== 'GK' && ['AM','WM','IF','WG'].indexOf(type) >= 0){
+        if (val(p,'tackling') >= 15) cost = Math.min(cost, type === 'WG' ? 0.2 : 0);
+        else if (type !== 'WG') cost = Math.min(cost,0.2);
+      }
+      if (type === 'WG' && (r === 'central' || r === 'box' || r === 'sit') &&
+          (val(p,'tackling') >= 14 || val(p,'passing') >= 14)) cost = Math.min(cost,0.2);
+      best = Math.min(best,cost);
+    });
+    return best;
+  }
+
+  function customFitCost(p, c){
+    var raw = customFitRaw(p,c);
+    if (raw == null) return null;
+    var cost = raw;
+    if (raw > 0 && raw < 1.3){
+      var attrs = ROLE_ATTRS[c.role] || ['passing','stamina'];
+      var avg = (val(p,attrs[0]) + val(p,attrs[1])) / 2;
+      var f = clamp((avg - 2) / 18,0,1);
+      cost = raw * clamp(1.15 - 0.3 * f,0.85,1.15);
+    }
+    return {cost:Math.round(cost * 1000) / 1000, raw:raw, grade:typeof v451GradeOf === 'function' ? v451GradeOf(raw) : '', slotLbl:cellV451Label(c)};
+  }
+
   /* Fit factor for a player in a custom cell: 0.75 (poor) to 1.0 (natural) */
   function playerCellFit(p, c){
     if (!p || !c) return 0.85;
     if (isGK(p)) return 0.75;
-    var line = cellLine(c);
+    var raw = customFitRaw(p,c);
     var attrs = ROLE_ATTRS[c.role] || ['passing','stamina'];
     var avgAttr = (val(p, attrs[0]) + val(p, attrs[1])) / 2;
-    var lineBonus = (p.slot === line) ? 0.14 : (Math.abs((p.slot==='FB'?0:p.slot==='HB'?1:2) - (line==='FB'?0:line==='HB'?1:2)) === 1 ? 0.05 : 0);
+    var lineBonus = raw <= 0.001 ? 0.14 : raw <= 0.25 ? 0.09 : raw <= 0.6 ? 0.02 : 0;
     return clamp(0.75 + lineBonus + clamp((avgAttr - 6) / 14, 0, 1) * 0.11, 0.75, 1.0);
   }
 
@@ -115027,7 +115296,33 @@ try {
       surpriseLeft: isUpdate ? old.surpriseLeft : null
     };
     ST.slots[replaceIdx] = slot;
-    if (ST.activeId === slot.id) mirrorStyles(slot);
+    if (ST.activeId === slot.id){
+      var beforeMap = old ? cellShirtMap(old) : null;
+      var afterMap = cellShirtMap(slot);
+      if (beforeMap && afterMap && !(typeof live !== 'undefined' && live && !live.finished)){
+        var sameShape = beforeMap && Object.keys(beforeMap.byCell).every(function(k){ return beforeMap.byCell[k] === afterMap.byCell[k]; });
+        if (!sameShape){
+          var sqSave = curSquad(), usedSave = {}, nextSave = [], complete = true;
+          nextSave.push(typeof lineupSlots !== 'undefined' && lineupSlots && lineupSlots[0] ? Object.assign({},lineupSlots[0]) : null);
+          if (!nextSave[0]) complete = false;
+          else usedSave[String(nextSave[0].playerId)] = 1;
+          for (var siSave = 1; siSave <= 10; siSave++){
+            var cSave = afterMap.byShirt[siSave].cell;
+            var pSave = sqSave.filter(function(p){ return p && cSave.playerId != null && String(p.id) === String(cSave.playerId) && !isGK(p); })[0];
+            if (!pSave || usedSave[String(pSave.id)]){ complete = false; break; }
+            usedSave[String(pSave.id)] = 1;
+            nextSave.push({slot:formationSlotLabels[siSave],playerId:pSave.id});
+          }
+          if (complete){
+            lineupSlots = nextSave;
+            if (typeof lineup !== 'undefined') lineup = nextSave.map(function(x){ return x.playerId; });
+          } else {
+            remapLineup(beforeMap,afterMap);
+          }
+        }
+      }
+      mirrorStyles(slot);
+    }
     var saved = triggerAutosave();
     return { ok:true, slot:slot, index:replaceIdx, saved:saved };
   }
@@ -115315,10 +115610,33 @@ try {
     return null;
   }
 
+  function remapLineup(oldMap, newMap){
+    if (!oldMap || !newMap || typeof lineupSlots === 'undefined' || !Array.isArray(lineupSlots) || lineupSlots.length !== 11) return false;
+    var old = lineupSlots.slice(), changed = false;
+    var next = old.map(function(x){ return x ? Object.assign({},x) : x; });
+    for (var ci = 0; ci < 10; ci++){
+      var a = oldMap.byCell[ci], b = newMap.byCell[ci];
+      if (a == null || b == null) return false;
+      if (old[a]){
+        next[b] = Object.assign({},old[a],{slot:formationSlotLabels[b]});
+        if (a !== b) changed = true;
+      } else next[b] = old[a];
+    }
+    if (changed){
+      lineupSlots = next;
+      if (typeof lineup !== 'undefined' && Array.isArray(lineup) && lineup.length === 11){
+        lineup = next.map(function(x){ return x ? x.playerId : null; });
+      }
+    }
+    return changed;
+  }
+
   /* Save / Load (spec 4) */
   function exportState(){
     if (!ST.slots.length) return null;
-    return clone(ST);
+    var exported = clone(ST);
+    exported.shirtNumbers = 2;
+    return exported;
   }
 
   function importState(raw){
@@ -115340,6 +115658,25 @@ try {
         var act = findSlot(raw.activeId);
         if (act && validateTactic(act, false).ok){
           ST.activeId = act.id;
+          if (raw.shirtNumbers !== 2){
+            var legacyMap = legacyCellShirtMap(act), newMap = cellShirtMap(act);
+            remapLineup(legacyMap,newMap);
+            if (typeof lineupSlots !== 'undefined' && Array.isArray(lineupSlots) && lineupSlots.length === 11 &&
+                typeof lineup !== 'undefined' && Array.isArray(lineup) && lineup.length === 11 && newMap){
+              var sq = curSquad(), seen = {}, valid = true;
+              for (var mi = 1; mi <= 10; mi++){
+                var entry = lineupSlots[mi];
+                if (!entry || !sq.some(function(p){ return p && String(p.id) === String(entry.playerId); }) || seen[String(entry.playerId)]){ valid = false; break; }
+                seen[String(entry.playerId)] = 1;
+              }
+              if (valid){
+                for (var ci = 0; ci < 10; ci++){
+                  var cell = newMap.byShirt[newMap.byCell[ci]].cell;
+                  cell.playerId = lineupSlots[newMap.byCell[ci]].playerId;
+                }
+              }
+            }
+          }
           mirrorStyles(act);
         } else {
           ST.activeId = null;
@@ -115373,6 +115710,7 @@ try {
     cellV451Label: cellV451Label,
     roleLabel: function(r){ return ROLE_LABEL[r] || r; },
     playerCellFit: playerCellFit,
+    customFitCost: customFitCost,
     mirrorStyles: mirrorStyles,
     activate: activate,
     deactivate: deactivate,
@@ -117835,7 +118173,10 @@ try {
     if (i === 0) key = isGK(p) ? 'natural' : 'out';
     else if (isGK(p)) key = 'out';
     else {
-      var cost = safe(function(){ return v451PosCost(p, formationSlotLabels[i]); }, null);
+      var cost = safe(function(){
+        if (c && window.RM_CT && window.RM_CT.customFitCost) return window.RM_CT.customFitCost(p,c);
+        return v451PosCost(p, formationSlotLabels[i]);
+      }, null);
       if (cost){
         if (cost.raw <= 0.001) key = 'natural';
         else if (cost.raw <= 0.25) key = 'good';
