@@ -2401,6 +2401,327 @@ body.theme-ninety #v-tactics #rm-ctd-open,body.theme-ninety #v-lineup #rm-ctd-li
  #rm-ctd-modal .ctd-head .ctd-btn{flex:none}
 }
 </style>
+
+<style id="rm-tactics-studio-css">
+/* RetroMatch Tactics Studio (Redesigned #v-tactics) */
+#v-tactics{position:relative}
+#v-tactics > h1,
+#v-tactics > .rm-ctd-entry,
+#v-tactics > p.sub,
+#v-tactics > .grid2:not(#tactics-extras-grid):not(.rm-ts-below-grid),
+#v-tactics > #tactics-clash-box,
+#v-tactics > #tactics-note{display:none!important}
+
+#rm-ts-shell{
+  --ts-accent:#c9003c;
+  --ts-accent-soft:#fbe7ee;
+  --ts-ink:#111633;
+  --ts-cream:#faf6e9;
+  --ts-card:#fffdf6;
+  --ts-border:#cfc8b5;
+  --ts-gold:#ffe200;
+  --ts-green:#1f7a3e;
+  background:var(--ts-cream);
+  color:var(--ts-ink);
+  border:3px solid var(--ts-ink);
+  box-shadow:6px 6px 0 rgba(17,22,51,.35);
+  font:400 13px/1.3 Barlow,Arial,sans-serif;
+  text-transform:none;
+  letter-spacing:normal;
+  margin-bottom:16px;
+}
+#rm-ts-shell[data-era="early"]{--ts-accent:#1f527f;--ts-accent-soft:#e8f1f9}
+#rm-ts-shell[data-era="middle"]{--ts-accent:#1b365d;--ts-accent-soft:#e7edf5}
+#rm-ts-shell[data-era="modern"]{--ts-accent:#006e68;--ts-accent-soft:#e3f3f2}
+#rm-ts-shell *,#rm-ts-shell *::before,#rm-ts-shell *::after{box-sizing:border-box}
+#rm-ts-shell [hidden]{display:none!important}
+#rm-ts-shell p{margin:0;padding:0;font:inherit;color:inherit;text-transform:none;letter-spacing:normal;max-width:none}
+#rm-ts-shell button{font-family:"Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer;text-shadow:none;border-radius:0;margin:0;line-height:1.1;letter-spacing:.3px;min-width:0}
+#rm-ts-shell button:disabled{opacity:.45;cursor:default}
+
+/* Header */
+#rm-ts-shell .ts-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:9px 14px;background:var(--ts-accent);color:#fff;border-bottom:4px solid var(--ts-gold);
+}
+#rm-ts-shell .ts-head-left{display:flex;align-items:baseline;gap:10px;min-width:0}
+#rm-ts-shell .ts-kicker{font:700 11px/1 "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--ts-gold)}
+#rm-ts-shell .ts-title{font:800 italic 28px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin:0;color:#fff;text-shadow:2px 2px 0 var(--ts-ink)}
+#rm-ts-shell .ts-head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#rm-ts-shell .ts-active-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 10px;
+  background:var(--ts-ink);color:#fff;border:2px solid var(--ts-gold);
+  font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.5px;text-transform:uppercase;
+}
+#rm-ts-shell .ts-active-dot{width:8px;height:8px;border-radius:50%;background:#39e079;flex:none}
+#rm-ts-shell .ts-active-pill[data-kind="custom"] .ts-active-dot{background:var(--ts-gold)}
+#rm-ts-shell .ts-guide-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;
+  background:#fff!important;color:var(--ts-ink)!important;border:2px solid var(--ts-ink)!important;
+  box-shadow:2px 2px 0 var(--ts-ink)!important;font:700 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;
+}
+#rm-ts-shell .ts-guide-btn:hover{background:var(--ts-gold)!important}
+
+/* Unmistakable Mode Switch */
+#rm-ts-shell .ts-modes{
+  display:grid;grid-template-columns:1fr 1fr;border-bottom:3px solid var(--ts-ink);background:#ece5d2;
+}
+#rm-ts-shell .ts-mode-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  padding:10px 14px;background:#ece5d2!important;color:#39405c!important;
+  border:0!important;border-right:2px solid var(--ts-ink)!important;box-shadow:none!important;
+  transition:background .12s;
+}
+#rm-ts-shell .ts-mode-btn:last-child{border-right:0!important}
+#rm-ts-shell .ts-mode-btn:hover{background:#f5efe0!important}
+#rm-ts-shell .ts-mode-btn.on{
+  background:var(--ts-cream)!important;color:var(--ts-ink)!important;
+  box-shadow:inset 0 -4px 0 var(--ts-accent)!important;
+}
+#rm-ts-shell .ts-mode-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+#rm-ts-shell .ts-mode-title{font:800 18px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+#rm-ts-shell .ts-mode-sub{font:500 12px/1.2 Barlow,Arial,sans-serif;color:#545b73}
+#rm-ts-shell .ts-mode-badge{
+  flex:none;padding:3px 7px;font:700 11px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.6px;
+  border:1.5px solid var(--ts-ink);background:#fff;color:var(--ts-ink);
+}
+#rm-ts-shell .ts-mode-btn.on .ts-mode-badge{background:var(--ts-accent);color:#fff;border-color:var(--ts-ink)}
+
+/* Workspace 2-column layout */
+#rm-ts-shell .ts-body{
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:12px;padding:12px;align-items:start;
+}
+#rm-ts-shell .ts-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* Panel Box */
+#rm-ts-shell .ts-panel{
+  background:var(--ts-card);border:2px solid var(--ts-ink);padding:9px 10px;
+}
+#rm-ts-shell .ts-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:6px;margin-bottom:7px;border-bottom:2px solid var(--ts-ink);
+}
+#rm-ts-shell .ts-panel-head h3{
+  margin:0;font:800 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--ts-ink);
+}
+#rm-ts-shell .ts-panel-head small{font:600 12px/1 Barlow,Arial,sans-serif;color:#545b73}
+
+/* Era Preset Chips Strip */
+#rm-ts-shell .ts-preset-strip{display:flex;flex-wrap:wrap;gap:6px}
+#rm-ts-shell .ts-preset-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;
+  background:#fff!important;color:var(--ts-ink)!important;border:2px solid var(--ts-ink)!important;
+  box-shadow:2px 2px 0 rgba(17,22,51,.25)!important;font:700 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;
+}
+#rm-ts-shell .ts-preset-chip:hover{background:var(--ts-accent-soft)!important}
+#rm-ts-shell .ts-preset-chip.on{
+  background:var(--ts-ink)!important;color:#fff!important;border-color:var(--ts-ink)!important;
+}
+#rm-ts-shell .ts-preset-chip .ts-chip-tag{
+  padding:1px 5px;background:var(--ts-gold);color:var(--ts-ink);font:800 10px/1.1 "Barlow Condensed",sans-serif;
+}
+
+/* Custom Toolbar */
+#rm-ts-shell .ts-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#rm-ts-shell .ts-select{
+  flex:1 1 170px;min-width:0;padding:5px 7px;background:#fff;color:var(--ts-ink);
+  border:2px solid var(--ts-ink);font:600 12px/1.2 Barlow,Arial,sans-serif;
+}
+#rm-ts-shell .ts-btn{
+  padding:5px 9px;background:#fff!important;color:var(--ts-ink)!important;
+  border:2px solid var(--ts-ink)!important;box-shadow:2px 2px 0 rgba(17,22,51,.25)!important;
+  font:700 13px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;
+}
+#rm-ts-shell .ts-btn:hover:not(:disabled){background:var(--ts-gold)!important}
+#rm-ts-shell .ts-btn.primary{background:var(--ts-accent)!important;color:#fff!important}
+#rm-ts-shell .ts-btn.primary:hover:not(:disabled){background:#a80032!important;color:#fff!important}
+#rm-ts-shell .ts-btn.good{background:#18733b!important;color:#fff!important}
+#rm-ts-shell .ts-btn.good:hover:not(:disabled){background:#125a2e!important;color:#fff!important}
+#rm-ts-shell .ts-btn.danger{color:#a80028!important;border-color:#a80028!important}
+#rm-ts-shell .ts-btn.small{padding:4px 7px;font-size:12px}
+
+/* Pitch Grid (matching Tactics Designer look) */
+#rm-ts-shell .ts-pitch-wrap{position:relative}
+#rm-ts-shell .ts-pitch{
+  position:relative;width:100%;aspect-ratio:5/4.15;min-height:305px;max-height:400px;
+  background:repeating-linear-gradient(180deg,#257c3e 0 16.666%,#207037 16.666% 33.333%);
+  border:2px solid var(--ts-ink);overflow:hidden;
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(6,1fr);
+}
+#rm-ts-shell .ts-pitch svg.ts-lines,
+#rm-ts-shell .ts-pitch svg.ts-arrows{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;
+}
+#rm-ts-shell .ts-pitch svg.ts-arrows{z-index:2}
+#rm-ts-shell .ts-cell{
+  position:relative;z-index:3;border:1px dashed rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;padding:2px;min-width:0;min-height:0;
+}
+#rm-ts-shell .ts-pitch[data-edit="1"] .ts-cell:not(.ts-disabled):hover{background:rgba(255,226,0,.18);cursor:pointer}
+#rm-ts-shell .ts-cell.ts-disabled{background:rgba(17,22,51,.18);cursor:default}
+#rm-ts-shell .ts-cell.ts-drop{background:rgba(255,226,0,.35)!important;outline:2px solid var(--ts-gold)}
+#rm-ts-shell .ts-token{
+  width:94%;max-width:106px;padding:3px 4px;background:rgba(17,22,51,.92)!important;color:#fff!important;
+  border:2px solid #fff!important;box-shadow:0 2px 4px rgba(0,0,0,.35)!important;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;z-index:4;
+}
+#rm-ts-shell .ts-token.sel{background:var(--ts-gold)!important;color:var(--ts-ink)!important;border-color:var(--ts-ink)!important}
+#rm-ts-shell .ts-token-name{font:700 12px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rm-ts-shell .ts-token-role{font:600 10px/1 Barlow,Arial,sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rm-ts-shell .ts-fit-dot{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;border:1px solid rgba(0,0,0,.5)}
+#rm-ts-shell .ts-fit-good{background:#34d375}
+#rm-ts-shell .ts-fit-fair{background:#f5c542}
+#rm-ts-shell .ts-fit-poor{background:#f04444}
+#rm-ts-shell .ts-gk-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 8px;background:#163d23;color:#e9f7ed;border:2px solid var(--ts-ink);border-top:0;
+  font:600 12px/1.15 Barlow,Arial,sans-serif;
+}
+#rm-ts-shell .ts-gk-bar b{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.4px;color:var(--ts-gold)}
+#rm-ts-shell .ts-tray{
+  display:flex;flex-wrap:wrap;gap:5px;padding:6px 8px;background:#f0ead8;border:2px solid var(--ts-ink);border-top:0;
+}
+#rm-ts-shell .ts-tray-label{font:700 11px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#545b73;align-self:center;margin-right:4px}
+#rm-ts-shell .ts-pitch-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px;
+  font:500 12px/1.25 Barlow,Arial,sans-serif;color:#39405c;
+}
+
+/* Saved Slots Grid */
+#rm-ts-shell .ts-slot-list{display:flex;flex-direction:column;gap:5px}
+#rm-ts-shell .ts-slot-row{
+  display:flex;align-items:center;gap:6px;padding:5px 7px;
+  background:#fff;border:1.5px solid var(--ts-border);
+}
+#rm-ts-shell .ts-slot-row.sel{border-color:var(--ts-ink);background:#fff9db}
+#rm-ts-shell .ts-slot-row.act{border-color:#18733b;border-width:2px;background:#eefaf2}
+#rm-ts-shell .ts-slot-load{
+  flex:1;min-width:0;display:flex;align-items:center;gap:7px;text-align:left;
+  background:transparent!important;color:var(--ts-ink)!important;border:0!important;box-shadow:none!important;padding:2px 0!important;
+  font:500 12px/1.2 Barlow,Arial,sans-serif!important;
+}
+#rm-ts-shell .ts-slot-num{
+  width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--ts-ink);color:#fff;font:700 11px/1 "Barlow Condensed",sans-serif;
+}
+#rm-ts-shell .ts-slot-name{font:700 14px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rm-ts-shell .ts-slot-meta{font:500 11px/1.1 Barlow,Arial,sans-serif;color:#545b73;white-space:nowrap;margin-left:auto}
+#rm-ts-shell .ts-slot-badge{
+  padding:3px 7px;background:#18733b;color:#fff;font:700 11px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;flex:none;
+}
+#rm-ts-shell .ts-slot-empty{
+  flex:1;text-align:left;padding:3px 0!important;background:transparent!important;color:#6c738a!important;
+  border:0!important;box-shadow:none!important;font:italic 12px/1.2 Barlow,Arial,sans-serif!important;
+}
+#rm-ts-shell .ts-slot-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+/* Save Bar */
+#rm-ts-shell .ts-savebar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;
+  background:#efe8d4;border:2px solid var(--ts-ink);
+}
+#rm-ts-shell .ts-savebar input{
+  flex:1 1 150px;min-width:120px;padding:6px 8px;background:#fff;color:var(--ts-ink);
+  border:2px solid var(--ts-ink);font:600 13px/1.2 Barlow,Arial,sans-serif;
+}
+#rm-ts-shell .ts-status{width:100%;font:600 12px/1.25 Barlow,Arial,sans-serif;color:#2e3550}
+#rm-ts-shell .ts-status.err{color:#b00020}
+
+/* Role & Instructions Controls */
+#rm-ts-shell .ts-role-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#rm-ts-shell .ts-role-grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+#rm-ts-shell .ts-pill{
+  padding:4px 8px;background:#fff!important;color:var(--ts-ink)!important;
+  border:1.5px solid var(--ts-ink)!important;box-shadow:none!important;
+  font:700 12px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;
+}
+#rm-ts-shell .ts-pill.on{background:var(--ts-ink)!important;color:#fff!important}
+#rm-ts-shell .ts-role-desc{font:500 12px/1.3 Barlow,Arial,sans-serif;color:#39405c}
+#rm-ts-shell .ts-ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+#rm-ts-shell .ts-ins-row{display:flex;flex-direction:column;gap:3px;min-width:0}
+#rm-ts-shell .ts-ins-label{font:700 11px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#545b73}
+#rm-ts-shell .ts-ins-pills{display:flex;flex-wrap:wrap;gap:3px}
+#rm-ts-shell .ts-ins-pills .ts-pill{padding:3px 6px;font-size:11.5px}
+
+/* Era Preset Controls */
+#rm-ts-shell .ts-era-desc{font:500 12.5px/1.35 Barlow,Arial,sans-serif;color:#2b3148;margin-bottom:8px}
+#rm-ts-shell .ts-clash-warn{
+  margin-top:7px;padding:6px 8px;background:#fff0f0;border:1.5px solid #b00020;color:#7a0016;font:600 12px/1.3 Barlow,Arial,sans-serif;
+}
+
+/* Assessment & VS. TACTICS OF THE DAY */
+#rm-ts-shell .ts-assess-meta{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;
+}
+#rm-ts-shell .ts-stat-chip{
+  padding:3px 7px;background:#f2ecda;border:1.5px solid var(--ts-ink);
+  font:700 12px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;
+}
+#rm-ts-shell .ts-era-note{
+  padding:6px 8px;margin-bottom:8px;background:#eef5fc;border-left:4px solid #1f527f;
+  font:500 12px/1.3 Barlow,Arial,sans-serif;color:#1b2c44;
+}
+#rm-ts-shell .ts-era-note.futuristic{background:#fff8db;border-left-color:#c98a00;color:#4a3500}
+#rm-ts-shell .ts-matchups-title{
+  font:800 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--ts-ink);margin:0 0 6px;display:flex;align-items:center;justify-content:space-between;
+}
+#rm-ts-shell .ts-matchups{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+#rm-ts-shell .ts-mu-row{
+  padding:6px 8px;background:#fff;border:1.5px solid var(--ts-border);
+  display:flex;flex-direction:column;gap:3px;
+}
+#rm-ts-shell .ts-mu-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#rm-ts-shell .ts-mu-opp{font:800 14px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ts-ink)}
+#rm-ts-shell .ts-verdict{
+  padding:2px 7px;font:800 11px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;border:1.5px solid var(--ts-ink);flex:none;
+}
+#rm-ts-shell .ts-v-strong{background:#18733b;color:#fff}
+#rm-ts-shell .ts-v-slight{background:#1f5f99;color:#fff}
+#rm-ts-shell .ts-v-even{background:#f2d16b;color:var(--ts-ink)}
+#rm-ts-shell .ts-v-vuln{background:#c9003c;color:#fff}
+#rm-ts-shell .ts-mu-why{font:500 12px/1.28 Barlow,Arial,sans-serif;color:#39405c}
+#rm-ts-shell .ts-sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#rm-ts-shell .ts-sv-box{padding:5px 7px;background:#f7f2e3;border:1px solid var(--ts-border);font:500 11.5px/1.3 Barlow,Arial,sans-serif}
+#rm-ts-shell .ts-sv-box b{display:block;font:800 12px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-bottom:2px}
+#rm-ts-shell .ts-sv-box.good b{color:#156934}
+#rm-ts-shell .ts-sv-box.warn b{color:#a80028}
+
+/* Ghost drag token */
+.ts-ghost{
+  position:fixed;pointer-events:none;z-index:999999;transform:translate(-50%,-50%);
+  opacity:.92;padding:3px 6px;background:#ffe200;color:#111633;border:2px solid #111633;
+  font:700 12px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;text-align:center;
+}
+
+/* Inline rename bar */
+#rm-ts-shell .ts-inline-confirm{
+  margin-top:6px;padding:7px 8px;background:#fff8db;border:2px solid var(--ts-ink);
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 12px/1.25 Barlow,Arial,sans-serif;
+}
+#rm-ts-shell .ts-inline-confirm input{
+  flex:1 1 130px;padding:4px 6px;border:2px solid var(--ts-ink);font:600 12px Barlow,Arial,sans-serif;
+}
+
+/* Responsive Phone 390x844 */
+@media (max-width: 860px){
+  #rm-ts-shell .ts-modes{grid-template-columns:1fr}
+  #rm-ts-shell .ts-mode-btn{border-right:0!important;border-bottom:2px solid var(--ts-ink)!important}
+  #rm-ts-shell .ts-mode-btn:last-child{border-bottom:0!important}
+  #rm-ts-shell .ts-body{grid-template-columns:1fr;padding:8px;gap:10px}
+  #rm-ts-shell .ts-head{padding:8px 10px}
+  #rm-ts-shell .ts-title{font-size:24px}
+  #rm-ts-shell .ts-pitch{min-height:270px;max-height:340px}
+  #rm-ts-shell .ts-ins-grid{grid-template-columns:1fr}
+  #rm-ts-shell .ts-sv-grid{grid-template-columns:1fr}
+  #rm-ts-shell .ts-cell{padding:1px}
+  #rm-ts-shell .ts-token{width:98%;padding:2px 2px;border-width:1.5px!important}
+  #rm-ts-shell .ts-fit-dot{width:5px;height:5px;top:2px;right:2px}
+  #rm-ts-shell .ts-token-name{font-size:10px;letter-spacing:0}
+  #rm-ts-shell .ts-token-role{font-size:8.5px}
+}
+
+</style>
 </head><body class="rm-startup">
 <title>RetroMatch</title>
 <style>
@@ -83564,7 +83885,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v638'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v639'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -115877,7 +116198,7 @@ try {
   e.stopImmediatePropagation();
  };
  document.addEventListener('click',function(e){
-  var t=e.target&&e.target.closest?e.target.closest('[data-ctd-open],[data-ctd-load]'):null;
+  var pr=e.target&&e.target.closest?e.target.closest('[data-ctd-preset]'):null;if(pr){e.preventDefault();e.stopPropagation();if(window.RM_CT)window.RM_CT.deactivate(false);renderEntryList();if(window.RM_TS)window.RM_TS.render();return;}var t=e.target&&e.target.closest?e.target.closest('[data-ctd-open],[data-ctd-load]'):null;
   if(!t)return;
   e.preventDefault();e.stopPropagation();
   open(t,t.hasAttribute('data-ctd-load')?Number(t.getAttribute('data-ctd-load')):null);
@@ -115888,6 +116209,1392 @@ try {
   renderEntryList();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initEntries);else initEntries();
+})();
+
+
+/* RetroMatch Tactics Studio: Redesigned #v-tactics around the Tactics Designer structure */
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+  function clone(x){ return x == null ? x : JSON.parse(JSON.stringify(x)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safe(fn, d){ try { var v = fn(); return v == null ? d : v; } catch(e){ return d; } }
+  function yr(){ return safe(function(){ return eraTacticsYear(); }, 1986); }
+  function eraKey(y){ return y < 1966 ? 'early' : y < 1981 ? 'middle' : y < 1992 ? 'eighties' : 'modern'; }
+  function seasonLabel(y){ return y + '-' + String(y + 1).slice(-2); }
+  function players(){ return safe(function(){ return Array.isArray(squad) ? squad : []; }, []).filter(Boolean); }
+  function isGK(p){ return !!p && (p.slot === 'GK' || /goalkeeper/i.test(p.pos || '')); }
+  function findPlayer(id){
+    if (id == null) return null;
+    return players().filter(function(p){ return String(p.id) === String(id); })[0] || null;
+  }
+  function surname(p){
+    if (!p) return 'Unassigned';
+    var parts = String(p.n || p.name || '').trim().split(/\s+/);
+    return parts[parts.length - 1] || 'Player';
+  }
+  function val(p, a){ return p ? safe(function(){ return v427Val(p, a); }, 10) : 10; }
+
+  var BANDS = ['Sweeper','Defence','Def. midfield','Midfield','Att. midfield','Forward'];
+  var CHANNELS = ['Left','Left-centre','Centre','Right-centre','Right'];
+  var R = {
+    sweeper:['Sweeper',['tackling','heading'],'def',0,0,'Covers space behind the defence. Disables the offside trap.'],
+    libero:['Libero',['passing','pace'],'def',0,-1,'Starts attacks from deep; leaves space if caught forward.'],
+    cb:['Centre-back',['tackling','heading'],'def',0,0,'Balanced central cover. Holds the defensive line.'],
+    stopper:['Stopper',['tackling','pace'],'def',0,-0.55,'Steps out to challenge a danger man, especially with man-marking.'],
+    fullback:['Full-back',['tackling','stamina'],'def',0,-0.25,'Protects the flank; provides less attacking width.'],
+    wingback:['Wing-back',['pace','stamina'],'def',0.25,-1.35,'Adds width and crosses; leaves space behind and runs hard.'],
+    sit:['Sitting CM',['tackling','passing'],'mid',0,0,'Shields the defence; makes fewer forward runs.'],
+    central:['Central CM',['passing','stamina'],'mid',0,-0.55,'Links defence and attack with simple passing options.'],
+    box:['Box-to-box CM',['stamina','passing'],'mid',0.15,-1.15,'Supports both ends of the pitch; a tiring role.'],
+    playmaker:['Playmaker',['passing','shooting'],'mid',0,-0.45,'Creates through balls; can be marked out by holding midfielders.'],
+    wide:['Wide midfielder',['stamina','tackling'],'mid',0,0.65,'Tracks back to help defend; makes fewer high attacks.'],
+    winger:['High winger',['pace','passing'],'att',0.3,-1.1,'Stays wide and delivers crosses; leaves the flank exposed.'],
+    inside:['Inside forward',['passing','shooting'],'att',-0.85,-0.85,'Cuts inside to threaten centrally; provides less width.'],
+    target:['Target man',['heading','strength'],'att',0,0.35,'Holds up the ball and offers an aerial outlet.'],
+    poacher:['Poacher',['shooting','pace'],'att',0.35,-0.8,'Finishes chances in the box; does little defensive work.'],
+    deep:['Deep-lying forward',['passing','shooting'],'att',0,0.9,'Drops deep to create; leaves fewer players in the box.']
+  };
+  var WIDE = ['fullback','wingback','wide','winger','inside'];
+  var TABLE = [
+    ['sweeper','libero'],
+    ['cb','stopper','fullback','wingback'],
+    ['sit','box','wide','wingback'],
+    ['central','box','sit','playmaker','wide','wingback'],
+    ['playmaker','deep','winger','inside','wide'],
+    ['target','poacher','deep','winger','inside']
+  ];
+  function allowed(b, c){
+    if (b < 0 || b > 5 || c < 0 || c > 4) return [];
+    var outer = (c === 0 || c === 4);
+    if (b === 0 && outer) return [];
+    return TABLE[b].filter(function(r){ return outer ? WIDE.indexOf(r) >= 0 : WIDE.indexOf(r) < 0; });
+  }
+  function defaultRole(b, c){ return allowed(b, c)[0] || null; }
+
+  var CONTROLS = [
+    ['approach','Approach',[['defensive','Defensive'],['balanced','Balanced'],['attacking','Attacking']]],
+    ['line','Defensive line',[['deep','Deep'],['standard','Standard'],['high','High'],['trap','High + trap']]],
+    ['press','Pressing',[['low','Low'],['standard','Standard'],['high','High']]],
+    ['marking','Marking',[['man','Man-marking'],['zonal','Zonal']]],
+    ['width','Width',[['narrow','Narrow'],['balanced','Balanced'],['wide','Wide']]],
+    ['passing','Passing',[['short','Short'],['mixed','Mixed'],['direct','Direct'],['counter','Counter']]],
+    ['tempo','Tempo',[['slow','Slow'],['normal','Normal'],['fast','Fast']]],
+    ['setPieces','Set pieces',[['balanced','Balanced'],['aerial','Aerial corners'],['short','Short corners'],['free','Direct free kicks'],['protect','Guard counters']]]
+  ];
+  function defIns(){
+    return { approach:'balanced', line:'standard', press:'standard', marking:'man', width:'balanced', passing:'mixed', tempo:'normal', setPieces:'balanced' };
+  }
+
+  var BACK4 = [[1,0,'fullback'],[1,1,'cb'],[1,3,'cb'],[1,4,'fullback']];
+  var BACK3 = [[1,0,'fullback'],[1,2,'cb'],[1,4,'fullback']];
+  var TWO = [[5,1,'target'],[5,3,'poacher']];
+  var THREE = [[5,0,'winger'],[5,2,'target'],[5,4,'winger']];
+  var PRESET_SHAPES = {
+    '235':['2-3-5 Pyramid',1946,[[1,1,'cb'],[1,3,'cb'],[3,1,'central'],[3,2,'sit'],[3,3,'central'],[5,0,'winger'],[5,1,'deep'],[5,2,'target'],[5,3,'poacher'],[5,4,'winger']]],
+    wm:['WM (3-2-2-3)',1946,BACK3.concat([[3,1,'central'],[3,3,'central'],[4,1,'deep'],[4,3,'playmaker']],THREE)],
+    hungary1953:['Revie Plan',1954,BACK3.concat([[3,1,'central'],[3,3,'central'],[4,1,'playmaker'],[4,2,'deep'],[5,0,'winger'],[5,3,'poacher'],[5,4,'winger']])],
+    brazil424:['4-2-4',1958,BACK4.concat([[3,1,'sit'],[3,3,'central'],[5,0,'winger'],[5,1,'target'],[5,3,'poacher'],[5,4,'winger']])],
+    catenaccio:['Sweeper / Catenaccio',1962,[[0,2,'libero']].concat(BACK4,[[3,1,'central'],[3,2,'sit'],[3,3,'box']],TWO)],
+    winglesswonders:['4-4-2',1966,BACK4.concat([[3,0,'wide'],[3,1,'sit'],[3,3,'box'],[3,4,'wide']],TWO)],
+    '433':['4-3-3',1966,BACK4.concat([[2,2,'sit'],[3,1,'central'],[3,3,'box']],THREE)],
+    '442sweeper':['4-4-2 Sweeper',1981,[[0,2,'sweeper'],[1,0,'fullback'],[1,2,'cb'],[1,4,'fullback'],[3,0,'wide'],[3,1,'central'],[3,3,'box'],[3,4,'wide']].concat(TWO)],
+    '433sweeper':['4-3-3 Sweeper',1981,[[0,2,'sweeper'],[1,0,'fullback'],[1,2,'cb'],[1,4,'fullback'],[3,1,'central'],[3,2,'sit'],[3,3,'box']].concat(THREE)],
+    '1432':['1-4-3-2 Sweeper',1981,[[0,2,'sweeper']].concat(BACK4,[[3,1,'central'],[3,2,'sit'],[3,3,'box']],TWO)],
+    '352':['3-5-2',1986,[[1,1,'cb'],[1,2,'stopper'],[1,3,'cb'],[3,0,'wingback'],[3,1,'central'],[2,2,'sit'],[3,3,'box'],[3,4,'wingback']].concat(TWO)],
+    '352sweeper':['3-5-2 Sweeper',1986,[[0,2,'sweeper'],[1,1,'stopper'],[1,3,'stopper'],[3,0,'wingback'],[3,1,'central'],[2,2,'sit'],[3,3,'box'],[3,4,'wingback']].concat(TWO)],
+    '442diamond':['4-4-2 Diamond',1990,BACK4.concat([[2,2,'sit'],[3,1,'central'],[3,3,'box'],[4,2,'playmaker']],TWO)],
+    '4141':['4-1-4-1',1995,BACK4.concat([[2,2,'sit'],[4,0,'wide'],[4,1,'playmaker'],[4,3,'deep'],[4,4,'wide'],[5,2,'target']])],
+    '4231':['4-2-3-1',1998,BACK4.concat([[2,1,'sit'],[2,3,'sit'],[4,0,'winger'],[4,2,'playmaker'],[4,4,'inside'],[5,2,'target']])]
+  };
+  var ALIAS = { sacchi442:'winglesswonders', danubian:'wm', metodo:'235', lamaquina:'brazil424', totalfootball:'433' };
+  function presetKey(k){ return PRESET_SHAPES[k] ? k : (ALIAS[k] || 'winglesswonders'); }
+
+  function lineupPlayers(){
+    var out = [];
+    safe(function(){ return lineupSlots; }, []).forEach(function(l){
+      var p = l && findPlayer(l.playerId);
+      if (p && out.indexOf(p) < 0) out.push(p);
+    });
+    if (!out.length){
+      safe(function(){ return lineup; }, []).forEach(function(id){
+        var p = findPlayer(id && typeof id === 'object' ? id.id : id);
+        if (p && out.indexOf(p) < 0) out.push(p);
+      });
+    }
+    return out;
+  }
+  function keeper(){
+    var k = lineupPlayers().filter(isGK)[0];
+    if (k) return k;
+    return players().filter(isGK).slice().sort(function(a, b){ return val(b, 'handling') - val(a, 'handling'); })[0] || null;
+  }
+  function fitScore(p, t){
+    if (!p || !t || !R[t.role]) return 0;
+    var r = R[t.role], a = r[1], s = (val(p, a[0]) + val(p, a[1])) / 2;
+    var group = p.slot === 'FB' ? 'def' : p.slot === 'HB' ? 'mid' : p.slot === 'FWD' ? 'att' : '';
+    var want = t.band == null ? r[2] : t.band <= 1 ? 'def' : t.band <= 3 ? 'mid' : 'att';
+    if (t.role === 'wingback') want = t.band === 1 ? 'def' : 'mid';
+    if (group && group !== want){
+      if ((group === 'def' && want === 'att') || (group === 'att' && want === 'def')) s -= 5;
+      else s -= 2;
+    }
+    return s;
+  }
+  function fitBadge(p, t){
+    if (!p) return { key:'none', label:'Unassigned' };
+    var s = fitScore(p, t);
+    return s >= 11 ? { key:'good', label:'Good fit' } : s >= 8 ? { key:'fair', label:'Fair fit' } : { key:'poor', label:'Poor fit' };
+  }
+  function assignBest(tokens){
+    var outfield = players().filter(function(p){ return !isGK(p); });
+    var xi = lineupPlayers().filter(function(p){ return !isGK(p); });
+    var pool = xi.length >= 10 ? xi.slice() : outfield.slice();
+    tokens.forEach(function(t){ t.playerId = null; });
+    var remaining = tokens.map(function(_, i){ return i; });
+    while (remaining.length && pool.length){
+      var best = null;
+      remaining.forEach(function(i){
+        pool.forEach(function(p, j){
+          var s = fitScore(p, tokens[i]) + (xi.indexOf(p) >= 0 ? 1 : 0) + (p.ca || 50) / 1000;
+          if (p.injuredWeeks > 0 || p.suspendedMatches > 0) s -= 4;
+          if (!best || s > best.s) best = { i:i, j:j, s:s };
+        });
+      });
+      if (!best) break;
+      tokens[best.i].playerId = pool[best.j].id;
+      pool.splice(best.j, 1);
+      remaining.splice(remaining.indexOf(best.i), 1);
+    }
+  }
+
+  function shapeOfTokens(tokens){
+    var n = [0,0,0,0,0,0];
+    tokens.forEach(function(t){ if (t && t.band != null && t.band >= 0 && t.band <= 5) n[t.band]++; });
+    var def = n[0] + n[1], mid = n[2] + n[3], am = n[4], fw = n[5], out = [def];
+    if (mid && am) out.push(mid, am);
+    else if (mid || am) out.push(mid + am);
+    if (fw) out.push(fw);
+    return out.filter(Boolean).join('-') || 'Unplaced';
+  }
+  function famLabel(f){ return f < 35 ? 'New' : f < 70 ? 'Learning' : f < 90 ? 'Familiar' : 'Settled'; }
+
+  /* Build a synthetic tactic object for the active Era Preset so RM_CT.compile can evaluate it */
+  function presetAsTactic(formKey){
+    var pk = presetKey(formKey || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders'));
+    var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
+    var cells = p[2].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
+    assignBest(cells);
+    var ins = defIns();
+    var app = safe(function(){ return tactics && tactics.approach; }, 'balanced');
+    if (['defensive','balanced','attacking'].indexOf(app) >= 0) ins.approach = app;
+    var ds = safe(function(){ return tactics && tactics.defStyle; }, '');
+    var as = safe(function(){ return tactics && tactics.atkStyle; }, '');
+    var st = safe(function(){ return tactics && tactics.style; }, '');
+    if (ds === 'offsidetrap' || st === 'offsidetrap') ins.line = 'trap';
+    else if (ds === 'sitting') ins.line = 'deep';
+    else if (ds === 'pressing' || st === 'pressing') ins.press = 'high';
+    if (ds === 'zonal' || st === 'zonal') ins.marking = 'zonal';
+    if (as === 'longball' || st === 'longball') ins.passing = 'direct';
+    else if (as === 'counter') ins.passing = 'counter';
+    else if (as === 'passmove') ins.passing = 'short';
+    return {
+      id: 'preset:' + pk,
+      name: p[0],
+      source: pk,
+      cells: cells,
+      instructions: ins,
+      familiarity: 100
+    };
+  }
+
+  /* Engine-grounded VS. TACTICS OF THE DAY assessment */
+  function verdictObj(score){
+    if (score >= 1.65) return { cls:'ts-v-strong', label:'Strong Edge' };
+    if (score >= 0.55) return { cls:'ts-v-slight', label:'Slight Edge' };
+    if (score > -0.65) return { cls:'ts-v-even', label:'Even' };
+    return { cls:'ts-v-vuln', label:'Vulnerable' };
+  }
+
+  function evaluateVsTacticsOfDay(tacticObj, comp, year, isPreset){
+    var cells = (comp && comp.cells) ? comp.cells : (tacticObj.cells || []);
+    var w = (comp && comp.weights) ? comp.weights : { back:4, mid:3.5, width:2.5, box:2 };
+    var cnt = (comp && comp.counts) ? comp.counts : { def:4, sweep:0, wb:0, boxCm:0, sit:0 };
+    var roles = (comp && comp.roles) ? comp.roles : {};
+    var ins = (comp && comp.instructions) ? comp.instructions : defIns();
+    var exec = (comp && comp.exec && typeof comp.exec.overall === 'number') ? comp.exec.overall : 1;
+    var nov = (comp && Array.isArray(comp.novelty)) ? comp.novelty : [];
+
+    var centralMid = 0, wideAtt = 0, amCount = 0, fwCount = 0, dmCount = 0;
+    cells.forEach(function(c){
+      if ((c.band === 2 || c.band === 3 || c.band === 4) && c.ch >= 1 && c.ch <= 3) centralMid++;
+      if ((c.band === 4 || c.band === 5) && (c.ch === 0 || c.ch === 4)) wideAtt++;
+      if (c.band === 4) amCount++;
+      if (c.band === 5) fwCount++;
+      if (c.band === 2) dmCount++;
+    });
+
+    /* Slight execution modifier when a futuristic setup is still raw */
+    var execAdj = (!isPreset && exec < 0.85) ? -((0.85 - exec) * 1.4) : 0;
+    var surpriseBonus = (!isPreset && nov.length > 0) ? 0.35 : 0;
+
+    function row(oppName, score, reasonPos, reasonEven, reasonNeg){
+      var finalScore = score + execAdj + surpriseBonus;
+      var v = verdictObj(finalScore);
+      var why = finalScore >= 0.45 ? reasonPos : (finalScore > -0.6 ? reasonEven : reasonNeg);
+      if (!isPreset && nov.length > 0 && exec < 0.85 && finalScore >= 0.45){
+        why += ' Early surprise helps, though players still need matches to execute it cleanly.';
+      }
+      return { opp: oppName, verdict: v, why: why };
+    }
+
+    if (year <= 1957){
+      /* 1946-1957: WM, 2-3-5 Pyramid, Direct / Physical */
+      var sWM = (centralMid >= 3 ? 1.1 : 0.1) + (cnt.def >= 4 ? 0.8 : -0.1) + (amCount >= 1 && dmCount >= 1 ? 0.6 : 0) + (w.mid - 3.6) * 0.35;
+      var sPyr = (cnt.def >= 4 || cnt.sweep >= 1 ? 1.3 : -0.4) + (ins.passing === 'counter' || ins.passing === 'direct' ? 0.4 : 0) + (w.back - 3.8) * 0.3;
+      var sDir = (cnt.def >= 4 ? 0.7 : -0.2) + (cnt.sit >= 1 ? 0.6 : 0) + (ins.line === 'high' || ins.line === 'trap' ? -0.7 : 0.3) + (w.back - 3.9) * 0.3;
+      return [
+        row('vs. WM System (3-2-2-3)', sWM,
+          'Extra midfield numbers and a deeper back line disrupt the WM man-for-man marking.',
+          'Matches the WM shape evenly across the central zones; individual duels decide it.',
+          'Short of central cover against the WM inside-forwards working the channels.'),
+        row('vs. 2-3-5 Pyramid', sPyr,
+          'Solid back-line numbers absorb the five-man front line and punish the exposed two-man defence.',
+          'Balanced risk against the Pyramid front five, trading chances at both ends.',
+          'Light at the back against five forwards attacking across the whole width.'),
+        row('vs. Direct / Physical', sDir,
+          'Disciplined defensive spine and holding cover deal cleanly with early balls into the box.',
+          'Holds its own in the aerial battle if the centre-backs stay compact.',
+          'High line or light central shield leaves space behind for long balls to the centre-forward.')
+      ];
+    }
+
+    if (year <= 1965){
+      /* 1958-1965: WM, 4-2-4, Sweeper / Catenaccio */
+      var sWM2 = (centralMid >= 3 ? 1.1 : 0.1) + (cnt.def >= 4 ? 0.7 : -0.1) + (w.mid - 3.6) * 0.3;
+      var s424 = (centralMid >= 3 ? 1.2 : -0.3) + (cnt.def >= 4 ? 0.6 : -0.4) + (cnt.sit >= 1 ? 0.4 : 0);
+      var sCat = (wideAtt >= 2 || w.width >= 3.2 ? 0.8 : -0.3) + ((roles.playmaker || roles.deep || amCount >= 1) ? 0.7 : -0.2) + (ins.passing === 'short' || ins.passing === 'mixed' ? 0.3 : -0.4);
+      return [
+        row('vs. WM System (3-2-2-3)', sWM2,
+          'Modern spacing and central midfield numbers pull the WM markers out of shape.',
+          'Even contest against traditional WM sides with tight duels in midfield.',
+          'Leaves gaps for WM inside-forwards to break between defence and midfield.'),
+        row('vs. 4-2-4', s424,
+          'Outnumbers the two-man 4-2-4 midfield to control possession and starve their front four.',
+          'Goes toe-to-toe with 4-2-4 in an open, end-to-end game.',
+          'Thin midfield or back line risks being overrun by four attackers on the break.'),
+        row('vs. Sweeper / Catenaccio', sCat,
+          'Good width and playmaking between the lines stretch the libero and unlock the deep block.',
+          'Can probe a deep sweeper defence, though patience is needed to avoid counters.',
+          'Direct or narrow attacks run straight into the sweeper and invite counter-attacks.')
+      ];
+    }
+
+    if (year <= 1980){
+      /* 1966-1980: Classic 4-4-2, 4-3-3 / Total Football, Sweeper / Catenaccio */
+      var s442a = (centralMid >= 3 ? 1.15 : 0.1) + (amCount >= 1 && dmCount >= 1 ? 0.55 : 0) + (w.mid - 3.7) * 0.3;
+      var s433a = (cnt.def >= 4 ? 0.6 : -0.3) + (cnt.sit >= 1 ? 0.6 : -0.1) + (ins.press === 'high' ? 0.35 : 0) + (w.back - 3.9) * 0.25;
+      var sCata = (wideAtt >= 2 || w.width >= 3.1 ? 0.75 : -0.25) + ((roles.playmaker || roles.deep || amCount >= 1) ? 0.65 : -0.2) + (ins.passing === 'direct' ? -0.45 : 0.2);
+      return [
+        row('vs. Classic 4-4-2', s442a,
+          'Extra central midfield presence outnumbers a flat two-man midfield and controls the tempo.',
+          'Mirrors the 4-4-2 battle well; flanks and midfield work rate will decide it.',
+          'Risks losing central control if two midfielders are left isolated against two banks of four.'),
+        row('vs. 4-3-3 / Total Football', s433a,
+          'Strong back-four cover and holding midfield shield blunt their three-man midfield and wingers.',
+          'Competitive against 4-3-3 sides if full-backs stay tight to the wide forwards.',
+          'Exposed flanks or lack of a sitting midfielder let 4-3-3 runners overwhelm the defence.'),
+        row('vs. Sweeper / Catenaccio', sCata,
+          'Wide outlets and creative movement between the lines pull the sweeper out of comfort.',
+          'A tactical chess match against a deep libero; set pieces and patience matter.',
+          'Too narrow or direct against a deep sweeper, making it easy for them to clear and break.')
+      ];
+    }
+
+    if (year <= 1991){
+      /* 1981-1991: Classic British 4-4-2, Direct / Long Ball, 3-5-2 / Sweeper */
+      var s442b = (centralMid >= 3 ? 1.25 : 0.05) + (amCount >= 1 && dmCount >= 1 ? 0.6 : 0) + (w.mid - 2.3) * 0.25;
+      var sLong = (cnt.def >= 4 || cnt.sweep >= 1 ? 0.55 : -0.4) + (cnt.sit >= 1 ? 0.45 : -0.1) + (ins.line === 'high' || ins.line === 'trap' ? -0.8 : 0.2) + (w.back - 3.6) * 0.2;
+      var s352b = (wideAtt >= 2 ? 0.65 : (w.width >= 1.8 ? 0.25 : -0.35)) + (fwCount >= 2 ? 0.35 : -0.25) + (centralMid >= 3 ? 0.25 : -0.2);
+      return [
+        row('vs. Classic British 4-4-2', s442b,
+          'Extra central midfielder overruns a flat two-man midfield and creates pockets behind them.',
+          'Matches up squarely with English 4-4-2; wide duels and second balls decide the game.',
+          'Under-manned centrally against a disciplined 4-4-2 pressing in two banks.'),
+        row('vs. Direct / Long Ball', sLong,
+          'Solid back line and sitting cover win first and second balls without leaving space behind.',
+          'Copes fairly with direct football if the defenders stay disciplined on knock-downs.',
+          'High defensive line or light central shield is vulnerable to early balls over the top.'),
+        row('vs. 3-5-2 / Sweeper', s352b,
+          'Wide attackers pin their wing-backs deep and stretch the three-man back line.',
+          'Balanced battle against 3-5-2, with the wings and midfield three evenly matched.',
+          'Narrow shape plays into a back three and lets opposing wing-backs dominate the flanks.')
+      ];
+    }
+
+    /* 1992+: Modern 4-4-2, 3-5-2 Wing-Backs, 4-3-3 / Diamond */
+    var s442m = (centralMid >= 3 ? 1.2 : 0.05) + (amCount >= 1 && dmCount >= 1 ? 0.55 : 0) + (ins.press === 'high' ? 0.25 : 0);
+    var s352m = (wideAtt >= 2 ? 0.65 : (w.width >= 1.8 ? 0.25 : -0.35)) + (fwCount >= 2 ? 0.35 : -0.25) + (centralMid >= 3 ? 0.25 : -0.2);
+    var s433m = (cnt.sit >= 1 ? 0.75 : -0.25) + (w.width >= 3.0 || wideAtt >= 2 ? 0.65 : -0.15) + (centralMid >= 3 ? 0.35 : -0.25);
+    return [
+      row('vs. Modern 4-4-2', s442m,
+        'Central midfield numbers and playmaking between the lines unpick two flat banks of four.',
+        'Even match against modern 4-4-2; tempo and wide battles will tip the balance.',
+        'Can be pressed back by a high-tempo 4-4-2 if midfield support is thin.'),
+      row('vs. 3-5-2 Wing-Backs', s352m,
+        'High wide threats pin opposing wing-backs back and expose space outside the three centre-backs.',
+        'Even tactical contest against 3-5-2; tracking wing-back runs is essential.',
+        'Lack of wide pressure lets 3-5-2 wing-backs overload the flanks freely.'),
+      row('vs. 4-3-3 / Diamond', s433m,
+        'Holding midfield shield and wide outlets counter a central overload and exploit space out wide.',
+        'Competitive midfield battle against 4-3-3 and Diamond shapes.',
+        'Without a sitting midfielder or real width, a midfield trio can control the central zones.')
+    ];
+  }
+
+  /* Studio State */
+  var shell = null;
+  var mode = 'presets'; /* 'presets' | 'custom' */
+  var userChoseMode = false;
+  var draft = null;
+  var selected = 0;
+  var history = [];
+  var statusMsg = '';
+  var inlineConfirm = null; /* { kind:'rename'|'delete'|'replace', slotIdx, value, cb } */
+  var drag = null;
+  var suppressClick = false;
+
+  function makeDraftFromPreset(key){
+    var pk = presetKey(key);
+    var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
+    var tokens = p[2].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
+    assignBest(tokens);
+    return {
+      id: null,
+      name: p[0].slice(0, 24),
+      source: pk,
+      tokens: tokens,
+      instructions: defIns(),
+      familiarity: 20
+    };
+  }
+
+  function makeDraftFromSlot(slot){
+    var toks = (slot.cells || []).map(function(c){
+      return { band:c.band, ch:c.ch, role:c.role, playerId:c.playerId };
+    });
+    while (toks.length < 10) toks.push({ band:null, ch:null, role:'central', playerId:null });
+    return {
+      id: slot.id,
+      name: slot.name,
+      source: slot.source || 'scratch',
+      tokens: toks,
+      instructions: clone(slot.instructions || defIns()),
+      familiarity: slot.familiarity || 20
+    };
+  }
+
+  function ensureDraft(){
+    if (draft) return;
+    var act = window.RM_CT && window.RM_CT.active();
+    if (act){
+      draft = makeDraftFromSlot(act);
+      return;
+    }
+    var st = window.RM_CT ? window.RM_CT.getState() : { slots:[] };
+    var first = (st.slots || []).filter(Boolean)[0];
+    if (first){
+      draft = makeDraftFromSlot(first);
+      return;
+    }
+    draft = makeDraftFromPreset(safe(function(){ return tactics && tactics.formation; }, 'winglesswonders'));
+  }
+
+  function remember(){
+    if (!draft) return;
+    history.push(clone(draft));
+    if (history.length > 40) history.shift();
+  }
+
+  function offeredEraFormations(){
+    var y = yr();
+    var list = safe(function(){ return eraOfferedFormations(y); }, []);
+    list = list.filter(function(f){
+      return !(y >= 1966 && (f.key === '235' || f.key === 'wm' || f.key === 'brazil424') && safe(function(){ return tactics && tactics.formation; }, '') !== f.key);
+    });
+    var seen = {};
+    var out = [];
+    list.forEach(function(f){
+      if (!seen[f.key]){ seen[f.key] = 1; out.push({ key:f.key, short:f.short || safe(function(){ return formationSheetLabel(f.key).split(':')[0].split('.')[0].trim(); }, f.key), label:safe(function(){ return formationSheetLabel(f.key); }, f.label || f.key) }); }
+    });
+    /* Include Study Trip unlocked formations */
+    safe(function(){ return unlockedFormations || []; }, []).forEach(function(k){
+      var dest = safe(function(){ return studyDestinations.find(function(x){ return x.key === k; }); }, null);
+      var fk = dest && dest.unlockFormation ? dest.unlockFormation : k;
+      if (fk && fk !== 'pushrun' && !seen[fk]){
+        seen[fk] = 1;
+        out.push({ key:fk, short:fk.toUpperCase(), label:safe(function(){ return formationSheetLabel(fk); }, fk) + ' (Study Trip)' });
+      }
+    });
+    return out;
+  }
+
+  function currentPresetLabel(){
+    var fk = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+    var list = offeredEraFormations();
+    var f = list.filter(function(x){ return x.key === fk; })[0];
+    if (f) return f.short;
+    var p = PRESET_SHAPES[presetKey(fk)];
+    return p ? p[0] : fk;
+  }
+
+  /* Render Pitch Grid (shared visual language for both Era Presets & Custom Tactics) */
+  function renderPitchHTML(tokens, ins, editable, selIdx){
+    var lineY = ins.line === 'deep' ? 490 : ins.line === 'standard' ? 445 : 390;
+    var h = '<div class="ts-pitch-wrap"><div class="ts-pitch" data-edit="' + (editable ? '1' : '0') + '">';
+    h += '<svg class="ts-lines" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs>' +
+      '<marker id="ts-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff"/></marker>' +
+      '<marker id="ts-arr-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffe200"/></marker>' +
+      '</defs>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="1.6">' +
+      '<rect x="5" y="5" width="490" height="590"/><path d="M5 300H495"/><circle cx="250" cy="300" r="48"/>' +
+      '<path d="M125 5V83H375V5M190 5H310V34H190ZM125 595V517H375V595M190 595H310V566H190Z"/>' +
+      '</g>' +
+      '<path d="M8 ' + lineY + 'H492" stroke="#bde8ff" stroke-width="1.6" stroke-dasharray="7 6" opacity=".82"/>' +
+      '</svg>';
+
+    /* Movement arrows SVG */
+    var arrows = '';
+    tokens.forEach(function(t, idx){
+      if (!t || t.band == null || t.ch == null) return;
+      var rd = R[t.role];
+      if (!rd || (!rd[3] && !rd[4])) return;
+      var cx = (t.ch + 0.5) * 100;
+      var cy = (5 - t.band + 0.5) * 100;
+      var dx = rd[3] * (t.ch < 2 ? -1 : t.ch > 2 ? 1 : 0) * 55;
+      var dy = rd[4] * 48;
+      var on = editable && idx === selIdx;
+      arrows += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="' + (on ? '#ffe200' : '#ffffff') + '" stroke-width="' + (on ? '2.8' : '2') + '" stroke-opacity="' + (on ? '.95' : '.72') + '" marker-end="url(#' + (on ? 'ts-arr-on' : 'ts-arr') + ')"/>';
+    });
+    h += '<svg class="ts-arrows" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">' + arrows + '</svg>';
+
+    for (var b = 5; b >= 0; b--){
+      for (var c = 0; c < 5; c++){
+        var dis = (b === 0 && (c === 0 || c === 4));
+        var tokIdx = -1;
+        for (var i = 0; i < tokens.length; i++){
+          if (tokens[i] && tokens[i].band === b && tokens[i].ch === c){ tokIdx = i; break; }
+        }
+        h += '<div class="ts-cell' + (dis ? ' ts-disabled' : '') + '" data-ts-band="' + b + '" data-ts-ch="' + c + '">';
+        if (tokIdx >= 0){
+          var t = tokens[tokIdx];
+          var p = findPlayer(t.playerId);
+          var fb = fitBadge(p, t);
+          var isSel = editable && tokIdx === selIdx;
+          var rLabel = (R[t.role] && R[t.role][0]) || t.role;
+          if (editable){
+            h += '<button type="button" class="ts-token' + (isSel ? ' sel' : '') + '" data-ts-token="' + tokIdx + '" title="' + esc(surname(p) + ' - ' + rLabel) + '">' +
+              '<span class="ts-fit-dot ts-fit-' + fb.key + '"></span>' +
+              '<span class="ts-token-name">' + esc(surname(p)) + '</span>' +
+              '<span class="ts-token-role">' + esc(rLabel) + '</span>' +
+              '</button>';
+          } else {
+            h += '<div class="ts-token" title="' + esc(surname(p) + ' - ' + rLabel) + '">' +
+              '<span class="ts-fit-dot ts-fit-' + fb.key + '"></span>' +
+              '<span class="ts-token-name">' + esc(surname(p)) + '</span>' +
+              '<span class="ts-token-role">' + esc(rLabel) + '</span>' +
+              '</div>';
+          }
+        }
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+
+    var gk = keeper();
+    h += '<div class="ts-gk-bar"><span><b>GK (FIXED)</b> ' + esc(gk ? (gk.n || gk.name) : 'No keeper selected') + '</span><span>Attacking up the pitch</span></div>';
+
+    if (editable){
+      var unplaced = [];
+      tokens.forEach(function(t, idx){ if (t.band == null) unplaced.push({ t:t, idx:idx }); });
+      if (unplaced.length){
+        h += '<div class="ts-tray"><span class="ts-tray-label">Unplaced (' + unplaced.length + '):</span>';
+        unplaced.forEach(function(u){
+          var p = findPlayer(u.t.playerId);
+          h += '<button type="button" class="ts-btn small' + (u.idx === selIdx ? ' primary' : '') + '" data-ts-token="' + u.idx + '">' + esc(surname(p)) + '</button>';
+        });
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* Render Live Assessment + VS. TACTICS OF THE DAY */
+  function renderAssessmentHTML(tacticObj, isPreset){
+    var y = yr();
+    var xi = lineupPlayers();
+    var comp = (window.RM_CT && tacticObj && tacticObj.cells && tacticObj.cells.filter(function(c){ return c.band != null; }).length === 10)
+      ? window.RM_CT.compile(tacticObj, xi)
+      : null;
+
+    var shp = shapeOfTokens(tacticObj.cells || []);
+    var fam = isPreset ? 100 : (typeof tacticObj.familiarity === 'number' ? tacticObj.familiarity : 20);
+    var nov = (comp && Array.isArray(comp.novelty)) ? comp.novelty : [];
+    var execPct = (comp && comp.exec) ? Math.round(comp.exec.overall * 100) : 100;
+
+    var h = '<div class="ts-panel"><div class="ts-panel-head"><h3>Tactical Assessment</h3><small>' + esc(seasonLabel(y)) + ' Era</small></div>';
+    h += '<div class="ts-assess-meta">' +
+      '<span class="ts-stat-chip">Shape: ' + esc(shp) + '</span>' +
+      '<span class="ts-stat-chip">' + (isPreset ? 'Era Standard (100%)' : ('Familiarity: ' + fam + '% ' + famLabel(fam))) + '</span>' +
+      (isPreset ? '<span class="ts-stat-chip">Ready for Matchday</span>' : '<span class="ts-stat-chip">Execution: ' + execPct + '%</span>') +
+      '</div>';
+
+    if (!comp){
+      h += '<div class="ts-era-note futuristic">Place all 10 outfield players on the pitch to run the full matchup assessment.</div></div>';
+      return h;
+    }
+
+    if (!isPreset && nov.length > 0){
+      h += '<div class="ts-era-note futuristic"><b>Ahead of ' + esc(seasonLabel(y)) + ':</b> ' + esc(nov.join(', ')) + ' will feel unfamiliar to players of this era. Carries an early surprise edge against opponents, while the squad needs matches and training to master the spacing (execution ' + execPct + '% now).</div>';
+    } else if (isPreset){
+      h += '<div class="ts-era-note"><b>Out-of-the-box ' + esc(seasonLabel(y)) + ' preset:</b> Players already understand this shape and its assignments with zero bedding-in penalty.</div>';
+    } else {
+      h += '<div class="ts-era-note"><b>Era-authentic custom shape:</b> Fits ' + esc(seasonLabel(y)) + ' football naturally; familiarity climbs with each match played (' + fam + '% now).</div>';
+    }
+
+    var matchups = evaluateVsTacticsOfDay(tacticObj, comp, y, isPreset);
+    h += '<div class="ts-matchups-title"><span>Vs. Tactics of the Day</span><small>' + esc(seasonLabel(y)) + ' League</small></div>';
+    h += '<div class="ts-matchups">';
+    matchups.forEach(function(m){
+      h += '<div class="ts-mu-row">' +
+        '<div class="ts-mu-top"><span class="ts-mu-opp">' + esc(m.opp) + '</span><span class="ts-verdict ' + m.verdict.cls + '">' + esc(m.verdict.label) + '</span></div>' +
+        '<div class="ts-mu-why">' + esc(m.why) + '</div>' +
+        '</div>';
+    });
+    h += '</div>';
+
+    /* Compact strengths & vulnerabilities calibrated to ct-engine weights */
+    var cMid = 0, cWideL = 0, cWideR = 0, cFw = 0;
+    (comp.cells || []).forEach(function(c){
+      if ((c.band === 2 || c.band === 3 || c.band === 4) && c.ch >= 1 && c.ch <= 3) cMid++;
+      if (c.ch === 0) cWideL++;
+      if (c.ch === 4) cWideR++;
+      if (c.band === 5) cFw++;
+    });
+    var strengths = [], vulns = [];
+    if (cMid >= 3 || comp.weights.mid >= 2.6) strengths.push('Strong central midfield control');
+    if (comp.counts.sit >= 1) strengths.push('Protected central spine');
+    if (comp.counts.def >= 4 || comp.weights.back >= 3.8) strengths.push('Solid defensive numbers');
+    if (cWideL >= 2 && cWideR >= 2 && comp.weights.width >= 1.5) strengths.push('Balanced width on both flanks');
+    if (cFw >= 2 || comp.weights.box >= 1.8) strengths.push('Strong penalty-box goal threat');
+    if (!strengths.length) strengths.push('Balanced across all thirds');
+
+    if (!isPreset && nov.length > 0 && fam < 60) vulns.push('Needs matches to master futuristic spacing');
+    if (comp.counts.def <= 3 && !comp.counts.sweep) vulns.push('Space behind the back line');
+    if (cMid <= 1 && comp.weights.mid < 1.8) vulns.push('Can be outnumbered in central midfield');
+    if (cWideL === 0 || cWideR === 0) vulns.push('Exposed flank with no wide cover');
+    if (cFw === 1 && comp.weights.box < 1.7) vulns.push('Lone striker needs support from deep');
+    if (comp.instructions.press === 'high' || comp.counts.wb >= 2) vulns.push('Higher stamina drain late on');
+    if (!vulns.length) vulns.push('No major structural gaps');
+
+    h += '<div class="ts-sv-grid">' +
+      '<div class="ts-sv-box good"><b>Strengths</b>' + esc(strengths.slice(0, 2).join('; ')) + '</div>' +
+      '<div class="ts-sv-box warn"><b>Watch-outs</b>' + esc(vulns.slice(0, 2).join('; ')) + '</div>' +
+      '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* Render Era Presets Mode Right Controls (Approach + Style of Play synced to native #style-options) */
+  function renderEraControlsHTML(){
+    var y = yr();
+    var fk = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+    var app = safe(function(){ return tactics && tactics.approach; }, 'balanced');
+    var desc = safe(function(){ return formationSheetLabel(fk); }, '');
+
+    var h = '<div class="ts-panel"><div class="ts-panel-head"><h3>Preset Overview &amp; Instructions</h3><small>Out of the box</small></div>';
+    h += '<p class="ts-era-desc">' + esc(desc) + '</p>';
+
+    /* Approach */
+    h += '<div class="ts-ins-row" style="margin-bottom:8px"><span class="ts-ins-label">Approach</span><div class="ts-ins-pills">';
+    [['defensive','Defensive'],['balanced','Balanced'],['attacking','Attacking']].forEach(function(o){
+      h += '<button type="button" class="ts-pill' + (app === o[0] ? ' on' : '') + '" data-ts-era-app="' + o[0] + '">' + o[1] + '</button>';
+    });
+    h += '</div></div>';
+
+    /* Style of play: read directly from native #style-options (1966+ data-style chips or pre-1966 radios) */
+    var styleBox = $('style-options');
+    if (styleBox){
+      var styleBtns = styleBox.querySelectorAll('button[data-style]');
+      if (styleBtns.length){
+        var defItems = [], atkItems = [];
+        styleBtns.forEach(function(b){
+          var k = b.getAttribute('data-style');
+          var lbl = (b.textContent || k).trim();
+          var on = b.classList.contains('on') || b.getAttribute('aria-pressed') === 'true';
+          var isDef = safe(function(){ return typeof DEF_STYLE_KEYS === 'object' && !!DEF_STYLE_KEYS[k]; }, false);
+          if (isDef) defItems.push({ k:k, label:lbl, on:on });
+          else atkItems.push({ k:k, label:lbl, on:on });
+        });
+        if (defItems.length){
+          h += '<div class="ts-ins-row" style="margin-bottom:7px"><span class="ts-ins-label">Defensive Style</span><div class="ts-ins-pills">';
+          defItems.forEach(function(it){
+            h += '<button type="button" class="ts-pill' + (it.on ? ' on' : '') + '" data-ts-era-style-key="' + esc(it.k) + '">' + esc(it.label) + '</button>';
+          });
+          h += '</div></div>';
+        }
+        if (atkItems.length){
+          h += '<div class="ts-ins-row" style="margin-bottom:7px"><span class="ts-ins-label">Attacking Style</span><div class="ts-ins-pills">';
+          atkItems.forEach(function(it){
+            h += '<button type="button" class="ts-pill' + (it.on ? ' on' : '') + '" data-ts-era-style-key="' + esc(it.k) + '">' + esc(it.label) + '</button>';
+          });
+          h += '</div></div>';
+        }
+      } else {
+        var radios = styleBox.querySelectorAll('input[name="style"]');
+        if (radios.length){
+          h += '<div class="ts-ins-row" style="margin-bottom:7px"><span class="ts-ins-label">Style of Play</span><div class="ts-ins-pills">';
+          radios.forEach(function(inp){
+            var lblEl = inp.closest('label');
+            var raw = lblEl ? lblEl.textContent.trim() : inp.value;
+            var shortLbl = raw.split(':')[0].split('.')[0].trim();
+            if (shortLbl.length > 26) shortLbl = shortLbl.slice(0, 26).trim();
+            h += '<button type="button" class="ts-pill' + (inp.checked ? ' on' : '') + '" data-ts-era-style-name="style" data-ts-era-style-val="' + esc(inp.value) + '">' + esc(shortLbl) + '</button>';
+          });
+          h += '</div></div>';
+        }
+      }
+    }
+
+    /* Clashes warning if any */
+    var clashBox = $('tactics-clash-box');
+    var clashList = $('tactics-clash-list');
+    if (clashBox && clashBox.style.display !== 'none' && clashList && clashList.textContent.trim()){
+      h += '<div class="ts-clash-warn"><b>Tactical clash:</b> ' + esc(clashList.textContent.trim()) + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* Render Custom Tactics Saved Slots Panel */
+  function renderSlotsPanelHTML(){
+    var st = window.RM_CT ? window.RM_CT.getState() : { slots:[] };
+    var act = window.RM_CT ? window.RM_CT.active() : null;
+    var slots = [];
+    for (var i = 0; i < 5; i++) slots.push((st.slots && st.slots[i]) || null);
+    var used = slots.filter(Boolean).length;
+
+    var h = '<div class="ts-panel"><div class="ts-panel-head"><h3>My Custom Tactics</h3><small>' + used + ' / 5 saved</small></div>';
+    h += '<div class="ts-slot-list">';
+    slots.forEach(function(s, i){
+      if (s){
+        var isAct = !!(act && act.id === s.id);
+        var isSel = !!(draft && draft.id === s.id);
+        h += '<div class="ts-slot-row' + (isAct ? ' act' : '') + (isSel ? ' sel' : '') + '">' +
+          '<button type="button" class="ts-slot-load" data-ts-load-slot="' + i + '" title="Load into editor">' +
+          '<span class="ts-slot-num">' + (i + 1) + '</span>' +
+          '<span class="ts-slot-name">' + esc(s.name) + '</span>' +
+          '<span class="ts-slot-meta">' + esc(window.RM_CT.shapeOf(s)) + ' | ' + s.familiarity + '%</span>' +
+          '</button>' +
+          (isAct
+            ? '<span class="ts-slot-badge">ACTIVE</span>'
+            : '<button type="button" class="ts-btn small good" data-ts-use-slot="' + i + '">USE</button>') +
+          '</div>';
+      } else {
+        h += '<div class="ts-slot-row">' +
+          '<span class="ts-slot-num">' + (i + 1) + '</span>' +
+          '<button type="button" class="ts-slot-empty" data-ts-save-to="' + i + '">Empty slot - click to save current draft here</button>' +
+          '</div>';
+      }
+    });
+    h += '</div>';
+
+    var hasLoaded = !!(draft && draft.id);
+    h += '<div class="ts-slot-actions">' +
+      '<button type="button" class="ts-btn small" data-ts-act="rename"' + (hasLoaded ? '' : ' disabled') + '>Rename</button>' +
+      '<button type="button" class="ts-btn small" data-ts-act="duplicate"' + (hasLoaded ? '' : ' disabled') + '>Duplicate</button>' +
+      '<button type="button" class="ts-btn small danger" data-ts-act="delete"' + (hasLoaded ? '' : ' disabled') + '>Delete</button>' +
+      '</div>';
+
+    if (inlineConfirm){
+      h += '<div class="ts-inline-confirm">';
+      if (inlineConfirm.kind === 'rename'){
+        h += '<span>New name:</span><input id="ts-rename-inp" maxlength="24" value="' + esc(inlineConfirm.value || '') + '">' +
+          '<button type="button" class="ts-btn small primary" data-ts-act="confirm-yes">Save Name</button>' +
+          '<button type="button" class="ts-btn small" data-ts-act="confirm-no">Cancel</button>';
+      } else if (inlineConfirm.kind === 'delete'){
+        h += '<span>Delete "' + esc(inlineConfirm.name) + '"?</span>' +
+          '<button type="button" class="ts-btn small danger" data-ts-act="confirm-yes">Delete</button>' +
+          '<button type="button" class="ts-btn small" data-ts-act="confirm-no">Cancel</button>';
+      } else if (inlineConfirm.kind === 'replace'){
+        h += '<span>All 5 slots full. Replace:</span>';
+        slots.forEach(function(s, i){
+          if (s) h += '<button type="button" class="ts-btn small" data-ts-replace="' + i + '">' + (i + 1) + ': ' + esc(s.name) + '</button>';
+        });
+        h += '<button type="button" class="ts-btn small" data-ts-act="confirm-no">Cancel</button>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* Render Custom Selected Role + Team Instructions */
+  function renderCustomControlsHTML(){
+    var t = draft && draft.tokens[selected];
+    var p = t ? findPlayer(t.playerId) : null;
+    var outfield = players().filter(function(x){ return !isGK(x); });
+
+    var h = '<div class="ts-panel"><div class="ts-panel-head"><h3>Selected Player &amp; Role</h3><small>' + (t && t.band != null ? (BANDS[t.band] + ', ' + CHANNELS[t.ch]) : 'Unplaced') + '</small></div>';
+    if (t){
+      h += '<div class="ts-role-head">' +
+        '<select id="ts-player-sel" class="ts-select" aria-label="Assign player">';
+      outfield.forEach(function(op){
+        var sel = p && String(op.id) === String(p.id) ? ' selected' : '';
+        h += '<option value="' + esc(op.id) + '"' + sel + '>' + esc(op.n || op.name) + ' (' + esc(op.pos || op.slot || '') + ')</option>';
+      });
+      h += '</select>';
+      var fb = fitBadge(p, t);
+      h += '<span class="ts-stat-chip">' + esc(fb.label) + '</span></div>';
+
+      if (t.band != null){
+        var al = allowed(t.band, t.ch);
+        h += '<div class="ts-role-grid">';
+        al.forEach(function(rk){
+          h += '<button type="button" class="ts-pill' + (t.role === rk ? ' on' : '') + '" data-ts-role="' + rk + '">' + esc(R[rk][0]) + '</button>';
+        });
+        h += '</div>';
+        h += '<p class="ts-role-desc">' + esc(R[t.role] ? R[t.role][5] : '') + '</p>';
+      } else {
+        h += '<p class="ts-role-desc">Click any open pitch cell to place this player.</p>';
+      }
+    }
+    h += '</div>';
+
+    /* Team Instructions */
+    h += '<div class="ts-panel"><div class="ts-panel-head"><h3>Team Instructions</h3><small>Engine-wired</small></div><div class="ts-ins-grid">';
+    CONTROLS.forEach(function(c){
+      var key = c[0], label = c[1], opts = c[2], cur = draft.instructions[key];
+      h += '<div class="ts-ins-row"><span class="ts-ins-label">' + esc(label) + '</span><div class="ts-ins-pills">';
+      opts.forEach(function(o){
+        h += '<button type="button" class="ts-pill' + (cur === o[0] ? ' on' : '') + '" data-ts-ins="' + key + '" data-ts-val="' + o[0] + '">' + esc(o[1]) + '</button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+
+  /* Main Render */
+  function render(){
+    if (!shell) return;
+    var y = yr();
+    shell.setAttribute('data-era', eraKey(y));
+
+    var act = window.RM_CT ? window.RM_CT.active() : null;
+    var st = window.RM_CT ? window.RM_CT.getState() : { slots:[] };
+    var savedCount = (st.slots || []).filter(Boolean).length;
+
+    if (!userChoseMode){
+      mode = act ? 'custom' : 'presets';
+    }
+    if (mode === 'custom') ensureDraft();
+
+    var activeLabel = act
+      ? ('ACTIVE: ' + act.name + ' (' + window.RM_CT.shapeOf(act) + ' CUSTOM)')
+      : ('ACTIVE: ' + currentPresetLabel() + ' (ERA PRESET)');
+
+    var h = '';
+    /* Header */
+    h += '<header class="ts-head">' +
+      '<div class="ts-head-left"><span class="ts-kicker">' + esc(seasonLabel(y)) + ' TACTICS BOARD</span><h2 class="ts-title">Tactics</h2></div>' +
+      '<div class="ts-head-right">' +
+      '<div class="ts-active-pill" data-kind="' + (act ? 'custom' : 'preset') + '"><span class="ts-active-dot"></span><span>' + esc(activeLabel) + '</span></div>' +
+      '<button type="button" class="ts-guide-btn" data-ts-act="guide">? Tactics Guide</button>' +
+      '</div></header>';
+
+    /* Unmistakable Two-Mode Switch */
+    h += '<div class="ts-modes" role="tablist" aria-label="Tactics Mode">' +
+      '<button type="button" role="tab" aria-selected="' + (mode === 'presets' ? 'true' : 'false') + '" class="ts-mode-btn' + (mode === 'presets' ? ' on' : '') + '" data-ts-mode="presets">' +
+      '<span class="ts-mode-main"><span class="ts-mode-title">Era Presets (Out of the Box)</span><span class="ts-mode-sub">Authentic ' + esc(seasonLabel(y)) + ' formations ready for kick-off</span></span>' +
+      '<span class="ts-mode-badge">' + (!act ? 'IN USE' : 'PRESETS') + '</span>' +
+      '</button>' +
+      '<button type="button" role="tab" aria-selected="' + (mode === 'custom' ? 'true' : 'false') + '" class="ts-mode-btn' + (mode === 'custom' ? ' on' : '') + '" data-ts-mode="custom">' +
+      '<span class="ts-mode-main"><span class="ts-mode-title">Custom Tactics (Build Your Own)</span><span class="ts-mode-sub">Design any shape (incl. futuristic like 4-2-3-1) | ' + savedCount + '/5 saved</span></span>' +
+      '<span class="ts-mode-badge">' + (act ? 'IN USE' : 'DESIGNER') + '</span>' +
+      '</button>' +
+      '</div>';
+
+    /* Body */
+    h += '<div class="ts-body">';
+    if (mode === 'presets'){
+      var offered = offeredEraFormations();
+      var curKey = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+      var presetTac = presetAsTactic(curKey);
+
+      /* Left column: Era Preset chips + Pitch */
+      h += '<div class="ts-col">';
+      h += '<div class="ts-panel"><div class="ts-panel-head"><h3>' + esc(seasonLabel(y)) + ' Era Presets</h3><small>Click any formation to use it</small></div>';
+      h += '<div class="ts-preset-strip">';
+      offered.forEach(function(f){
+        var isOn = !act && curKey === f.key;
+        h += '<button type="button" class="ts-preset-chip' + (isOn ? ' on' : '') + '" data-ts-pick-preset="' + esc(f.key) + '">' +
+          '<span>' + esc(f.short) + '</span>' +
+          (isOn ? '<span class="ts-chip-tag">ACTIVE</span>' : '') +
+          '</button>';
+      });
+      h += '</div></div>';
+
+      h += '<div class="ts-panel">';
+      h += renderPitchHTML(presetTac.cells, presetTac.instructions, false, -1);
+      h += '<div class="ts-pitch-foot">' +
+        '<span>' + (act ? 'Currently using custom tactic "' + esc(act.name) + '". Click any Era Preset above to switch back.' : 'Out-of-the-box ' + esc(seasonLabel(y)) + ' shape. Takes effect from the next match.') + '</span>' +
+        '<button type="button" class="ts-btn primary" data-ts-act="customise-preset">Customise This Shape -&gt;</button>' +
+        '</div></div>';
+      h += '</div>';
+
+      /* Right column: Era Instructions + Live Assessment */
+      h += '<div class="ts-col">';
+      h += renderEraControlsHTML();
+      h += renderAssessmentHTML(presetTac, true);
+      h += '</div>';
+    } else {
+      /* CUSTOM TACTICS MODE */
+      var curDraftObj = {
+        id: draft.id,
+        name: draft.name,
+        source: draft.source,
+        cells: draft.tokens,
+        instructions: draft.instructions,
+        familiarity: draft.familiarity
+      };
+
+      /* Left column: Starter toolbar + Interactive Pitch + Save Bar + Saved Slots */
+      h += '<div class="ts-col">';
+      h += '<div class="ts-panel"><div class="ts-toolbar">';
+      h += '<select id="ts-starter" class="ts-select" aria-label="Start from shape template"><option value="">Start from shape template...</option>';
+      var eraOpts = [], futOpts = [];
+      Object.keys(PRESET_SHAPES).forEach(function(k){
+        var ps = PRESET_SHAPES[k];
+        if (ps[1] <= y) eraOpts.push({ k:k, label:ps[0] + ' (' + ps[1] + ')' });
+        else futOpts.push({ k:k, label:ps[0] + ' (Futuristic - ' + ps[1] + ')' });
+      });
+      if (eraOpts.length){
+        h += '<optgroup label="' + esc(seasonLabel(y)) + ' Era Shapes">';
+        eraOpts.forEach(function(o){ h += '<option value="' + esc(o.k) + '">' + esc(o.label) + '</option>'; });
+        h += '</optgroup>';
+      }
+      if (futOpts.length){
+        h += '<optgroup label="Futuristic / Ahead-of-Era Shapes">';
+        futOpts.forEach(function(o){ h += '<option value="' + esc(o.k) + '">' + esc(o.label) + '</option>'; });
+        h += '</optgroup>';
+      }
+      h += '</select>';
+      h += '<button type="button" class="ts-btn small" data-ts-act="load-starter">Load</button>';
+      h += '<button type="button" class="ts-btn small" data-ts-act="assign">Best XI</button>';
+      h += '<button type="button" class="ts-btn small" data-ts-act="mirror">Mirror</button>';
+      h += '<button type="button" class="ts-btn small" data-ts-act="undo"' + (history.length ? '' : ' disabled') + '>Undo</button>';
+      h += '<button type="button" class="ts-btn small" data-ts-act="clear">Clear</button>';
+      h += '</div></div>';
+
+      h += '<div class="ts-panel">';
+      h += renderPitchHTML(draft.tokens, draft.instructions, true, selected);
+      h += '<div class="ts-pitch-foot"><span>Click or drag any player to move them on the 6x5 grid.</span><span>Shape: <b>' + esc(shapeOfTokens(draft.tokens)) + '</b></span></div>';
+      h += '</div>';
+
+      /* Save Bar */
+      var vRes = window.RM_CT ? window.RM_CT.validate(curDraftObj, false) : { ok:true, errors:[] };
+      h += '<div class="ts-savebar">' +
+        '<input id="ts-name-inp" maxlength="24" placeholder="Name your tactic (e.g. 4-2-3-1)" value="' + esc(draft.name) + '" aria-label="Tactic name">' +
+        '<button type="button" class="ts-btn good" data-ts-act="save-use"' + (vRes.ok ? '' : ' disabled') + '>Save &amp; Use This Tactic</button>' +
+        '<button type="button" class="ts-btn" data-ts-act="save-only">Save to Slot Only</button>' +
+        '<div class="ts-status' + (/^(Enter|A saved|Place|Cannot)/.test(statusMsg) ? ' err' : '') + '">' + esc(statusMsg || (vRes.ok ? 'Click "Save & Use This Tactic" to activate it for your next match immediately.' : vRes.errors[0])) + '</div>' +
+        '</div>';
+
+      h += renderSlotsPanelHTML();
+      h += '</div>';
+
+      /* Right column: Selected Role + Instructions + Live Assessment */
+      h += '<div class="ts-col">';
+      h += renderCustomControlsHTML();
+      h += renderAssessmentHTML(curDraftObj, false);
+      h += '</div>';
+    }
+    h += '</div>';
+
+    var activeId = document.activeElement && document.activeElement.id;
+    var selStart = activeId === 'ts-name-inp' ? document.activeElement.selectionStart : null;
+    shell.innerHTML = h;
+    if (activeId === 'ts-name-inp'){
+      var ni = $('ts-name-inp');
+      if (ni){ ni.focus(); if (selStart != null) ni.setSelectionRange(selStart, selStart); }
+    }
+  }
+
+  /* Custom Actions */
+  function moveToken(idx, b, c){
+    if (!draft || b === 0 && (c === 0 || c === 4)) return;
+    var t = draft.tokens[idx];
+    if (!t) return;
+    var other = null;
+    for (var i = 0; i < draft.tokens.length; i++){
+      if (i !== idx && draft.tokens[i].band === b && draft.tokens[i].ch === c){ other = draft.tokens[i]; break; }
+    }
+    remember();
+    var oldB = t.band, oldC = t.ch;
+    t.band = b; t.ch = c;
+    if (allowed(b, c).indexOf(t.role) < 0) t.role = defaultRole(b, c);
+    if (other){
+      other.band = oldB; other.ch = oldC;
+      if (oldB != null && allowed(oldB, oldC).indexOf(other.role) < 0) other.role = defaultRole(oldB, oldC);
+    }
+    selected = idx;
+    statusMsg = surname(findPlayer(t.playerId)) + ' moved to ' + BANDS[b] + ', ' + CHANNELS[c] + '.';
+    render();
+  }
+
+  function nameValidationError(name, ignoreId){
+    var n = String(name || '').trim();
+    if (!n || n.length > 24) return 'Enter a tactic name between 1 and 24 characters.';
+    var st = window.RM_CT ? window.RM_CT.getState() : { slots:[] };
+    var dup = (st.slots || []).some(function(s){ return s && s.id !== ignoreId && s.name.toLowerCase() === n.toLowerCase(); });
+    if (dup) return 'A saved tactic already uses that name. Choose a different name.';
+    return '';
+  }
+
+  function performSave(activateAfter, explicitIdx){
+    if (!window.RM_CT || !draft) return;
+    var st = window.RM_CT.getState();
+    var existingIdx = -1;
+    if (draft.id && explicitIdx == null){
+      for (var i = 0; i < 5; i++){
+        if (st.slots[i] && st.slots[i].id === draft.id){ existingIdx = i; break; }
+      }
+    }
+    var ignoreId = existingIdx >= 0 ? draft.id : null;
+    var err = nameValidationError(draft.name, ignoreId);
+    if (err){ statusMsg = err; render(); return; }
+
+    var targetIdx = explicitIdx;
+    if (targetIdx == null && existingIdx < 0){
+      var freeIdx = -1;
+      for (var j = 0; j < 5; j++){ if (!st.slots[j]){ freeIdx = j; break; } }
+      if (freeIdx < 0){
+        inlineConfirm = { kind:'replace', cb:function(ri){ performSave(activateAfter, ri); } };
+        render();
+        return;
+      }
+      targetIdx = freeIdx;
+    }
+
+    var payload = {
+      id: (existingIdx >= 0 && explicitIdx == null) ? draft.id : null,
+      name: String(draft.name).trim(),
+      source: draft.source || 'scratch',
+      cells: clone(draft.tokens),
+      instructions: clone(draft.instructions),
+      familiarity: draft.familiarity || 20
+    };
+    var res = window.RM_CT.saveSlot(payload, explicitIdx != null ? explicitIdx : (existingIdx >= 0 ? null : targetIdx));
+    if (!res || !res.ok){
+      statusMsg = (res && res.error) || 'Could not save tactic.';
+      render();
+      return;
+    }
+    draft.id = res.slot.id;
+    draft.name = res.slot.name;
+    draft.familiarity = res.slot.familiarity;
+    history = [];
+
+    if (activateAfter){
+      var actRes = window.RM_CT.activate(res.slot.id, { liveSwitch:false });
+      if (actRes && actRes.ok){
+        statusMsg = 'Active for next match: "' + res.slot.name + '" (' + window.RM_CT.shapeOf(res.slot) + ').';
+      } else {
+        statusMsg = 'Saved "' + res.slot.name + '", but could not activate: ' + ((actRes && actRes.errors && actRes.errors[0]) || 'check placement.');
+      }
+    } else {
+      statusMsg = 'Saved "' + res.slot.name + '" in slot ' + (res.index + 1) + '. Click USE anytime to activate it.';
+    }
+    safe(function(){ if (typeof window.rmCtdCareer === 'function') window.rmCtdCareer('sync'); });
+    render();
+  }
+
+  function activateSlot(idx){
+    if (!window.RM_CT) return;
+    var st = window.RM_CT.getState();
+    var s = st.slots && st.slots[idx];
+    if (!s) return;
+    var r = window.RM_CT.activate(s.id, { liveSwitch:false });
+    if (r && r.ok){
+      draft = makeDraftFromSlot(r.slot);
+      history = [];
+      statusMsg = 'Active for next match: "' + r.slot.name + '" (' + window.RM_CT.shapeOf(r.slot) + ').';
+      safe(function(){ if (typeof window.rmCtdCareer === 'function') window.rmCtdCareer('sync'); });
+    } else {
+      statusMsg = (r && r.errors && r.errors[0]) || 'Cannot activate tactic.';
+    }
+    render();
+  }
+
+  function bindEvents(){
+    shell.addEventListener('click', function(e){
+      if (suppressClick){ suppressClick = false; e.preventDefault(); return; }
+      var t = e.target;
+
+      var modeBtn = t.closest('[data-ts-mode]');
+      if (modeBtn){
+        mode = modeBtn.getAttribute('data-ts-mode');
+        userChoseMode = true;
+        inlineConfirm = null;
+        if (mode === 'custom') ensureDraft();
+        render();
+        return;
+      }
+
+      var presetChip = t.closest('[data-ts-pick-preset]');
+      if (presetChip){
+        var fk = presetChip.getAttribute('data-ts-pick-preset');
+        if (window.RM_CT && window.RM_CT.active()) window.RM_CT.deactivate(true);
+        if (typeof onFormationPicked === 'function') onFormationPicked(fk);
+        statusMsg = '';
+        render();
+        return;
+      }
+
+      var eraApp = t.closest('[data-ts-era-app]');
+      if (eraApp){
+        var av = eraApp.getAttribute('data-ts-era-app');
+        if (typeof tactics === 'object' && tactics) tactics.approach = av;
+        document.querySelectorAll('input[name="approach"]').forEach(function(r){ r.checked = (r.value === av); });
+        if (typeof styleTacticsNote === 'function') styleTacticsNote();
+        render();
+        return;
+      }
+
+      var eraStyleKey = t.closest('[data-ts-era-style-key]');
+      if (eraStyleKey){
+        var sk = eraStyleKey.getAttribute('data-ts-era-style-key');
+        var sbk = $('style-options');
+        if (sbk){
+          var btn = sbk.querySelector('button[data-style="' + sk + '"]');
+          if (btn) btn.click();
+        }
+        render();
+        return;
+      }
+
+      var eraStyle = t.closest('[data-ts-era-style-name]');
+      if (eraStyle){
+        var sn = eraStyle.getAttribute('data-ts-era-style-name');
+        var sv = eraStyle.getAttribute('data-ts-era-style-val');
+        var sb = $('style-options');
+        if (sb){
+          var inp = sb.querySelector('input[name="' + sn + '"][value="' + sv + '"]');
+          if (inp){
+            if (inp.type === 'checkbox') inp.checked = !inp.checked;
+            else inp.checked = true;
+            inp.dispatchEvent(new Event('change', { bubbles:true }));
+          }
+        }
+        render();
+        return;
+      }
+
+      var tok = t.closest('[data-ts-token]');
+      if (tok){
+        selected = Number(tok.getAttribute('data-ts-token'));
+        render();
+        return;
+      }
+
+      var cell = t.closest('.ts-cell');
+      if (cell && mode === 'custom' && !cell.classList.contains('ts-disabled')){
+        moveToken(selected, Number(cell.getAttribute('data-ts-band')), Number(cell.getAttribute('data-ts-ch')));
+        return;
+      }
+
+      var roleBtn = t.closest('[data-ts-role]');
+      if (roleBtn && draft){
+        var rk = roleBtn.getAttribute('data-ts-role');
+        var tk = draft.tokens[selected];
+        if (tk && tk.role !== rk){
+          remember();
+          tk.role = rk;
+          statusMsg = surname(findPlayer(tk.playerId)) + ' set to ' + R[rk][0] + '.';
+          render();
+        }
+        return;
+      }
+
+      var insBtn = t.closest('[data-ts-ins]');
+      if (insBtn && draft){
+        var ik = insBtn.getAttribute('data-ts-ins');
+        var iv = insBtn.getAttribute('data-ts-val');
+        if (draft.instructions[ik] !== iv){
+          remember();
+          draft.instructions[ik] = iv;
+          statusMsg = '';
+          render();
+        }
+        return;
+      }
+
+      var loadSl = t.closest('[data-ts-load-slot]');
+      if (loadSl){
+        var li = Number(loadSl.getAttribute('data-ts-load-slot'));
+        var st = window.RM_CT ? window.RM_CT.getState() : { slots:[] };
+        if (st.slots && st.slots[li]){
+          draft = makeDraftFromSlot(st.slots[li]);
+          history = [];
+          inlineConfirm = null;
+          statusMsg = 'Loaded "' + draft.name + '" into editor.';
+          render();
+        }
+        return;
+      }
+
+      var useSl = t.closest('[data-ts-use-slot]');
+      if (useSl){
+        activateSlot(Number(useSl.getAttribute('data-ts-use-slot')));
+        return;
+      }
+
+      var saveTo = t.closest('[data-ts-save-to]');
+      if (saveTo){
+        performSave(false, Number(saveTo.getAttribute('data-ts-save-to')));
+        return;
+      }
+
+      var repBtn = t.closest('[data-ts-replace]');
+      if (repBtn && inlineConfirm && inlineConfirm.cb){
+        var ri = Number(repBtn.getAttribute('data-ts-replace'));
+        var cb = inlineConfirm.cb;
+        inlineConfirm = null;
+        cb(ri);
+        return;
+      }
+
+      var actBtn = t.closest('[data-ts-act]');
+      if (actBtn){
+        var a = actBtn.getAttribute('data-ts-act');
+        if (a === 'guide'){
+          var g = $('rm-tg-open');
+          if (g) g.click();
+        } else if (a === 'customise-preset'){
+          var fk2 = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+          draft = makeDraftFromPreset(fk2);
+          draft.name = (draft.name + ' Custom').slice(0, 24);
+          history = [];
+          mode = 'custom';
+          userChoseMode = true;
+          statusMsg = 'Copied Era Preset into Custom Tactics. Adjust roles or shape and click Save & Use.';
+          render();
+        } else if (a === 'load-starter'){
+          var sel = $('ts-starter');
+          if (sel && sel.value){
+            remember();
+            var fresh = makeDraftFromPreset(sel.value);
+            draft.tokens = fresh.tokens;
+            draft.source = fresh.source;
+            if (!draft.id) draft.name = fresh.name;
+            statusMsg = 'Loaded ' + fresh.name + ' shape. Click Save & Use This Tactic when ready.';
+            render();
+          }
+        } else if (a === 'assign'){
+          remember();
+          assignBest(draft.tokens);
+          statusMsg = 'Assigned best-fitting players from your squad.';
+          render();
+        } else if (a === 'mirror'){
+          remember();
+          draft.tokens.forEach(function(x){ if (x.band != null) x.ch = 4 - x.ch; });
+          statusMsg = 'Mirrored shape left to right.';
+          render();
+        } else if (a === 'undo'){
+          if (history.length){ draft = history.pop(); statusMsg = 'Undid last change.'; render(); }
+        } else if (a === 'clear'){
+          remember();
+          draft.tokens.forEach(function(x){ x.band = null; x.ch = null; });
+          selected = 0;
+          statusMsg = 'Pitch cleared. Select an unplaced player and click a cell.';
+          render();
+        } else if (a === 'save-use'){
+          performSave(true, null);
+        } else if (a === 'save-only'){
+          performSave(false, null);
+        } else if (a === 'rename' && draft && draft.id){
+          inlineConfirm = { kind:'rename', value:draft.name };
+          render();
+        } else if (a === 'duplicate' && draft && draft.id){
+          var base = draft.name.slice(0, 19), nm = base + ' copy', n = 2;
+          while (nameValidationError(nm, null)){ nm = draft.name.slice(0, 17) + ' copy ' + n; n++; }
+          draft = clone(draft);
+          draft.id = null;
+          draft.name = nm;
+          performSave(false, null);
+        } else if (a === 'delete' && draft && draft.id){
+          inlineConfirm = { kind:'delete', name:draft.name };
+          render();
+        } else if (a === 'confirm-no'){
+          inlineConfirm = null;
+          render();
+        } else if (a === 'confirm-yes' && inlineConfirm){
+          if (inlineConfirm.kind === 'rename'){
+            var inp = $('ts-rename-inp');
+            var nv = inp ? inp.value.trim() : '';
+            var rErr = nameValidationError(nv, draft.id);
+            if (rErr){ statusMsg = rErr; render(); return; }
+            window.RM_CT.renameSlot(draft.id, nv);
+            draft.name = nv;
+            statusMsg = 'Renamed to "' + nv + '".';
+            inlineConfirm = null;
+            render();
+          } else if (inlineConfirm.kind === 'delete'){
+            var dn = draft.name;
+            window.RM_CT.deleteSlot(draft.id);
+            draft.id = null;
+            statusMsg = 'Deleted "' + dn + '".';
+            inlineConfirm = null;
+            safe(function(){ if (typeof window.rmCtdCareer === 'function') window.rmCtdCareer('sync'); });
+            render();
+          }
+        }
+      }
+    });
+
+    shell.addEventListener('input', function(e){
+      if (e.target && e.target.id === 'ts-name-inp' && draft){
+        draft.name = e.target.value;
+      }
+    });
+
+    shell.addEventListener('change', function(e){
+      if (e.target && e.target.id === 'ts-player-sel' && draft){
+        var tk = draft.tokens[selected];
+        var pid = e.target.value;
+        var p = findPlayer(pid);
+        if (!tk || !p) return;
+        remember();
+        var other = draft.tokens.filter(function(x){ return x !== tk && String(x.playerId) === String(p.id); })[0];
+        if (other) other.playerId = tk.playerId;
+        tk.playerId = p.id;
+        statusMsg = (p.n || p.name) + ' assigned to position.';
+        render();
+      }
+    });
+
+    /* Drag & drop on Custom pitch */
+    shell.addEventListener('pointerdown', function(e){
+      if (mode !== 'custom' || e.button !== 0) return;
+      var tk = e.target.closest('[data-ts-token]');
+      if (!tk) return;
+      suppressClick = false;
+      drag = { i:Number(tk.getAttribute('data-ts-token')), x:e.clientX, y:e.clientY, id:e.pointerId, active:false, ghost:null, el:tk };
+    });
+    document.addEventListener('pointermove', function(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.active){
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 7) return;
+        drag.active = true;
+        var g = document.createElement('div');
+        g.className = 'ts-ghost';
+        g.textContent = drag.el.querySelector('.ts-token-name') ? drag.el.querySelector('.ts-token-name').textContent : 'Player';
+        document.body.appendChild(g);
+        drag.ghost = g;
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+      shell.querySelectorAll('.ts-drop').forEach(function(x){ x.classList.remove('ts-drop'); });
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var cell = under && under.closest('#rm-ts-shell .ts-cell');
+      if (cell && !cell.classList.contains('ts-disabled')) cell.classList.add('ts-drop');
+    }, { passive:false });
+    function finishDrag(e, cancel){
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (d.ghost) d.ghost.remove();
+      shell.querySelectorAll('.ts-drop').forEach(function(x){ x.classList.remove('ts-drop'); });
+      if (!d.active || cancel) return;
+      suppressClick = true;
+      var under = document.elementFromPoint(e.clientX, e.clientY);
+      var cell = under && under.closest('#rm-ts-shell .ts-cell');
+      if (cell && !cell.classList.contains('ts-disabled')){
+        moveToken(d.i, Number(cell.getAttribute('data-ts-band')), Number(cell.getAttribute('data-ts-ch')));
+      }
+    }
+    document.addEventListener('pointerup', function(e){ finishDrag(e, false); });
+    document.addEventListener('pointercancel', function(e){ finishDrag(e, true); });
+  }
+
+  function mount(){
+    var vt = $('v-tactics');
+    if (!vt || $('rm-ts-shell')) return;
+    shell = document.createElement('section');
+    shell.id = 'rm-ts-shell';
+    shell.setAttribute('aria-label', 'Tactics Studio');
+    vt.insertBefore(shell, vt.firstChild);
+    bindEvents();
+    render();
+  }
+
+  /* Hook into view switches & tactics refreshes without overriding gotoView */
+  function hook(){
+    mount();
+    var vt = $('v-tactics');
+    if (vt && typeof MutationObserver === 'function' && !vt._rmTsObs){
+      vt._rmTsObs = new MutationObserver(function(){
+        if (vt.classList.contains('active')){
+          userChoseMode = false;
+          mount();
+          render();
+        }
+      });
+      vt._rmTsObs.observe(vt, { attributes:true, attributeFilter:['class'] });
+    }
+    if (typeof window.renderFormationSheet === 'function' && !window.renderFormationSheet._rmTsHooked){
+      var origRfs = window.renderFormationSheet;
+      window.renderFormationSheet = function(){
+        var r = origRfs.apply(this, arguments);
+        if (shell) render();
+        return r;
+      };
+      window.renderFormationSheet._rmTsHooked = true;
+    }
+    if (typeof window.rmCtdCareer === 'function' && !window.rmCtdCareer._rmTsHooked){
+      var origCar = window.rmCtdCareer;
+      window.rmCtdCareer = function(kind){
+        var r = origCar.apply(this, arguments);
+        if (kind === 'load' || kind === 'fresh'){
+          draft = null;
+          history = [];
+          userChoseMode = false;
+        }
+        if (shell) render();
+        return r;
+      };
+      window.rmCtdCareer._rmTsHooked = true;
+    }
+  }
+
+  window.RM_TS = {
+    render: render,
+    setMode: function(m){ mode = m; userChoseMode = true; if (m === 'custom') ensureDraft(); render(); },
+    getMode: function(){ return mode; },
+    evaluateVsTacticsOfDay: evaluateVsTacticsOfDay,
+    presetAsTactic: presetAsTactic
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
+  else hook();
 })();
 
 </script>
