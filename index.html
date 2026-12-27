@@ -2890,6 +2890,964 @@ body.theme-ninety #v-tactics #rm-ctd-open,body.theme-ninety #v-lineup #rm-ctd-li
 }
 
 </style>
+
+<style id="rm-match-chalkboard-css">
+/* RetroMatch Touchline Chalkboard Modal (In-Match Tactics) */
+#rm-cb-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:10040;
+  background:rgba(7,11,9,0.80);
+  backdrop-filter:blur(2px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  box-sizing:border-box;
+}
+#rm-cb-backdrop[hidden]{display:none !important;}
+
+#rm-cb-modal{
+  width:min(1180px, calc(100vw - 28px));
+  max-height:calc(100vh - 20px);
+  background:
+    radial-gradient(ellipse at 22% 18%, rgba(255,255,255,0.045), transparent 55%),
+    radial-gradient(ellipse at 78% 82%, rgba(255,255,255,0.035), transparent 50%),
+    linear-gradient(160deg, #1a2a23 0%, #14221c 55%, #111c17 100%);
+  color:#f3efe2;
+  border:5px solid #5c3e23;
+  box-shadow:
+    inset 0 0 0 1px rgba(244,240,224,0.16),
+    inset 0 0 38px rgba(0,0,0,0.45),
+    0 20px 55px rgba(0,0,0,0.72);
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  font-family:var(--font-ui, "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  box-sizing:border-box;
+}
+#rm-cb-modal *, #rm-cb-modal *::before, #rm-cb-modal *::after{box-sizing:border-box;}
+
+/* Header */
+.cb-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 14px 7px;
+  border-bottom:1px dashed rgba(243,239,226,0.22);
+  background:rgba(0,0,0,0.18);
+  flex:0 0 auto;
+}
+.cb-head-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex-wrap:wrap;
+}
+.cb-title{
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:0.09em;
+  text-transform:uppercase;
+  color:#f7f3e3;
+  text-shadow:0 1px 0 rgba(0,0,0,0.5);
+  white-space:nowrap;
+}
+.cb-score-pill{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  color:#f5d76e;
+  background:rgba(245,215,110,0.12);
+  border:1px solid rgba(245,215,110,0.36);
+  border-radius:4px;
+  padding:2px 8px;
+  white-space:nowrap;
+}
+.cb-ten-pill{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:0.05em;
+  color:#ffd6d1;
+  background:rgba(220,76,65,0.26);
+  border:1px solid rgba(240,128,116,0.55);
+  border-radius:4px;
+  padding:2px 7px;
+  white-space:nowrap;
+}
+.cb-head-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.cb-active-pill{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:0.03em;
+  color:#d9f7e4;
+  background:rgba(123,227,156,0.14);
+  border:1px solid rgba(123,227,156,0.42);
+  border-radius:4px;
+  padding:3px 9px;
+  white-space:nowrap;
+}
+.cb-active-pill.is-tweak{
+  color:#fff2bd;
+  background:rgba(245,215,110,0.16);
+  border-color:rgba(245,215,110,0.5);
+}
+.cb-pause-note{
+  font-size:11px;
+  color:rgba(243,239,226,0.68);
+  white-space:nowrap;
+}
+
+/* Quick Switcher Strip */
+.cb-switch-bar{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:6px 14px;
+  border-bottom:1px dashed rgba(243,239,226,0.18);
+  background:rgba(0,0,0,0.10);
+  flex:0 0 auto;
+  flex-wrap:wrap;
+}
+.cb-switch-group{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+}
+.cb-switch-label{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(243,239,226,0.62);
+  margin-right:2px;
+  white-space:nowrap;
+}
+.cb-switch-sep{
+  width:1px;
+  height:18px;
+  background:rgba(243,239,226,0.2);
+}
+.cb-sw-btn{
+  appearance:none;
+  background:rgba(243,239,226,0.06);
+  color:#ebe6d6;
+  border:1px solid rgba(243,239,226,0.24);
+  border-radius:4px;
+  padding:3px 8px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  line-height:1.25;
+  transition:background 0.12s, border-color 0.12s, color 0.12s;
+  white-space:nowrap;
+}
+.cb-sw-btn:hover{
+  background:rgba(243,239,226,0.14);
+  border-color:rgba(243,239,226,0.48);
+}
+.cb-sw-btn.is-on{
+  background:rgba(123,227,156,0.22);
+  border-color:#7be39c;
+  color:#ffffff;
+}
+.cb-sw-btn.is-custom.is-on{
+  background:rgba(245,215,110,0.22);
+  border-color:#f5d76e;
+  color:#fff8dc;
+}
+.cb-sw-empty{
+  font-size:11px;
+  color:rgba(243,239,226,0.52);
+  font-style:italic;
+}
+
+/* Main 2-column Body */
+.cb-body{
+  display:grid;
+  grid-template-columns:minmax(0, 1.12fr) minmax(0, 1fr);
+  gap:12px;
+  padding:10px 14px;
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+}
+
+/* Left: Chalkboard Pitch Column */
+.cb-pitch-col{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  gap:6px;
+}
+.cb-pitch-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex:0 0 auto;
+}
+.cb-shape-badge{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.05em;
+  color:#f5d76e;
+}
+.cb-pitch-hint{
+  font-size:11px;
+  color:rgba(243,239,226,0.72);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cb-pitch-tools{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
+.cb-mini-btn{
+  appearance:none;
+  background:rgba(243,239,226,0.08);
+  color:#f3efe2;
+  border:1px solid rgba(243,239,226,0.28);
+  border-radius:4px;
+  padding:2px 8px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.cb-mini-btn:hover:not(:disabled){
+  background:rgba(243,239,226,0.18);
+  border-color:rgba(243,239,226,0.55);
+}
+.cb-mini-btn:disabled{
+  opacity:0.38;
+  cursor:default;
+}
+
+/* The 6x5 Chalk Pitch */
+.cb-pitch-wrap{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(36,68,52,0.42), rgba(16,32,25,0.78)),
+    #14281f;
+  border:2px solid rgba(243,239,226,0.42);
+  border-radius:6px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  padding:6px 8px 5px;
+}
+.cb-pitch-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.cb-grid{
+  position:relative;
+  z-index:2;
+  flex:1 1 auto;
+  min-height:0;
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  grid-template-rows:repeat(6, minmax(0, 1fr));
+  gap:4px;
+}
+.cb-cell{
+  position:relative;
+  border:1px dashed rgba(243,239,226,0.13);
+  border-radius:5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:0;
+  transition:background 0.1s, border-color 0.1s;
+}
+.cb-cell.is-invalid{
+  border-color:transparent;
+  pointer-events:none;
+}
+.cb-cell.is-drop-ready{
+  cursor:pointer;
+  border-color:rgba(245,215,110,0.34);
+  background:rgba(245,215,110,0.05);
+}
+.cb-cell.is-drop-ready:hover{
+  border-color:#f5d76e;
+  background:rgba(245,215,110,0.14);
+}
+.cb-cell.is-drag-over{
+  border-color:#7be39c !important;
+  background:rgba(123,227,156,0.20) !important;
+}
+
+/* Player Node on Chalkboard */
+.cb-node{
+  width:100%;
+  height:100%;
+  max-height:58px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  padding:2px 4px;
+  border-radius:5px;
+  background:rgba(16,28,22,0.86);
+  border:1.5px solid rgba(243,239,226,0.45);
+  color:#f5f2e6;
+  cursor:pointer;
+  text-align:center;
+  position:relative;
+  transition:transform 0.1s, border-color 0.12s, box-shadow 0.12s;
+  user-select:none;
+}
+.cb-node:hover{
+  border-color:#f5d76e;
+  background:rgba(24,42,33,0.95);
+}
+.cb-node.is-selected{
+  border-color:#f5d76e;
+  box-shadow:0 0 0 2px rgba(245,215,110,0.42), 0 4px 12px rgba(0,0,0,0.4);
+  background:rgba(34,54,40,0.96);
+}
+.cb-node.is-swap-target{
+  border-style:dashed;
+  border-color:#7be39c;
+  box-shadow:0 0 0 1px rgba(123,227,156,0.35);
+}
+.cb-node.fit-nat{border-color:#7be39c;}
+.cb-node.fit-good{border-color:#f5d76e;}
+.cb-node.fit-oop{border-color:#f08074;}
+
+.cb-node-top{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  width:100%;
+  min-width:0;
+}
+.cb-shirt{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:18px;
+  height:17px;
+  padding:0 3px;
+  border-radius:3px;
+  background:rgba(243,239,226,0.16);
+  color:#f5d76e;
+  font-size:10.5px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.cb-name{
+  font-size:11px;
+  font-weight:700;
+  color:#ffffff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+.cb-role-txt{
+  font-size:9.5px;
+  color:rgba(243,239,226,0.78);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+  line-height:1.15;
+}
+.cb-badges{
+  position:absolute;
+  top:2px;
+  right:3px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+.cb-dot-yel{
+  width:7px;
+  height:9px;
+  border-radius:1px;
+  background:#f5d76e;
+  border:1px solid #3a2e05;
+  display:inline-block;
+}
+.cb-dot-legs{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#f08074;
+  display:inline-block;
+}
+.cb-dot-hot{
+  font-size:9px;
+  font-weight:900;
+  color:#7be39c;
+  line-height:1;
+}
+
+/* Goalkeeper Row inside Pitch */
+.cb-gk-row{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:4px;
+  flex:0 0 auto;
+}
+.cb-gk-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 12px;
+  border-radius:4px;
+  background:rgba(16,28,22,0.88);
+  border:1.5px solid #7be39c;
+  color:#f3efe2;
+  font-size:11px;
+  font-weight:700;
+}
+.cb-gk-chip .cb-shirt{
+  background:rgba(123,227,156,0.22);
+  color:#d9f7e4;
+}
+.cb-gk-stat{
+  font-size:10px;
+  color:rgba(243,239,226,0.72);
+  font-weight:600;
+}
+
+/* Right Column: Selected Player + Instructions + Live Matchup */
+.cb-right-col{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height:0;
+  overflow:hidden;
+}
+.cb-card{
+  background:rgba(10,18,14,0.44);
+  border:1px dashed rgba(243,239,226,0.24);
+  border-radius:6px;
+  padding:7px 10px;
+  flex:0 0 auto;
+}
+.cb-card-h{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:5px;
+}
+.cb-card-title{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#f5d76e;
+}
+
+/* Selected Player Bar */
+.cb-sel-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:5px;
+}
+.cb-sel-who{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:#ffffff;
+}
+.cb-fit-pill{
+  font-size:10px;
+  font-weight:800;
+  padding:1px 6px;
+  border-radius:3px;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+.cb-fit-pill.fit-nat{background:rgba(123,227,156,0.2);color:#9df0b8;border:1px solid rgba(123,227,156,0.45);}
+.cb-fit-pill.fit-good{background:rgba(245,215,110,0.2);color:#fae28c;border:1px solid rgba(245,215,110,0.45);}
+.cb-fit-pill.fit-oop{background:rgba(240,128,116,0.22);color:#ffb3ab;border:1px solid rgba(240,128,116,0.5);}
+.cb-live-stat{
+  font-size:10.5px;
+  color:rgba(243,239,226,0.78);
+}
+.cb-swap-btn{
+  appearance:none;
+  background:rgba(243,239,226,0.08);
+  color:#f3efe2;
+  border:1px solid rgba(243,239,226,0.32);
+  border-radius:4px;
+  padding:2px 8px;
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.cb-swap-btn.is-on{
+  background:rgba(123,227,156,0.24);
+  border-color:#7be39c;
+  color:#ffffff;
+}
+.cb-role-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.cb-role-btn{
+  appearance:none;
+  background:rgba(243,239,226,0.06);
+  color:#e8e3d2;
+  border:1px solid rgba(243,239,226,0.24);
+  border-radius:4px;
+  padding:3px 7px;
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+}
+.cb-role-btn:hover{border-color:rgba(245,215,110,0.6);color:#ffffff;}
+.cb-role-btn.is-on{
+  background:rgba(245,215,110,0.22);
+  border-color:#f5d76e;
+  color:#fff8dc;
+}
+.cb-role-desc{
+  margin-top:4px;
+  font-size:10.5px;
+  color:rgba(243,239,226,0.72);
+  line-height:1.25;
+}
+
+/* Team Instructions Grid */
+.cb-ins-grid{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.cb-ins-row{
+  display:grid;
+  grid-template-columns:86px minmax(0, 1fr);
+  align-items:center;
+  gap:6px;
+}
+.cb-ins-lab{
+  font-size:10.5px;
+  font-weight:700;
+  color:rgba(243,239,226,0.76);
+  white-space:nowrap;
+}
+.cb-ins-opts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:3px;
+}
+.cb-chip{
+  appearance:none;
+  background:rgba(243,239,226,0.06);
+  color:#e5e0cf;
+  border:1px solid rgba(243,239,226,0.22);
+  border-radius:3px;
+  padding:2px 6.5px;
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+  line-height:1.25;
+}
+.cb-chip:hover{
+  background:rgba(243,239,226,0.14);
+  border-color:rgba(243,239,226,0.45);
+}
+.cb-chip.is-on{
+  background:rgba(123,227,156,0.22);
+  border-color:#7be39c;
+  color:#ffffff;
+}
+.cb-special-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  padding-top:4px;
+  margin-top:2px;
+  border-top:1px dashed rgba(243,239,226,0.15);
+}
+.cb-select{
+  background:#15241d;
+  color:#f3efe2;
+  border:1px solid rgba(243,239,226,0.3);
+  border-radius:3px;
+  padding:2px 6px;
+  font-size:10.5px;
+  font-weight:600;
+  max-width:190px;
+}
+
+/* Live Matchup Readout Card */
+.cb-readout-card{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+}
+.cb-matchup-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.cb-opp-label{
+  font-size:11.5px;
+  font-weight:800;
+  color:#f3efe2;
+  letter-spacing:0.03em;
+}
+.cb-verdict{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.cb-verdict.v-strong{background:rgba(123,227,156,0.24);color:#a7f5c0;border:1px solid #7be39c;}
+.cb-verdict.v-slight{background:rgba(163,230,152,0.18);color:#ccf5c4;border:1px solid rgba(163,230,152,0.55);}
+.cb-verdict.v-even{background:rgba(245,215,110,0.18);color:#fae28c;border:1px solid rgba(245,215,110,0.48);}
+.cb-verdict.v-vuln{background:rgba(240,128,116,0.22);color:#ffb3ab;border:1px solid #f08074;}
+.cb-matchup-why{
+  font-size:11px;
+  color:rgba(243,239,226,0.84);
+  line-height:1.3;
+  margin:0;
+}
+.cb-fam-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:10.5px;
+  color:rgba(243,239,226,0.74);
+  padding-top:3px;
+  border-top:1px dashed rgba(243,239,226,0.14);
+}
+.cb-fam-bar strong{color:#f5d76e;}
+
+/* Footer */
+.cb-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:8px 14px;
+  border-top:1px dashed rgba(243,239,226,0.22);
+  background:rgba(0,0,0,0.22);
+  flex:0 0 auto;
+}
+.cb-foot-note{
+  font-size:11px;
+  color:rgba(243,239,226,0.72);
+}
+.cb-foot-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.cb-btn-cancel{
+  appearance:none;
+  background:rgba(243,239,226,0.08);
+  color:#f3efe2;
+  border:1px solid rgba(243,239,226,0.34);
+  border-radius:5px;
+  padding:6px 14px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.cb-btn-cancel:hover{background:rgba(243,239,226,0.16);}
+.cb-btn-apply{
+  appearance:none;
+  background:linear-gradient(180deg, #3da365 0%, #2b7d4c 100%);
+  color:#ffffff;
+  border:1px solid #84eba6;
+  border-radius:5px;
+  padding:6px 18px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 2px 10px rgba(43,125,76,0.45);
+}
+.cb-btn-apply:hover{background:linear-gradient(180deg, #48b573 0%, #338f58 100%);}
+
+/* Live HUD button polish */
+#rm-lt-open.cb-hud-btn{
+  background:#1d352a !important;
+  color:#f5d76e !important;
+  border:1px solid #7be39c !important;
+  font-weight:800 !important;
+}
+
+/* Mobile / Phone responsive (390x844) */
+@media (max-width: 820px){
+  #rm-cb-backdrop{
+    padding:0;
+    align-items:stretch;
+    justify-content:stretch;
+  }
+  #rm-cb-modal{
+    width:100vw;
+    max-width:100vw;
+    height:100vh;
+    max-height:100vh;
+    border-radius:0;
+    border-width:3px;
+  }
+  .cb-head{
+    padding:8px 10px 6px;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:5px;
+  }
+  .cb-head-right{
+    width:100%;
+    justify-content:space-between;
+  }
+  .cb-pause-note{display:none;}
+  .cb-switch-bar{
+    padding:6px 10px;
+    gap:6px;
+  }
+  .cb-switch-sep{display:none;}
+  .cb-body{
+    grid-template-columns:1fr;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:8px 10px 16px;
+    gap:10px;
+  }
+  .cb-pitch-wrap{
+    min-height:330px;
+  }
+  .cb-node{
+    max-height:52px;
+    padding:2px 2px;
+  }
+  .cb-name{font-size:10px;}
+  .cb-role-txt{font-size:8.5px;}
+  .cb-right-col{
+    overflow:visible;
+  }
+  .cb-ins-row{
+    grid-template-columns:76px minmax(0, 1fr);
+  }
+  .cb-foot{
+    position:sticky;
+    bottom:0;
+    z-index:5;
+    padding:8px 10px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:6px;
+  }
+  .cb-foot-note{display:none;}
+  .cb-foot-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:8px;
+  }
+  .cb-btn-cancel, .cb-btn-apply{
+    width:100%;
+    padding:9px 10px;
+    text-align:center;
+  }
+}
+
+
+/* High-specificity chalkboard theme lock (beats global body.theme-match / theme-ninety button rules) */
+html body #rm-cb-backdrop #rm-cb-modal button,
+html body #rm-cb-backdrop #rm-cb-modal select{
+  font-family:var(--font-ui, "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif) !important;
+  text-transform:none !important;
+  letter-spacing:0.02em !important;
+  min-height:0 !important;
+  box-shadow:none !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-sw-btn{
+  background:rgba(243,239,226,0.07) !important;
+  color:#e9e4d3 !important;
+  border:1px solid rgba(243,239,226,0.28) !important;
+  padding:3px 9px !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  border-radius:4px !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-sw-btn:hover{
+  background:rgba(243,239,226,0.16) !important;
+  border-color:rgba(243,239,226,0.52) !important;
+  color:#ffffff !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-sw-btn.is-on{
+  background:rgba(123,227,156,0.26) !important;
+  border-color:#7be39c !important;
+  color:#ffffff !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-sw-btn.is-custom.is-on{
+  background:rgba(245,215,110,0.26) !important;
+  border-color:#f5d76e !important;
+  color:#fff8dc !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-mini-btn,
+html body #rm-cb-backdrop #rm-cb-modal button.cb-swap-btn{
+  background:rgba(243,239,226,0.08) !important;
+  color:#f3efe2 !important;
+  border:1px solid rgba(243,239,226,0.32) !important;
+  padding:3px 9px !important;
+  font-size:10.5px !important;
+  font-weight:700 !important;
+  border-radius:4px !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-swap-btn.is-on{
+  background:rgba(123,227,156,0.28) !important;
+  border-color:#7be39c !important;
+  color:#ffffff !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-role-btn{
+  background:rgba(243,239,226,0.07) !important;
+  color:#e5e0cf !important;
+  border:1px solid rgba(243,239,226,0.26) !important;
+  padding:3px 8px !important;
+  font-size:10.5px !important;
+  font-weight:700 !important;
+  border-radius:4px !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-role-btn.is-on{
+  background:rgba(245,215,110,0.26) !important;
+  border-color:#f5d76e !important;
+  color:#fff9de !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-chip{
+  background:rgba(243,239,226,0.06) !important;
+  color:#e2ddcc !important;
+  border:1px solid rgba(243,239,226,0.24) !important;
+  padding:2.5px 7px !important;
+  font-size:10.5px !important;
+  font-weight:700 !important;
+  border-radius:3px !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-chip:hover:not(:disabled){
+  background:rgba(243,239,226,0.14) !important;
+  border-color:rgba(243,239,226,0.48) !important;
+  color:#ffffff !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-chip.is-on{
+  background:rgba(123,227,156,0.28) !important;
+  border-color:#7be39c !important;
+  color:#ffffff !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button:disabled{
+  opacity:0.42 !important;
+  cursor:default !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal select.cb-select{
+  background:#14231c !important;
+  color:#f3efe2 !important;
+  border:1px solid rgba(243,239,226,0.34) !important;
+  padding:2.5px 7px !important;
+  font-size:10.5px !important;
+  font-weight:600 !important;
+  border-radius:3px !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-btn-cancel{
+  background:rgba(243,239,226,0.09) !important;
+  color:#f3efe2 !important;
+  border:1px solid rgba(243,239,226,0.36) !important;
+  padding:6px 14px !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  border-radius:5px !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.04em !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-btn-apply{
+  background:linear-gradient(180deg, #3da365 0%, #2b7d4c 100%) !important;
+  color:#ffffff !important;
+  border:1px solid #84eba6 !important;
+  padding:6px 18px !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  border-radius:5px !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.05em !important;
+  box-shadow:0 2px 10px rgba(43,125,76,0.45) !important;
+}
+html body #rm-cb-backdrop #rm-cb-modal button.cb-btn-apply:hover{
+  background:linear-gradient(180deg, #48b573 0%, #338f58 100%) !important;
+}
+@media (max-width: 820px){
+  html body #rm-cb-backdrop #rm-cb-modal .cb-body{
+    display:flex !important;
+    flex-direction:column !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    gap:10px !important;
+  }
+  html body #rm-cb-backdrop #rm-cb-modal .cb-pitch-col{
+    flex:0 0 auto !important;
+  }
+  html body #rm-cb-backdrop #rm-cb-modal .cb-pitch-wrap{
+    height:340px !important;
+    min-height:340px !important;
+    flex:0 0 auto !important;
+  }
+  html body #rm-cb-backdrop #rm-cb-modal .cb-shape-badge{white-space:nowrap !important;}
+  html body #rm-cb-backdrop #rm-cb-modal .cb-pitch-hint{display:none !important;}
+  html body #rm-cb-backdrop #rm-cb-modal .cb-right-col{
+    flex:0 0 auto !important;
+    overflow:visible !important;
+  }
+  html body #rm-cb-backdrop #rm-cb-modal button.cb-btn-cancel,
+  html body #rm-cb-backdrop #rm-cb-modal button.cb-btn-apply{
+    padding:9px 10px !important;
+  }
+}
+
+</style>
 </head><body class="rm-startup">
 <title>RetroMatch</title>
 <style>
@@ -84058,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v641'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v642'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -114456,7 +115414,7 @@ try {
   function ctActive(){
     if (isIntl()) return null;
     var lv = safe(function(){ return typeof live !== 'undefined' ? live : null; }, null);
-    if (lv && lv.ctSuspended) return null;
+    if (lv && lv.ctSuspended) return null; if (lv && lv.ctLiveTactic) return lv.ctLiveTactic;
     var id = (lv && lv.ctOverride) ? lv.ctOverride : ST.activeId;
     if (!id) return null;
     var sl = findSlot(id);
@@ -115469,6 +116427,7 @@ try {
     if (lv){
       delete lv.ctOverride;
       delete lv.ctSuspended;
+      delete lv.ctLiveTactic;
       delete lv.ctSlots;
     }
     if (ST.activeId) mirrorStyles();
@@ -118792,6 +119751,1111 @@ try {
   window.RM_LS = {sync:sync, model:model, swap:swap, commitAssignments:commitAssignments, refresh:refreshIfNeeded};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
   else install();
+})();
+
+
+/* RetroMatch Touchline Chalkboard Modal (In-Match Tactics) */
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+  function clone(x){ return x == null ? x : JSON.parse(JSON.stringify(x)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safe(fn, d){ try { var v = fn(); return v == null ? d : v; } catch(e){ return d; } }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function yr(){ return safe(function(){ return eraTacticsYear(); }, 1986); }
+  function isGK(p){ return !!p && (p.slot === 'GK' || /goalkeeper/i.test(p.pos || '')); }
+  function surname(p){
+    if (!p) return 'Unassigned';
+    var parts = String(p.n || p.name || '').trim().split(/\s+/);
+    return parts[parts.length - 1] || 'Player';
+  }
+  function val(p, a){ return p ? safe(function(){ return v427Val(p, a); }, 10) : 10; }
+  function liveObj(){ return safe(function(){ return (typeof live !== 'undefined' && live && !live.finished) ? live : null; }, null); }
+  function liveRunning(){ return safe(function(){ return typeof tickTimer !== 'undefined' && !!tickTimer; }, false); }
+  function atHalfTime(){
+    var b = $('btn-pause');
+    return !!(b && /2ND/.test(b.textContent || ''));
+  }
+  function matchViewOn(){
+    var v = $('v-match');
+    return !!(v && v.classList.contains('active') && getComputedStyle(v).display !== 'none');
+  }
+
+  var R = {
+    sweeper:['Sweeper',['tackling','heading'],'def',0,0,'Covers space behind the defence. Disables the offside trap.'],
+    libero:['Libero',['passing','pace'],'def',0,-1,'Starts attacks from deep; leaves space if caught forward.'],
+    cb:['Centre-back',['tackling','heading'],'def',0,0,'Balanced central cover. Holds the defensive line.'],
+    stopper:['Stopper',['tackling','pace'],'def',0,-0.55,'Steps out to challenge a danger man, especially with man-marking.'],
+    fullback:['Full-back',['tackling','stamina'],'def',0,-0.25,'Protects the flank; provides less attacking width.'],
+    wingback:['Wing-back',['pace','stamina'],'def',0.25,-1.35,'Adds width and crosses; leaves space behind and runs hard.'],
+    sit:['Sitting CM',['tackling','passing'],'mid',0,0,'Shields the defence; makes fewer forward runs.'],
+    central:['Central CM',['passing','stamina'],'mid',0,-0.55,'Links defence and attack with simple passing options.'],
+    box:['Box-to-box CM',['stamina','passing'],'mid',0.15,-1.15,'Supports both ends of the pitch; a tiring role.'],
+    playmaker:['Playmaker',['passing','shooting'],'mid',0,-0.45,'Creates through balls; can be marked out by holding midfielders.'],
+    wide:['Wide midfielder',['stamina','tackling'],'mid',0,0.65,'Tracks back to help defend; makes fewer high attacks.'],
+    winger:['High winger',['pace','passing'],'att',0.3,-1.1,'Stays wide and delivers crosses; leaves the flank exposed.'],
+    inside:['Inside forward',['passing','shooting'],'att',-0.85,-0.85,'Cuts inside to threaten centrally; provides less width.'],
+    target:['Target man',['heading','strength'],'att',0,0.35,'Holds up the ball and offers an aerial outlet.'],
+    poacher:['Poacher',['shooting','pace'],'att',0.35,-0.8,'Finishes chances in the box; does little defensive work.'],
+    deep:['Deep-lying forward',['passing','shooting'],'att',0,0.9,'Drops deep to create; leaves fewer players in the box.']
+  };
+  var WIDE = ['fullback','wingback','wide','winger','inside'];
+  var TABLE = [
+    ['sweeper','libero'],
+    ['cb','stopper','fullback','wingback'],
+    ['sit','box','wide','wingback'],
+    ['central','box','sit','playmaker','wide','wingback'],
+    ['playmaker','deep','winger','inside','wide'],
+    ['target','poacher','deep','winger','inside']
+  ];
+  function allowed(b, c){
+    if (b < 0 || b > 5 || c < 0 || c > 4) return [];
+    var outer = (c === 0 || c === 4);
+    if (b === 0 && outer) return [];
+    return TABLE[b].filter(function(r){ return outer ? WIDE.indexOf(r) >= 0 : WIDE.indexOf(r) < 0; });
+  }
+  function defaultRole(b, c){ return allowed(b, c)[0] || null; }
+
+  var CONTROLS = [
+    ['approach','Approach',[['defensive','Defensive'],['balanced','Balanced'],['attacking','Attacking']]],
+    ['line','Def. line',[['deep','Deep'],['standard','Standard'],['high','High'],['trap','High + trap']]],
+    ['press','Pressing',[['low','Low'],['standard','Standard'],['high','High']]],
+    ['marking','Marking',[['man','Man'],['zonal','Zonal']]],
+    ['width','Width',[['narrow','Narrow'],['balanced','Balanced'],['wide','Wide']]],
+    ['passing','Passing',[['short','Short'],['mixed','Mixed'],['direct','Direct'],['counter','Counter']]],
+    ['tempo','Tempo',[['slow','Slow'],['normal','Normal'],['fast','Fast']]],
+    ['setPieces','Set pieces',[['balanced','Balanced'],['aerial','Aerial'],['short','Short'],['free','Free kicks'],['protect','Guard']]]
+  ];
+  function defIns(){
+    return { approach:'balanced', line:'standard', press:'standard', marking:'man', width:'balanced', passing:'mixed', tempo:'normal', setPieces:'balanced' };
+  }
+
+  var BACK4 = [[1,0,'fullback'],[1,1,'cb'],[1,3,'cb'],[1,4,'fullback']];
+  var BACK3 = [[1,0,'fullback'],[1,2,'cb'],[1,4,'fullback']];
+  var TWO = [[5,1,'target'],[5,3,'poacher']];
+  var THREE = [[5,0,'winger'],[5,2,'target'],[5,4,'winger']];
+  var PRESET_SHAPES = {
+    '235':['2-3-5 Pyramid',[[1,1,'cb'],[1,3,'cb'],[3,0,'wide'],[3,2,'sit'],[3,4,'wide'],[4,1,'inside'],[4,3,'inside']].concat(THREE)],
+    'wm':['WM (3-2-2-3)',BACK3.concat([[2,1,'sit'],[2,3,'sit'],[4,1,'playmaker'],[4,3,'deep']]).concat(THREE)],
+    '424':['4-2-4',BACK4.concat([[3,1,'central'],[3,3,'box'],[5,0,'winger'],[5,1,'target'],[5,3,'poacher'],[5,4,'winger']])],
+    '433':['4-3-3',BACK4.concat([[3,1,'central'],[3,2,'sit'],[3,3,'box']]).concat(THREE)],
+    'winglesswonders':['4-4-2',BACK4.concat([[3,0,'wide'],[3,1,'central'],[3,3,'box'],[3,4,'wide']]).concat(TWO)],
+    '442':['4-4-2',BACK4.concat([[3,0,'wide'],[3,1,'central'],[3,3,'box'],[3,4,'wide']]).concat(TWO)],
+    'catenaccio':['Catenaccio',[[0,2,'sweeper']].concat(BACK4).concat([[2,2,'sit'],[3,0,'wide'],[3,3,'central'],[4,4,'winger'],[5,2,'poacher']])],
+    'totalfootball':['Total Football',BACK4.concat([[3,1,'box'],[3,2,'playmaker'],[3,3,'box'],[5,0,'winger'],[5,2,'deep'],[5,4,'winger']])],
+    '352':['3-5-2',[[1,1,'cb'],[1,2,'stopper'],[1,3,'cb'],[3,0,'wingback'],[3,1,'central'],[3,2,'sit'],[3,3,'box'],[3,4,'wingback']].concat(TWO)],
+    '451':['4-5-1',BACK4.concat([[2,2,'sit'],[3,0,'wide'],[3,1,'central'],[3,3,'box'],[3,4,'wide'],[5,2,'target']])],
+    '4231':['4-2-3-1',BACK4.concat([[2,1,'sit'],[2,3,'box'],[4,0,'winger'],[4,2,'playmaker'],[4,4,'winger'],[5,2,'target']])],
+    '343':['3-4-3',[[1,1,'cb'],[1,2,'stopper'],[1,3,'cb'],[3,0,'wingback'],[3,1,'central'],[3,3,'box'],[3,4,'wingback']].concat(THREE)],
+    '532':['5-3-2',[[0,2,'sweeper'],[1,0,'wingback'],[1,1,'cb'],[1,3,'cb'],[1,4,'wingback'],[3,1,'central'],[3,2,'sit'],[3,3,'box']].concat(TWO)],
+    'diamond442':['4-4-2 Diamond',BACK4.concat([[2,2,'sit'],[3,1,'central'],[3,3,'box'],[4,2,'playmaker']]).concat(TWO)],
+    '4411':['4-4-1-1',BACK4.concat([[3,0,'wide'],[3,1,'sit'],[3,3,'box'],[3,4,'wide'],[4,2,'playmaker'],[5,2,'target']])],
+    '4141':['4-1-4-1',BACK4.concat([[2,2,'sit'],[3,0,'wide'],[3,1,'central'],[3,3,'box'],[3,4,'wide'],[5,2,'target']])]
+  };
+
+  function presetKey(k){
+    var s = String(k || '').toLowerCase();
+    if (PRESET_SHAPES[s]) return s;
+    if (/4-?2-?3-?1/.test(s)) return '4231';
+    if (/3-?5-?2/.test(s)) return '352';
+    if (/5-?3-?2/.test(s)) return '532';
+    if (/3-?4-?3/.test(s)) return '343';
+    if (/4-?5-?1/.test(s)) return '451';
+    if (/4-?3-?3/.test(s)) return '433';
+    if (/4-?2-?4/.test(s)) return '424';
+    if (/caten/.test(s)) return 'catenaccio';
+    if (/total/.test(s)) return 'totalfootball';
+    if (/diamond/.test(s)) return 'diamond442';
+    if (/4-?4-?1-?1/.test(s)) return '4411';
+    if (/4-?1-?4-?1/.test(s)) return '4141';
+    if (/wm/.test(s)) return 'wm';
+    if (/2-?3-?5|pyr/.test(s)) return '235';
+    return 'winglesswonders';
+  }
+
+  function eraPresetList(){
+    var y = yr();
+    var raw = safe(function(){ return typeof formationsForYear === 'function' ? formationsForYear(y) : null; }, null);
+    if (Array.isArray(raw) && raw.length){
+      return raw.map(function(f){
+        var k = typeof f === 'string' ? f : (f.key || f.id || 'winglesswonders');
+        var pk = presetKey(k);
+        var nm = (typeof f === 'object' && (f.short || f.name)) ? (f.short || f.name) : (PRESET_SHAPES[pk] ? PRESET_SHAPES[pk][0] : k);
+        nm = String(nm).replace(/\s+SWEEPER$/i, ' sweeper');
+        return { key: k, pk: pk, label: nm };
+      });
+    }
+    var defaults = y < 1958 ? ['wm','235'] : y < 1968 ? ['wm','424','433','winglesswonders'] : y < 1984 ? ['winglesswonders','433','catenaccio','totalfootball'] : ['winglesswonders','433','352','451'];
+    return defaults.map(function(k){ return { key:k, pk:presetKey(k), label:(PRESET_SHAPES[k] ? PRESET_SHAPES[k][0] : k) }; });
+  }
+
+  function shapeOfCells(cells){
+    var n = [0,0,0,0,0,0];
+    (cells || []).forEach(function(c){
+      if (c && c.band != null && c.band >= 0 && c.band <= 5 && !c.vacated) n[c.band]++;
+    });
+    var def = n[0] + n[1], mid = n[2] + n[3], am = n[4], fw = n[5], out = [def];
+    if (mid && am) out.push(mid, am);
+    else if (mid || am) out.push(mid + am);
+    if (fw) out.push(fw);
+    return out.filter(Boolean).join('-') || 'Shape';
+  }
+
+  function fitScore(p, cell){
+    if (!p || !cell) return 0.7;
+    if (window.RM_CT && window.RM_CT.playerCellFit){
+      return window.RM_CT.playerCellFit(p, cell);
+    }
+    return 0.85;
+  }
+  function fitClass(sc){
+    if (sc >= 0.85) return { cls:'fit-nat', label:'Natural' };
+    if (sc >= 0.65) return { cls:'fit-good', label:'Good fit' };
+    return { cls:'fit-oop', label:'Out of pos' };
+  }
+
+  function currentOnPitch(){
+    var lv = liveObj();
+    if (!lv || !Array.isArray(lv.ourXI)) return { gk:null, outfield:[], all:[], sentOffCount:0 };
+    var all = lv.ourXI.filter(Boolean);
+    var gk = all.filter(isGK)[0] || all[0] || null;
+    var outfield = all.filter(function(p){ return p !== gk; });
+    var sentOffCount = Math.max(0, 11 - all.length);
+    return { gk:gk, outfield:outfield, all:all, sentOffCount:sentOffCount };
+  }
+
+  function assignLivePlayersToCells(cells, outfield){
+    var out = clone(cells || []);
+    var byId = {};
+    outfield.forEach(function(p){ if (p && p.id != null) byId[String(p.id)] = p; });
+    var used = {};
+    // 1. Keep players already assigned to a cell if they are still on the pitch
+    out.forEach(function(c){
+      c.vacated = false;
+      if (c.playerId != null && byId[String(c.playerId)] && !used[String(c.playerId)]){
+        used[String(c.playerId)] = 1;
+      } else {
+        c.playerId = null;
+      }
+    });
+    // 2. Assign remaining on-pitch outfielders greedily by best fit
+    var pool = outfield.filter(function(p){ return p && !used[String(p.id)]; });
+    var openIdx = [];
+    out.forEach(function(c, i){ if (c.playerId == null) openIdx.push(i); });
+    while (pool.length && openIdx.length){
+      var best = null;
+      openIdx.forEach(function(ci){
+        pool.forEach(function(p, pi){
+          var sc = fitScore(p, out[ci]) * 10 + ((p.ca || 50) / 100);
+          if (!best || sc > best.sc) best = { ci:ci, pi:pi, sc:sc };
+        });
+      });
+      if (!best) break;
+      out[best.ci].playerId = pool[best.pi].id;
+      pool.splice(best.pi, 1);
+      openIdx.splice(openIdx.indexOf(best.ci), 1);
+    }
+    // 3. Any leftover cells (because of red card / 10 men) are marked vacated
+    openIdx.forEach(function(ci){
+      out[ci].playerId = null;
+      out[ci].vacated = true;
+    });
+    return out;
+  }
+
+  function insFromCurrentTactics(){
+    var ins = defIns();
+    var app = safe(function(){ return tactics && tactics.approach; }, 'balanced');
+    if (['defensive','balanced','attacking'].indexOf(app) >= 0) ins.approach = app;
+    var ds = safe(function(){ return tactics && tactics.defStyle; }, '');
+    var as = safe(function(){ return tactics && tactics.atkStyle; }, '');
+    var st = safe(function(){ return tactics && tactics.style; }, '');
+    if (ds === 'offsidetrap' || st === 'offsidetrap') ins.line = 'trap';
+    else if (ds === 'sitting') ins.line = 'deep';
+    else if (ds === 'pressing' || st === 'pressing') ins.press = 'high';
+    if (ds === 'zonal' || st === 'zonal') ins.marking = 'zonal';
+    if (as === 'longball' || st === 'longball') ins.passing = 'direct';
+    else if (as === 'counter') ins.passing = 'counter';
+    else if (as === 'passmove') ins.passing = 'short';
+    var lv = liveObj();
+    if (lv && lv.rmLT && lv.rmLT.tempo && ['slow','normal','fast'].indexOf(lv.rmLT.tempo) >= 0){
+      ins.tempo = lv.rmLT.tempo;
+    }
+    return ins;
+  }
+
+  function buildDraftFromPreset(formKey, outfield){
+    var pk = presetKey(formKey || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders'));
+    var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
+    var cells = p[1].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
+    cells = assignLivePlayersToCells(cells, outfield);
+    return {
+      mode: 'preset',
+      slotId: null,
+      source: formKey || pk,
+      name: p[0],
+      familiarity: 100,
+      cells: cells,
+      instructions: insFromCurrentTactics(),
+      dirty: false
+    };
+  }
+
+  function buildDraftFromCustom(slot, outfield){
+    var cells = assignLivePlayersToCells(slot.cells || [], outfield);
+    var ins = Object.assign(defIns(), slot.instructions || {});
+    return {
+      mode: 'custom',
+      slotId: slot.isLiveTweak ? (slot.baseSlotId || null) : slot.id,
+      source: slot.source || 'custom',
+      name: slot.name || 'Custom Tactic',
+      familiarity: typeof slot.familiarity === 'number' ? slot.familiarity : 50,
+      cells: cells,
+      instructions: ins,
+      dirty: !!slot.isLiveTweak
+    };
+  }
+
+  function currentLiveDraft(){
+    var pitch = currentOnPitch();
+    var act = window.RM_CT ? window.RM_CT.active() : null;
+    if (act){
+      return buildDraftFromCustom(act, pitch.outfield);
+    }
+    var fk = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+    return buildDraftFromPreset(fk, pitch.outfield);
+  }
+
+  function shirtMapForDraft(draft){
+    var out = {};
+    if (window.RM_CT && window.RM_CT.cellShirtMap){
+      var m = window.RM_CT.cellShirtMap({ cells: draft.cells });
+      if (m && m.byCell){
+        Object.keys(m.byCell).forEach(function(k){ out[k] = m.byCell[k] + 1; });
+        return out;
+      }
+    }
+    (draft.cells || []).forEach(function(_, i){ out[i] = i + 2; });
+    return out;
+  }
+
+  function oppInfo(){
+    var lv = liveObj();
+    if (!lv || !lv.f) return { name:'Opponent', formKey:'442', formName:'4-4-2', approach:'balanced' };
+    var opp = lv.f.opp || 'Opponent';
+    var shortOpp = safe(function(){ return typeof shortClub === 'function' ? shortClub(opp) : opp; }, opp);
+    var fk = safe(function(){ return typeof clubFormation === 'function' ? clubFormation(opp) : 'winglesswonders'; }, 'winglesswonders');
+    var fn = safe(function(){ return typeof formationName === 'function' ? formationName(fk) : (PRESET_SHAPES[presetKey(fk)] ? PRESET_SHAPES[presetKey(fk)][0] : fk); }, fk);
+    var app = lv.oppApproach || 'balanced';
+    return { name: shortOpp, fullName: opp, formKey: presetKey(fk), formName: fn, approach: app };
+  }
+
+  function evaluateVsOpponent(draft, opp){
+    var liveCells = (draft.cells || []).filter(function(c){ return c && !c.vacated; });
+    var comp = null;
+    if (window.RM_CT && window.RM_CT.compile){
+      try {
+        comp = window.RM_CT.compile({
+          id: draft.slotId || 'cb-preview',
+          name: draft.name,
+          cells: draft.cells,
+          instructions: draft.instructions,
+          familiarity: draft.familiarity
+        }, currentOnPitch().all);
+      } catch(e){}
+    }
+    var w = (comp && comp.weights) ? comp.weights : { back:4, mid:3.5, width:2.5, box:2 };
+    var cnt = (comp && comp.counts) ? comp.counts : { def:4, sweep:0, wb:0, boxCm:0, sit:0 };
+    var ins = draft.instructions || defIns();
+    var exec = (comp && comp.exec && typeof comp.exec.overall === 'number') ? comp.exec.overall : (draft.mode === 'preset' && !draft.dirty ? 1 : 0.82);
+
+    var centralMid = 0, wideAtt = 0, amCount = 0, dmCount = 0, defCount = 0;
+    liveCells.forEach(function(c){
+      if (c.band <= 1) defCount++;
+      if ((c.band === 2 || c.band === 3 || c.band === 4) && c.ch >= 1 && c.ch <= 3) centralMid++;
+      if ((c.band === 4 || c.band === 5) && (c.ch === 0 || c.ch === 4)) wideAtt++;
+      if (c.band === 4) amCount++;
+      if (c.band === 2) dmCount++;
+    });
+
+    var score = 0;
+    var reasonPos = '', reasonEven = '', reasonNeg = '';
+    var fk = opp.formKey;
+    if (fk === 'winglesswonders' || fk === '442' || fk === '4411'){
+      score = (centralMid >= 3 ? 1.15 : -0.15) + (dmCount >= 1 ? 0.55 : 0) + (amCount >= 1 ? 0.45 : 0) + (w.mid - 3.6) * 0.35;
+      reasonPos = 'Extra central midfield control pulls their flat two-man engine room out of shape.';
+      reasonEven = 'Matches their ' + opp.formName + ' across the pitch; transitions and duels decide it.';
+      reasonNeg = 'Light in midfield against their balanced ' + opp.formName + ' two-bank block.';
+    } else if (fk === '352' || fk === '532' || fk === '343'){
+      score = (wideAtt >= 2 || cnt.wb >= 2 ? 1.1 : -0.25) + (defCount >= 4 ? 0.5 : 0) + (ins.width === 'wide' ? 0.45 : 0);
+      reasonPos = 'Wide outlets pin back their wing-backs and stretch their back three.';
+      reasonEven = 'Balanced fight for the flanks and central channels against their back three.';
+      reasonNeg = 'Narrow shape lets their wing-backs overload you down both touchlines.';
+    } else if (fk === 'wm' || fk === '235'){
+      score = (defCount >= 4 ? 1.1 : -0.2) + (centralMid >= 3 ? 0.7 : 0) + (dmCount >= 1 ? 0.4 : 0);
+      reasonPos = 'Modern back-line cover and extra central midfielders break up their man-for-man marking.';
+      reasonEven = 'Evenly matched against their classic shape; individual battles tell.';
+      reasonNeg = 'Short of defensive cover against their front-loaded attack.';
+    } else if (fk === '433' || fk === 'totalfootball' || fk === '424'){
+      score = (dmCount >= 1 || cnt.sit >= 1 ? 0.95 : -0.1) + (defCount >= 4 ? 0.65 : -0.3) + (ins.press === 'high' ? 0.3 : 0);
+      reasonPos = 'Holding shield and solid back line blunt their wide forwards and hit the spaces behind.';
+      reasonEven = 'Open contest against their front three; keeping full-backs disciplined is key.';
+      reasonNeg = 'Exposed in the wide channels against their aggressive forward line.';
+    } else {
+      score = (centralMid >= 3 ? 0.8 : 0) + (defCount >= 4 ? 0.5 : -0.2) + (w.mid - 3.5) * 0.3;
+      reasonPos = 'Well-balanced shape gives you control of the middle third against their ' + opp.formName + '.';
+      reasonEven = 'Even tactical battle against their ' + opp.formName + '; execution will swing it.';
+      reasonNeg = 'Vulnerable between the lines against their ' + opp.formName + ' setup.';
+    }
+
+    // Factor opponent live approach
+    if (opp.approach === 'attacking' && (ins.passing === 'counter' || ins.line === 'deep')){
+      score += 0.45;
+      reasonPos = 'Sitting compact and springing counters punishes ' + opp.name + ' pushing men forward.';
+    } else if (opp.approach === 'defensive' && (ins.approach === 'attacking' || ins.width === 'wide')){
+      score += 0.35;
+      reasonPos = 'Stretching the pitch and pushing forward pries open ' + opp.name + ' sitting deep.';
+    }
+
+    var execAdj = (draft.mode !== 'preset' && exec < 0.85) ? -((0.85 - exec) * 1.1) : 0;
+    var finalScore = score + execAdj;
+    var verdict = finalScore >= 1.45 ? { cls:'v-strong', label:'Strong Edge' }
+                : finalScore >= 0.45 ? { cls:'v-slight', label:'Slight Edge' }
+                : finalScore > -0.60 ? { cls:'v-even', label:'Even' }
+                : { cls:'v-vuln', label:'Vulnerable' };
+    var why = finalScore >= 0.45 ? reasonPos : (finalScore > -0.60 ? reasonEven : reasonNeg);
+    return {
+      verdict: verdict,
+      why: why,
+      fam: Math.round(draft.familiarity || 0),
+      execPct: Math.round(exec * 100)
+    };
+  }
+
+  function dangerMenList(){
+    var lv = liveObj();
+    if (!lv || !Array.isArray(lv.oppSquad)) return [];
+    var list = lv.oppSquad.filter(function(p){ return p && !isGK(p); });
+    var att = list.filter(function(p){ return p.slot === 'FWD' || p.slot === 'HB' || /forward|striker|wing|inside|midfield|half/i.test(p.pos || ''); });
+    if (att.length >= 3) list = att;
+    return list.slice().sort(function(a, b){
+      return ((b.goalsSeason || 0) - (a.goalsSeason || 0)) || ((b.ca || 0) - (a.ca || 0));
+    }).slice(0, 6);
+  }
+
+  /* Modal State */
+  var state = {
+    open: false,
+    wasRunning: false,
+    initialDraft: null,
+    draft: null,
+    undoStack: [],
+    selectedIdx: 0,
+    swapMode: false,
+    dragIdx: null,
+    markTarget: '',
+    wasteTime: false
+  };
+
+  function pushUndo(){
+    if (!state.draft) return;
+    state.undoStack.push(clone(state.draft));
+    if (state.undoStack.length > 20) state.undoStack.shift();
+  }
+
+  function ensureModalDom(){
+    var bk = $('rm-cb-backdrop');
+    if (bk) return bk;
+    bk = document.createElement('div');
+    bk.id = 'rm-cb-backdrop';
+    bk.hidden = true;
+    bk.setAttribute('role', 'dialog');
+    bk.setAttribute('aria-modal', 'true');
+    bk.setAttribute('aria-label', 'Touchline Chalkboard');
+    bk.innerHTML = '<div id="rm-cb-modal"></div>';
+    document.body.appendChild(bk);
+
+    bk.addEventListener('click', function(ev){
+      if (ev.target === bk){
+        ev.preventDefault();
+        closeModal(false);
+      }
+    });
+    return bk;
+  }
+
+  function pitchSvgHtml(cells){
+    var arrows = '';
+    (cells || []).forEach(function(c){
+      if (!c || c.vacated) return;
+      var def = R[c.role];
+      if (!def || (def[3] === 0 && def[4] === 0)) return;
+      var x1 = (c.ch + 0.5) * 20;
+      var y1 = (5 - c.band + 0.5) * (88 / 6) + 2;
+      var dirX = c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0;
+      var dx = def[3] * dirX * 9;
+      var dy = def[4] * 7.5;
+      var x2 = clamp(x1 + dx, 4, 96);
+      var y2 = clamp(y1 + dy, 3, 88);
+      if (Math.hypot(x2 - x1, y2 - y1) < 2) return;
+      arrows += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(245,215,110,0.58)" stroke-width="0.9" stroke-dasharray="2.2,1.6" marker-end="url(#cb-arrow)"/>';
+    });
+    return '<svg class="cb-pitch-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+      + '<defs><marker id="cb-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(245,215,110,0.72)"/></marker></defs>'
+      + '<rect x="2" y="2" width="96" height="96" fill="none" stroke="rgba(243,239,226,0.34)" stroke-width="0.7"/>'
+      + '<line x1="2" y1="50" x2="98" y2="50" stroke="rgba(243,239,226,0.30)" stroke-width="0.6"/>'
+      + '<circle cx="50" cy="50" r="10.5" fill="none" stroke="rgba(243,239,226,0.28)" stroke-width="0.6"/>'
+      + '<circle cx="50" cy="50" r="0.8" fill="rgba(243,239,226,0.38)"/>'
+      + '<rect x="24" y="2" width="52" height="14" fill="none" stroke="rgba(243,239,226,0.28)" stroke-width="0.6"/>'
+      + '<rect x="37" y="2" width="26" height="5.5" fill="none" stroke="rgba(243,239,226,0.26)" stroke-width="0.5"/>'
+      + '<rect x="24" y="84" width="52" height="14" fill="none" stroke="rgba(243,239,226,0.28)" stroke-width="0.6"/>'
+      + '<rect x="37" y="92.5" width="26" height="5.5" fill="none" stroke="rgba(243,239,226,0.26)" stroke-width="0.5"/>'
+      + arrows
+      + '</svg>';
+  }
+
+  function playerStatusObj(p){
+    var lv = liveObj();
+    var res = { text:'Steady', hot:false, tired:false, booked:false };
+    if (!p || !lv) return res;
+    var r551 = safe(function(){ return window.RM551 && window.RM551.readFor ? window.RM551.readFor(p) : null; }, null);
+    if (r551){
+      res.text = r551.t || 'Steady';
+      res.hot = (r551.s >= 1);
+      res.tired = !!r551.legs;
+    }
+    var bk = lv.rm553Bk || {};
+    var usName = safe(function(){ return ourClubName; }, '');
+    if (bk[usName + '|' + p.n] || /yellow|book/i.test(res.text)) res.booked = true;
+    return res;
+  }
+
+  function renderModal(){
+    var bk = ensureModalDom();
+    var modal = $('rm-cb-modal');
+    var lv = liveObj();
+    if (!modal || !lv || !state.draft) return;
+
+    var draft = state.draft;
+    var pitch = currentOnPitch();
+    var byId = {};
+    pitch.all.forEach(function(p){ if (p && p.id != null) byId[String(p.id)] = p; });
+    var shirts = shirtMapForDraft(draft);
+    var opp = oppInfo();
+    var shapeStr = shapeOfCells(draft.cells);
+    var usShort = safe(function(){ return typeof shortClub === 'function' ? shortClub(ourClubName) : ourClubName; }, 'Us');
+    var minStr = Math.min(lv.minute || 0, 90) + "'";
+    var ht = atHalfTime();
+
+    // Ensure selectedIdx points to a valid non-vacated cell
+    if (!draft.cells[state.selectedIdx] || draft.cells[state.selectedIdx].vacated){
+      var firstValid = draft.cells.findIndex(function(c){ return c && !c.vacated; });
+      state.selectedIdx = firstValid >= 0 ? firstValid : 0;
+    }
+
+    var activeLabel = draft.dirty
+      ? ('LIVE TWEAK: ' + draft.name + ' (' + shapeStr + ')')
+      : (draft.mode === 'custom'
+        ? ('ACTIVE: ' + draft.name + ' (' + shapeStr + ' CUSTOM)')
+        : ('ACTIVE: ' + draft.name + ' (ERA PRESET)'));
+
+    var presets = eraPresetList();
+    var customSlots = (window.RM_CT && window.RM_CT.getState) ? (window.RM_CT.getState().slots || []) : [];
+
+    var swHtml = '<div class="cb-switch-group"><span class="cb-switch-label">Era Presets</span>';
+    presets.forEach(function(pr){
+      var on = (draft.mode === 'preset' && presetKey(draft.source) === pr.pk);
+      swHtml += '<button type="button" class="cb-sw-btn' + (on ? ' is-on' : '') + '" data-cb-preset="' + esc(pr.key) + '">' + esc(pr.label) + '</button>';
+    });
+    swHtml += '</div><span class="cb-switch-sep"></span><div class="cb-switch-group"><span class="cb-switch-label">Custom (1-5)</span>';
+    if (customSlots.length){
+      customSlots.forEach(function(sl){
+        var on = (draft.mode === 'custom' && draft.slotId === sl.id);
+        var sh = window.RM_CT && window.RM_CT.shapeOf ? window.RM_CT.shapeOf(sl) : shapeOfCells(sl.cells);
+        swHtml += '<button type="button" class="cb-sw-btn is-custom' + (on ? ' is-on' : '') + '" data-cb-custom="' + esc(sl.id) + '">' + esc(sl.name) + ' (' + esc(sh) + ')</button>';
+      });
+    } else {
+      swHtml += '<span class="cb-sw-empty">No saved custom tactics yet</span>';
+    }
+    swHtml += '</div>';
+
+    // Map occupied cells
+    var cellAt = {};
+    draft.cells.forEach(function(c, idx){
+      if (c && !c.vacated) cellAt[c.band + ':' + c.ch] = idx;
+    });
+
+    // Build 6x5 grid (band 5 top -> band 0 bottom)
+    var gridHtml = '';
+    for (var b = 5; b >= 0; b--){
+      for (var ch = 0; ch < 5; ch++){
+        var validCell = allowed(b, ch).length > 0;
+        var occIdx = cellAt[b + ':' + ch];
+        if (!validCell){
+          gridHtml += '<div class="cb-cell is-invalid"></div>';
+        } else if (occIdx != null){
+          var c = draft.cells[occIdx];
+          var p = c.playerId != null ? byId[String(c.playerId)] : null;
+          var fit = fitClass(fitScore(p, c));
+          var st = playerStatusObj(p);
+          var isSel = (occIdx === state.selectedIdx);
+          var isSwapTgt = state.swapMode && !isSel;
+          var shirtNo = shirts[occIdx] || (occIdx + 2);
+          var roleNm = (R[c.role] && R[c.role][0]) || c.role;
+          var badges = '';
+          if (st.booked) badges += '<span class="cb-dot-yel" title="Yellow card"></span>';
+          if (st.tired) badges += '<span class="cb-dot-legs" title="Legs tiring"></span>';
+          if (st.hot) badges += '<span class="cb-dot-hot" title="' + esc(st.text) + '">+</span>';
+          gridHtml += '<div class="cb-cell" data-cb-cell="' + b + ':' + ch + '">'
+            + '<div class="cb-node ' + fit.cls + (isSel ? ' is-selected' : '') + (isSwapTgt ? ' is-swap-target' : '') + '" draggable="true" data-cb-node="' + occIdx + '">'
+            + (badges ? '<span class="cb-badges">' + badges + '</span>' : '')
+            + '<div class="cb-node-top"><span class="cb-shirt">' + shirtNo + '</span><span class="cb-name">' + esc(surname(p)) + '</span></div>'
+            + '<div class="cb-role-txt">' + esc(roleNm) + '</div>'
+            + '</div></div>';
+        } else {
+          gridHtml += '<div class="cb-cell is-drop-ready" data-cb-empty="' + b + ':' + ch + '" title="Move selected player here"></div>';
+        }
+      }
+    }
+
+    // GK chip
+    var gk = pitch.gk;
+    var gkSt = playerStatusObj(gk);
+    var gkHtml = '<div class="cb-gk-row"><div class="cb-gk-chip">'
+      + '<span class="cb-shirt">1</span>'
+      + '<span>' + esc(gk ? surname(gk) : 'Goalkeeper') + '</span>'
+      + '<span class="cb-gk-stat">GK | ' + esc(gkSt.text) + '</span>'
+      + '</div></div>';
+
+    // Selected Player & Role card
+    var selCell = draft.cells[state.selectedIdx];
+    var selPlayer = (selCell && selCell.playerId != null) ? byId[String(selCell.playerId)] : null;
+    var selShirt = shirts[state.selectedIdx] || (state.selectedIdx + 2);
+    var selFit = fitClass(fitScore(selPlayer, selCell));
+    var selSt = playerStatusObj(selPlayer);
+    var selRoles = selCell ? allowed(selCell.band, selCell.ch) : [];
+    var selRoleDef = selCell ? R[selCell.role] : null;
+
+    var selHtml = '<div class="cb-card">'
+      + '<div class="cb-card-h"><span class="cb-card-title">Selected Player &amp; Role</span>'
+      + '<button type="button" class="cb-swap-btn' + (state.swapMode ? ' is-on' : '') + '" id="cb-swap-toggle">' + (state.swapMode ? 'Click teammate to swap' : 'Swap position') + '</button></div>'
+      + '<div class="cb-sel-meta">'
+      + '<div class="cb-sel-who"><span class="cb-shirt">' + selShirt + '</span><span>' + esc(selPlayer ? (selPlayer.n || surname(selPlayer)) : 'Unassigned') + '</span>'
+      + '<span class="cb-fit-pill ' + selFit.cls + '">' + esc(selFit.label) + '</span></div>'
+      + '<span class="cb-live-stat">' + esc(selPlayer && selPlayer.pos ? selPlayer.pos + ' | ' : '') + esc(selSt.text) + '</span>'
+      + '</div>'
+      + '<div class="cb-role-pills">';
+    selRoles.forEach(function(rk){
+      var on = (selCell && selCell.role === rk);
+      selHtml += '<button type="button" class="cb-role-btn' + (on ? ' is-on' : '') + '" data-cb-role="' + esc(rk) + '">' + esc((R[rk] && R[rk][0]) || rk) + '</button>';
+    });
+    selHtml += '</div>'
+      + '<div class="cb-role-desc">' + esc(selRoleDef ? selRoleDef[5] : 'Click any empty chalk square to shift this player on the pitch.') + '</div>'
+      + '</div>';
+
+    // Team Instructions card
+    var ins = draft.instructions || defIns();
+    var insHtml = '<div class="cb-card"><div class="cb-card-h"><span class="cb-card-title">Team Instructions</span></div><div class="cb-ins-grid">';
+    CONTROLS.forEach(function(ctrl){
+      var key = ctrl[0], lab = ctrl[1], opts = ctrl[2];
+      insHtml += '<div class="cb-ins-row"><span class="cb-ins-lab">' + esc(lab) + '</span><div class="cb-ins-opts">';
+      opts.forEach(function(o){
+        var on = (ins[key] === o[0]);
+        insHtml += '<button type="button" class="cb-chip' + (on ? ' is-on' : '') + '" data-cb-ins="' + esc(key) + ':' + esc(o[0]) + '">' + esc(o[1]) + '</button>';
+      });
+      insHtml += '</div></div>';
+    });
+
+    // Touchline specials: Man-mark opponent + Time-wasting
+    var dm = dangerMenList();
+    var canWaste = ((lv.minute || 0) >= 75 && (lv.usScore || 0) > (lv.oppScore || 0));
+    insHtml += '<div class="cb-special-row">'
+      + '<span class="cb-ins-lab">Man-mark</span>'
+      + '<select id="cb-mark-sel" class="cb-select"><option value="">No one in particular</option>';
+    dm.forEach(function(p){
+      var pid = p.id != null ? String(p.id) : p.n;
+      var sel = (state.markTarget && String(state.markTarget) === pid) ? ' selected' : '';
+      insHtml += '<option value="' + esc(pid) + '"' + sel + '>' + esc(p.n) + (p.pos ? ' (' + esc(p.pos) + ')' : '') + '</option>';
+    });
+    insHtml += '</select>'
+      + '<button type="button" class="cb-chip' + (state.wasteTime ? ' is-on' : '') + '" id="cb-waste-btn"' + (canWaste || state.wasteTime ? '' : ' disabled') + '>'
+      + (state.wasteTime ? 'Time-wasting: ON' : "Waste time (75'+ lead)") + '</button>'
+      + '</div></div></div>';
+
+    // Live Matchup Readout card
+    var evalRes = evaluateVsOpponent(draft, opp);
+    var oppAppLabel = opp.approach === 'attacking' ? 'Attacking' : opp.approach === 'defensive' ? 'Defensive' : 'Balanced';
+    var readoutHtml = '<div class="cb-card cb-readout-card">'
+      + '<div class="cb-matchup-top">'
+      + '<span class="cb-opp-label">VS. ' + esc(opp.name.toUpperCase()) + ' (' + esc(opp.formName) + ', ' + esc(oppAppLabel) + ')</span>'
+      + '<span class="cb-verdict ' + evalRes.verdict.cls + '">' + esc(evalRes.verdict.label) + '</span>'
+      + '</div>'
+      + '<p class="cb-matchup-why">' + esc(evalRes.why) + '</p>'
+      + '<div class="cb-fam-bar">'
+      + '<span>Familiarity: <strong>' + evalRes.fam + '%</strong> | Execution: <strong>' + evalRes.execPct + '%</strong></span>'
+      + '<span>Pitch: <strong>' + pitch.all.length + ' men</strong></span>'
+      + '</div></div>';
+
+    var applyLabel = ht ? 'APPLY &amp; CLOSE' : (state.wasRunning ? 'APPLY &amp; RESUME MATCH' : 'APPLY &amp; CLOSE');
+
+    modal.innerHTML = ''
+      + '<div class="cb-head">'
+      +   '<div class="cb-head-left">'
+      +     '<span class="cb-title">Touchline Chalkboard</span>'
+      +     '<span class="cb-score-pill">' + esc(usShort.toUpperCase()) + ' ' + (lv.usScore || 0) + ' - ' + (lv.oppScore || 0) + ' ' + esc(opp.name.toUpperCase()) + ' | ' + minStr + '</span>'
+      +     (pitch.sentOffCount > 0 ? '<span class="cb-ten-pill">' + pitch.all.length + ' MEN (' + pitch.sentOffCount + ' SENT OFF)</span>' : '')
+      +   '</div>'
+      +   '<div class="cb-head-right">'
+      +     '<span class="cb-active-pill' + (draft.dirty ? ' is-tweak' : '') + '">' + esc(activeLabel) + '</span>'
+      +     '<span class="cb-pause-note">' + (ht ? 'Half-time' : 'Match paused') + '</span>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="cb-switch-bar">' + swHtml + '</div>'
+      + '<div class="cb-body">'
+      +   '<div class="cb-pitch-col">'
+      +     '<div class="cb-pitch-top">'
+      +       '<span class="cb-shape-badge">SHAPE: ' + esc(shapeStr) + '</span>'
+      +       '<span class="cb-pitch-hint">' + (state.swapMode ? 'Click another player to swap positions' : 'Click a player, then click any empty square to shift shape') + '</span>'
+      +       '<div class="cb-pitch-tools">'
+      +         '<button type="button" class="cb-mini-btn" id="cb-undo-btn"' + (state.undoStack.length ? '' : ' disabled') + '>Undo</button>'
+      +         '<button type="button" class="cb-mini-btn" id="cb-reset-btn">Reset</button>'
+      +       '</div>'
+      +     '</div>'
+      +     '<div class="cb-pitch-wrap">' + pitchSvgHtml(draft.cells) + '<div class="cb-grid">' + gridHtml + '</div>' + gkHtml + '</div>'
+      +   '</div>'
+      +   '<div class="cb-right-col">' + selHtml + insHtml + readoutHtml + '</div>'
+      + '</div>'
+      + '<div class="cb-foot">'
+      +   '<span class="cb-foot-note">Changes apply to this live match immediately without overwriting your saved slots.</span>'
+      +   '<div class="cb-foot-actions">'
+      +     '<button type="button" class="cb-btn-cancel" id="cb-cancel-btn">Cancel</button>'
+      +     '<button type="button" class="cb-btn-apply" id="cb-apply-btn">' + applyLabel + '</button>'
+      +   '</div>'
+      + '</div>';
+
+    bindModalEvents(modal);
+    bk.hidden = false;
+  }
+
+  function movePlayerToCell(nodeIdx, b, ch){
+    if (!state.draft || !state.draft.cells[nodeIdx]) return;
+    var roles = allowed(b, ch);
+    if (!roles.length) return;
+    // Check if target cell is occupied
+    var occIdx = state.draft.cells.findIndex(function(c, i){ return i !== nodeIdx && c && !c.vacated && c.band === b && c.ch === ch; });
+    pushUndo();
+    if (occIdx >= 0){
+      // Swap players between the two cells
+      var tmpId = state.draft.cells[nodeIdx].playerId;
+      state.draft.cells[nodeIdx].playerId = state.draft.cells[occIdx].playerId;
+      state.draft.cells[occIdx].playerId = tmpId;
+      state.selectedIdx = occIdx;
+    } else {
+      var cell = state.draft.cells[nodeIdx];
+      cell.band = b;
+      cell.ch = ch;
+      if (roles.indexOf(cell.role) < 0) cell.role = roles[0];
+      state.selectedIdx = nodeIdx;
+    }
+    state.draft.dirty = true;
+    state.swapMode = false;
+    renderModal();
+  }
+
+  function bindModalEvents(modal){
+    // Switcher: Era Presets
+    modal.querySelectorAll('[data-cb-preset]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var k = btn.getAttribute('data-cb-preset');
+        pushUndo();
+        state.draft = buildDraftFromPreset(k, currentOnPitch().outfield);
+        state.selectedIdx = 0;
+        state.swapMode = false;
+        renderModal();
+      });
+    });
+
+    // Switcher: Saved Custom Tactics
+    modal.querySelectorAll('[data-cb-custom]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-cb-custom');
+        var slots = (window.RM_CT && window.RM_CT.getState) ? (window.RM_CT.getState().slots || []) : [];
+        var sl = slots.filter(function(s){ return s && s.id === id; })[0];
+        if (!sl) return;
+        pushUndo();
+        state.draft = buildDraftFromCustom(sl, currentOnPitch().outfield);
+        state.selectedIdx = 0;
+        state.swapMode = false;
+        renderModal();
+      });
+    });
+
+    // Player nodes: click + drag
+    modal.querySelectorAll('[data-cb-node]').forEach(function(node){
+      var idx = parseInt(node.getAttribute('data-cb-node'), 10);
+      node.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        if (state.swapMode && idx !== state.selectedIdx){
+          pushUndo();
+          var tmp = state.draft.cells[state.selectedIdx].playerId;
+          state.draft.cells[state.selectedIdx].playerId = state.draft.cells[idx].playerId;
+          state.draft.cells[idx].playerId = tmp;
+          state.selectedIdx = idx;
+          state.swapMode = false;
+          state.draft.dirty = true;
+          renderModal();
+          return;
+        }
+        state.selectedIdx = idx;
+        state.swapMode = false;
+        renderModal();
+      });
+      node.addEventListener('dragstart', function(ev){
+        state.dragIdx = idx;
+        try { ev.dataTransfer.setData('text/plain', String(idx)); } catch(e){}
+      });
+      node.addEventListener('dragover', function(ev){
+        ev.preventDefault();
+        var par = node.closest('.cb-cell');
+        if (par) par.classList.add('is-drag-over');
+      });
+      node.addEventListener('dragleave', function(){
+        var par = node.closest('.cb-cell');
+        if (par) par.classList.remove('is-drag-over');
+      });
+      node.addEventListener('drop', function(ev){
+        ev.preventDefault();
+        var from = state.dragIdx;
+        state.dragIdx = null;
+        if (from == null || from === idx) return;
+        var tgt = state.draft.cells[idx];
+        if (tgt) movePlayerToCell(from, tgt.band, tgt.ch);
+      });
+    });
+
+    // Empty valid cells: click to move selected player + drag drop
+    modal.querySelectorAll('[data-cb-empty]').forEach(function(cellEl){
+      var parts = cellEl.getAttribute('data-cb-empty').split(':');
+      var b = parseInt(parts[0], 10), ch = parseInt(parts[1], 10);
+      cellEl.addEventListener('click', function(){
+        movePlayerToCell(state.selectedIdx, b, ch);
+      });
+      cellEl.addEventListener('dragover', function(ev){
+        ev.preventDefault();
+        cellEl.classList.add('is-drag-over');
+      });
+      cellEl.addEventListener('dragleave', function(){
+        cellEl.classList.remove('is-drag-over');
+      });
+      cellEl.addEventListener('drop', function(ev){
+        ev.preventDefault();
+        cellEl.classList.remove('is-drag-over');
+        var from = state.dragIdx;
+        state.dragIdx = null;
+        if (from != null) movePlayerToCell(from, b, ch);
+      });
+    });
+
+    // Role buttons
+    modal.querySelectorAll('[data-cb-role]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var rk = btn.getAttribute('data-cb-role');
+        if (!state.draft || !state.draft.cells[state.selectedIdx]) return;
+        if (state.draft.cells[state.selectedIdx].role === rk) return;
+        pushUndo();
+        state.draft.cells[state.selectedIdx].role = rk;
+        state.draft.dirty = true;
+        renderModal();
+      });
+    });
+
+    // Swap toggle
+    var swapBtn = $('cb-swap-toggle');
+    if (swapBtn){
+      swapBtn.addEventListener('click', function(){
+        state.swapMode = !state.swapMode;
+        renderModal();
+      });
+    }
+
+    // Team Instructions chips
+    modal.querySelectorAll('[data-cb-ins]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var parts = btn.getAttribute('data-cb-ins').split(':');
+        var k = parts[0], v = parts[1];
+        if (!state.draft || !state.draft.instructions) return;
+        if (state.draft.instructions[k] === v) return;
+        pushUndo();
+        state.draft.instructions[k] = v;
+        state.draft.dirty = true;
+        renderModal();
+      });
+    });
+
+    // Man-mark select & Time-wasting
+    var markSel = $('cb-mark-sel');
+    if (markSel){
+      markSel.addEventListener('change', function(){
+        state.markTarget = markSel.value || '';
+      });
+    }
+    var wasteBtn = $('cb-waste-btn');
+    if (wasteBtn){
+      wasteBtn.addEventListener('click', function(){
+        if (wasteBtn.disabled) return;
+        state.wasteTime = !state.wasteTime;
+        renderModal();
+      });
+    }
+
+    // Undo & Reset
+    var undoBtn = $('cb-undo-btn');
+    if (undoBtn){
+      undoBtn.addEventListener('click', function(){
+        if (!state.undoStack.length) return;
+        state.draft = state.undoStack.pop();
+        state.swapMode = false;
+        renderModal();
+      });
+    }
+    var resetBtn = $('cb-reset-btn');
+    if (resetBtn){
+      resetBtn.addEventListener('click', function(){
+        if (!state.initialDraft) return;
+        pushUndo();
+        state.draft = clone(state.initialDraft);
+        state.swapMode = false;
+        renderModal();
+      });
+    }
+
+    // Cancel & Apply
+    var cancelBtn = $('cb-cancel-btn');
+    if (cancelBtn) cancelBtn.addEventListener('click', function(){ closeModal(false); });
+    var applyBtn = $('cb-apply-btn');
+    if (applyBtn) applyBtn.addEventListener('click', function(){ applyAndClose(); });
+  }
+
+  function applyInstructionsToTactics(ins){
+    if (typeof tactics === 'undefined' || !tactics) return;
+    tactics.approach = ins.approach || 'balanced';
+    tactics.defStyle = ins.line === 'trap' ? 'offsidetrap' : ins.line === 'deep' ? 'sitting' : ins.press === 'high' ? 'pressing' : (ins.marking === 'zonal' ? 'zonal' : 'balanced');
+    tactics.defStyle2 = ins.marking === 'zonal' ? 'zonal' : '';
+    tactics.atkStyle = ins.passing === 'direct' ? 'longball' : ins.passing === 'counter' ? 'counter' : ins.passing === 'short' ? 'passmove' : 'balanced';
+    if (typeof resolveEngineStyle === 'function' && yr() >= 1966){
+      try { tactics.style = resolveEngineStyle(); } catch(e){}
+    }
+  }
+
+  function applyAndClose(){
+    var lv = liveObj();
+    if (!lv || !state.draft){ closeModal(false); return; }
+
+    var draft = state.draft;
+    var ins = draft.instructions || defIns();
+    var shapeStr = shapeOfCells(draft.cells);
+
+    if (draft.mode === 'custom' && draft.slotId && !draft.dirty && window.RM_CT){
+      lv.ctSuspended = false;
+      lv.ctOverride = draft.slotId;
+      delete lv.ctLiveTactic;
+      lv.tempoMin = null;
+      var slots = window.RM_CT.getState ? (window.RM_CT.getState().slots || []) : [];
+      var sl = slots.filter(function(s){ return s && s.id === draft.slotId; })[0];
+      if (sl) window.RM_CT.mirrorStyles(sl);
+    } else if (draft.mode === 'preset' && !draft.dirty){
+      lv.ctSuspended = true;
+      delete lv.ctOverride;
+      delete lv.ctLiveTactic;
+      lv.tempoMin = null;
+      if (typeof tactics !== 'undefined' && tactics){
+        tactics.formation = draft.source || presetKey(draft.name);
+        applyInstructionsToTactics(ins);
+      }
+    } else {
+      // Live match chalkboard tweak (from either custom or preset) -> engine uses lv.ctLiveTactic
+      var baseSlot = null;
+      if (draft.slotId && window.RM_CT && window.RM_CT.getState){
+        baseSlot = (window.RM_CT.getState().slots || []).filter(function(s){ return s && s.id === draft.slotId; })[0] || null;
+      }
+      var liveTactic = {
+        id: 'live:' + (draft.slotId || draft.source || 'tweak'),
+        baseSlotId: draft.slotId || null,
+        name: draft.name || ('Live ' + shapeStr),
+        rev: (baseSlot ? (baseSlot.rev || 1) : 1) + 100,
+        source: draft.source || 'live',
+        cells: clone(draft.cells),
+        instructions: clone(ins),
+        familiarity: clamp(Math.round((draft.familiarity || 60) - (draft.mode === 'preset' ? 5 : 0)), 20, 100),
+        playerApps: baseSlot ? clone(baseSlot.playerApps || {}) : {},
+        competitiveMatches: baseSlot ? (baseSlot.competitiveMatches || 0) : 0,
+        surpriseLeft: baseSlot ? baseSlot.surpriseLeft : null,
+        isLiveTweak: true
+      };
+      lv.ctSuspended = false;
+      delete lv.ctOverride;
+      lv.ctLiveTactic = liveTactic;
+      lv.tempoMin = null;
+      if (window.RM_CT && window.RM_CT.mirrorStyles){
+        window.RM_CT.mirrorStyles(liveTactic);
+      } else {
+        applyInstructionsToTactics(ins);
+      }
+    }
+
+    // Sync live.rmLT (tempo, mentality, man-marking, time-wasting)
+    if (!lv.rmLT) lv.rmLT = { ment:'balanced', tempo:'normal', mark:null, waste:false, ai:[], aiNext:0, legs:0, lastMin:lv.minute || 0 };
+    lv.rmLT.tempo = ins.tempo || 'normal';
+    lv.rmLT.ment = ins.approach === 'attacking' ? 'attacking' : ins.approach === 'defensive' ? 'defensive' : 'balanced';
+    lv.rmLT.mark = state.markTarget || null;
+    lv.rmLT.waste = !!state.wasteTime;
+    lv.rmLT.lastUserChange = lv.minute || 0;
+
+    // Log a crisp touchline note if anything changed
+    var changed = JSON.stringify(state.initialDraft) !== JSON.stringify(draft);
+    if (changed && typeof addLine === 'function'){
+      var usShort = safe(function(){ return typeof shortClub === 'function' ? shortClub(ourClubName) : ourClubName; }, 'Your side');
+      var appWord = ins.approach === 'attacking' ? 'pushing forward' : ins.approach === 'defensive' ? 'tightening up at the back' : 'keeping a balanced approach';
+      try {
+        addLine('info', 'Touchline change: ' + usShort + ' adjust to ' + shapeStr + ', ' + appWord + '.');
+      } catch(e){}
+    }
+
+    try { if (typeof renderInMatchBox === 'function') renderInMatchBox(); } catch(e){}
+    syncLiveHudPill();
+    closeModal(true);
+  }
+
+  function openModal(){
+    var lv = liveObj();
+    if (!lv || !matchViewOn() || state.open) return;
+
+    // Close any open legacy panel first
+    if (document.body.classList.contains('rm-lt-panel-open')){
+      document.body.classList.remove('rm-lt-panel-open');
+      var bkOld = $('rm-lt-panel-back');
+      if (bkOld) bkOld.hidden = true;
+    }
+    var oldLtModal = $('rm-lt-modal');
+    if (oldLtModal) oldLtModal.hidden = true;
+
+    state.wasRunning = liveRunning();
+    if (state.wasRunning){
+      try { if (typeof stopTicking === 'function') stopTicking(); } catch(e){}
+      var pb = $('btn-pause');
+      if (pb && pb.textContent === 'PAUSE') pb.textContent = 'RESUME';
+    }
+
+    state.open = true;
+    state.undoStack = [];
+    state.swapMode = false;
+    state.initialDraft = currentLiveDraft();
+    state.draft = clone(state.initialDraft);
+    state.selectedIdx = 0;
+    state.markTarget = (lv.rmLT && lv.rmLT.mark) ? String(lv.rmLT.mark) : '';
+    state.wasteTime = !!(lv.rmLT && lv.rmLT.waste);
+
+    document.body.classList.add('rm-cb-open');
+    renderModal();
+  }
+
+  function closeModal(applied){
+    if (!state.open) return;
+    state.open = false;
+    document.body.classList.remove('rm-cb-open');
+    var bk = $('rm-cb-backdrop');
+    if (bk) bk.hidden = true;
+
+    var lv = liveObj();
+    if (state.wasRunning && lv && !lv.finished && !atHalfTime()){
+      try { if (typeof startTicking === 'function') startTicking(); } catch(e){}
+      var pb = $('btn-pause');
+      if (pb && pb.textContent === 'RESUME') pb.textContent = 'PAUSE';
+    }
+    state.wasRunning = false;
+    syncLiveHudPill();
+  }
+
+  function syncLiveHudPill(){
+    var lv = liveObj();
+    if (!lv || !matchViewOn()) return;
+    var btn = $('rm-lt-open');
+    if (btn){
+      if (btn.textContent !== 'Chalkboard tactics') btn.textContent = 'Chalkboard tactics';
+      if (!btn.classList.contains('cb-hud-btn')) btn.classList.add('cb-hud-btn');
+    }
+    var pill = $('rm-lt-pill');
+    if (pill){
+      var act = window.RM_CT ? window.RM_CT.active() : null;
+      var label = '';
+      if (act){
+        var sh = window.RM_CT.shapeOf ? window.RM_CT.shapeOf(act) : shapeOfCells(act.cells);
+        label = (act.isLiveTweak ? 'Live tweak: ' : '') + act.name + ' (' + sh + ')';
+      } else {
+        var fk = safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+        var pk = presetKey(fk);
+        label = (PRESET_SHAPES[pk] ? PRESET_SHAPES[pk][0] : fk) + ' (Preset)';
+      }
+      var app = safe(function(){ return tactics && tactics.approach; }, 'balanced');
+      var txt = label + ' | ' + (app.charAt(0).toUpperCase() + app.slice(1));
+      if (pill.textContent !== txt) pill.textContent = txt;
+    }
+  }
+
+  // Intercept live match tactics buttons in capture phase so Chalkboard opens instead of legacy modal
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var lv = liveObj();
+    if (!lv || !matchViewOn()) return;
+
+    var openBtn = t.closest('#rm-lt-open');
+    if (openBtn){
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      openModal();
+      return;
+    }
+
+    var tabBtn = t.closest('#rm586-tabs .rm586-tab');
+    if (tabBtn){
+      var which = tabBtn.getAttribute('data-rm586t');
+      if (which === 'shape' || which === 'instr'){
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        openModal();
+        return;
+      }
+    }
+  }, true);
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && state.open){
+      ev.preventDefault();
+      closeModal(false);
+    }
+  }, true);
+
+  // Keep HUD button & pill synced during live match
+  setInterval(function(){
+    if (liveObj() && matchViewOn()){
+      syncLiveHudPill();
+    } else if (state.open){
+      closeModal(false);
+    }
+  }, 450);
+
+  window.RM_CB = {
+    open: openModal,
+    close: function(){ closeModal(false); },
+    isOpen: function(){ return state.open; },
+    getDraft: function(){ return state.draft ? clone(state.draft) : null; }
+  };
 })();
 
 </script>
