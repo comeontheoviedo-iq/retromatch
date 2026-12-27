@@ -2722,6 +2722,174 @@ body.theme-ninety #v-tactics #rm-ctd-open,body.theme-ninety #v-lineup #rm-ctd-li
 }
 
 </style>
+
+<style id="rm-lineup-sync-css">
+/* RetroMatch lineup sync. All rules are scoped to Team Selection. */
+#v-lineup #rm-ctd-lineup-open,
+#v-lineup #lineup-era-blurb{display:none!important}
+#v-lineup .rm-ls{--ls-accent:#c9003c;--ls-ink:#111633;--ls-cream:#faf6e9;--ls-gold:#ffe200;font:400 13px/1.3 Barlow,Arial,sans-serif;text-transform:none;letter-spacing:normal;color:var(--ls-ink)}
+#v-lineup .rm-ls[data-era="early"]{--ls-accent:#1f527f}
+#v-lineup .rm-ls[data-era="middle"]{--ls-accent:#1b365d}
+#v-lineup .rm-ls[data-era="modern"]{--ls-accent:#006e68}
+#v-lineup .rm-ls *,#v-lineup .rm-ls{box-sizing:border-box}
+#v-lineup #rm-ls-banner{margin:0 0 10px;background:var(--ls-cream);border:2px solid var(--ls-ink);box-shadow:3px 3px 0 rgba(17,22,51,.3)}
+#v-lineup .rm-ls-banner-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:var(--ls-accent);border-bottom:3px solid var(--ls-gold);color:#fff}
+#v-lineup .rm-ls-banner-main{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+#v-lineup .rm-ls-title{font:700 21px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:#fff;overflow-wrap:anywhere}
+#v-lineup .rm-ls-kicker{color:var(--ls-gold);font-size:16px;letter-spacing:.4px;margin-right:4px}
+#v-lineup .rm-ls-pill{display:inline-block;padding:4px 8px;background:var(--ls-ink);color:#fff;font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.3px;white-space:nowrap}
+#v-lineup #rm-ls-open-tactics{flex:none;margin:0;padding:7px 13px;background:#fff!important;color:var(--ls-ink)!important;border:2px solid var(--ls-ink)!important;box-shadow:2px 2px 0 var(--ls-ink)!important;border-radius:0;font:700 15px/1 "Barlow Condensed",sans-serif;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+#v-lineup #rm-ls-open-tactics:hover{background:var(--ls-gold)!important}
+#v-lineup .rm-ls-rules{padding:5px 12px;font-size:12px;color:#39405c}
+#v-lineup .rm-ls-rules b{color:var(--ls-ink);margin-right:6px}
+
+#v-lineup #rm-ls-layout{display:contents}
+#v-lineup #rm-ls-pitch-panel{display:none}
+#v-lineup.rm-ls-custom #theme-pitch{display:none!important}
+#v-lineup.rm-ls-custom #rm-ls-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start;margin:8px 0 12px}
+#v-lineup.rm-ls-custom #rm-ls-pitch-panel{display:block;grid-column:2;grid-row:1;min-width:0}
+#v-lineup.rm-ls-custom #rm-ls-layout>#lineup-slots-box{grid-column:1;grid-row:1;min-width:0}
+#v-lineup.rm-ls-custom #rm-ls-layout>#substitute-box{grid-column:1/-1}
+#v-lineup.rm-ls-custom #formation-order-legend{display:flex;flex-wrap:wrap;gap:3px 10px;margin:0 0 6px!important;font:500 12px/1.3 Barlow,Arial,sans-serif;text-transform:none}
+#v-lineup.rm-ls-custom #formation-order-legend span{white-space:nowrap}
+
+#v-lineup .rm-ls-row{display:grid!important;grid-template-columns:minmax(120px,1fr) minmax(110px,1.1fr) 76px;align-items:center;gap:6px;margin:0!important;padding:3px 4px;border-bottom:1px solid rgba(17,22,51,.13);min-height:32px;box-sizing:border-box;text-transform:none}
+#v-lineup .rm-ls-row:nth-child(odd){background:rgba(17,22,51,.035)}
+#v-lineup .rm-ls-row.rm-ls-row-sel{background:#fff3a0!important;outline:2px solid #111633;outline-offset:-2px}
+#v-lineup .rm-ls-role{display:flex;align-items:center;gap:7px;min-width:0;margin:0;padding:2px 0;background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;text-align:left;font:600 14px/1.1 Barlow,Arial,sans-serif;text-transform:none;letter-spacing:normal;width:auto}
+#v-lineup button.rm-ls-role{cursor:pointer}
+#v-lineup button.rm-ls-role:hover span{text-decoration:underline}
+#v-lineup .rm-ls-role b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;background:#111633;color:#fff;font:700 13px/1 "Barlow Condensed",sans-serif}
+#v-lineup .rm-ls-row>select{width:100%!important;min-width:0;max-width:100%;margin:0!important;padding:3px 5px!important;font-size:13px!important;height:27px;box-sizing:border-box}
+#v-lineup .rm-ls-row .gamble-warn[hidden]{display:none!important}
+#v-lineup .rm-ls-fit{display:inline-block;box-sizing:border-box;padding:3px 5px;border:1px solid transparent;font:700 12px/1.1 Barlow,Arial,sans-serif;text-align:center;white-space:nowrap;text-transform:none;letter-spacing:normal;vertical-align:middle}
+#v-lineup .rm-ls-preset-fit{margin-left:8px}
+#v-lineup .rm-ls-natural{background:#d8f3df;color:#145c2c;border-color:#8bcb9c}
+#v-lineup .rm-ls-good{background:#fff1bd;color:#705000;border-color:#e3c45e}
+#v-lineup .rm-ls-out{background:#fbd9d9;color:#9d1717;border-color:#e79797}
+#v-lineup #rm-ls-swap-help{margin-top:6px;font-size:12px;color:#39405c;background:#faf6e9;padding:4px 7px}
+#v-lineup .rm-ls-partial-note{margin:0 0 5px!important}
+#v-lineup .rm-ls-partial-player{overflow-wrap:anywhere}
+
+#v-lineup .rm-ls-pitch-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 9px;background:#111633;color:#fff;font:600 12px/1.2 Barlow,Arial,sans-serif}
+#v-lineup .rm-ls-pitch-head b{font:700 16px/1 "Barlow Condensed",sans-serif;color:#ffe200}
+#v-lineup .rm-ls-pitch{position:relative;width:100%;height:390px;background:repeating-linear-gradient(180deg,#257c3e 0 16.666%,#207037 16.666% 33.333%);border:2px solid #111633;overflow:hidden;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}
+#v-lineup .rm-ls-pitch svg.rm-ls-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#v-lineup .rm-ls-cell{position:relative;z-index:2;border:1px dashed rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;padding:2px;min-width:0;min-height:0}
+#v-lineup .rm-ls-cell.rm-ls-disabled{background:rgba(17,22,51,.18)}
+#v-lineup .rm-ls-token{width:94%;max-width:112px;min-width:0;margin:0;padding:4px 3px;background:rgba(17,22,51,.94)!important;color:#fff!important;border:2px solid #fff!important;border-bottom-width:4px!important;box-shadow:0 2px 4px rgba(0,0,0,.35)!important;border-radius:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;cursor:pointer;line-height:1;text-transform:none;letter-spacing:normal}
+#v-lineup .rm-ls-token:disabled{opacity:1;cursor:default}
+#v-lineup .rm-ls-token.rm-ls-edge-natural{border-color:#34d375!important}
+#v-lineup .rm-ls-token.rm-ls-edge-good{border-color:#f5c542!important}
+#v-lineup .rm-ls-token.rm-ls-edge-out{border-color:#f04444!important;background:#651d25!important}
+#v-lineup .rm-ls-token.sel{background:#ffe200!important;color:#111633!important;border-color:#111633!important;outline:2px solid #fff}
+#v-lineup .rm-ls-token-name{display:block;font:700 13px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#v-lineup .rm-ls-num{font-size:11px;opacity:.8}
+#v-lineup .rm-ls-token-role{display:block;font:600 10px/1.05 Barlow,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#v-lineup .rm-ls-gk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:#163d23;color:#e9f7ed;border:2px solid #111633;border-top:0}
+#v-lineup .rm-ls-gk-btn{margin:0;padding:2px 3px;background:transparent!important;color:#e9f7ed!important;border:0!important;box-shadow:none!important;font:600 12px/1.2 Barlow,Arial,sans-serif;text-align:left;cursor:pointer;text-transform:none;min-width:0}
+#v-lineup .rm-ls-gk-btn b{font-family:"Barlow Condensed",sans-serif;color:#ffe200;margin-right:5px}
+#v-lineup .rm-ls-gk-btn.sel{background:#ffe200!important;color:#111633!important}
+#v-lineup .rm-ls-gk-btn.sel b{color:#111633}
+#v-lineup .rm-ls-key{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:5px;font-size:11px;background:#faf6e9;padding:4px 7px}
+#v-lineup .rm-ls-key i,#v-lineup .rm-ls-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+#v-lineup .rm-ls-key i.rm-ls-natural,#v-lineup .rm-ls-dot.rm-ls-natural{background:#25ad58}
+#v-lineup .rm-ls-key i.rm-ls-good,#v-lineup .rm-ls-dot.rm-ls-good{background:#e6b820}
+#v-lineup .rm-ls-key i.rm-ls-out,#v-lineup .rm-ls-dot.rm-ls-out{background:#e33b3b}
+
+#v-lineup #rm-ls-prematch{margin:0 0 12px}
+#v-lineup .rm-ls-pre-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+#v-lineup .rm-ls-pre-side{border:2px solid #111633;background:#fffdf6;min-width:0}
+#v-lineup .rm-ls-pre-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 8px;background:#111633;color:#fff;font:700 15px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase}
+#v-lineup .rm-ls-pre-us .rm-ls-pre-head{background:#c9003c}
+#v-lineup .rm-ls-pre-list{list-style:none;margin:0;padding:4px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:16px}
+#v-lineup .rm-ls-pre-list li{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1fr) 9px;gap:5px;align-items:center;margin:0;padding:3px 0;border-bottom:1px solid #e5dfd0;font-size:12px;line-height:1.2}
+#v-lineup .rm-ls-pre-player,#v-lineup .rm-ls-pre-role{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-lineup .rm-ls-pre-player{font-weight:600}
+#v-lineup .rm-ls-pre-role{color:#4c526b}
+#v-lineup .rm-ls-dot{margin:0}
+#v-lineup .rm-ls-pre-summary,#v-lineup .rm-ls-pre-matchups{padding:6px 9px}
+#v-lineup .rm-ls-pre-summary>div,#v-lineup .rm-ls-pre-matchups>div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #e5dfd0;font-size:12px}
+#v-lineup .rm-ls-pre-matchups{border-top:1px solid #cfc8b5}
+#v-lineup .rm-ls-pre-th,#v-lineup .rm-ls-pre-preset{display:block;font-size:11px;font-weight:700;text-transform:none}
+#v-lineup #rm-ls-coach{margin:3px 0 6px;font:600 13px/1.3 Barlow,Arial,sans-serif;text-transform:none}
+
+@media(max-width:760px){
+ #v-lineup .rm-ls-banner-top{padding:8px;flex-direction:column;align-items:stretch;gap:8px}
+ #v-lineup .rm-ls-banner-main{flex-direction:column;align-items:flex-start;gap:6px}
+ #v-lineup .rm-ls-title{font-size:19px}
+ #v-lineup #rm-ls-open-tactics{width:100%}
+ #v-lineup .rm-ls-rules{padding:6px 8px}
+ #v-lineup.rm-ls-custom #rm-ls-layout{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #v-lineup.rm-ls-custom #rm-ls-pitch-panel{order:-1;width:100%}
+ #v-lineup .rm-ls-pitch{height:390px}
+ #v-lineup .rm-ls-token{padding:3px 1px;border-width:1.5px!important;border-bottom-width:3px!important}
+ #v-lineup .rm-ls-token-name{font-size:11px}
+ #v-lineup .rm-ls-token-role{font-size:9px;white-space:normal;line-height:1}
+ #v-lineup .rm-ls-num{display:none}
+ #v-lineup .rm-ls-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 65px;gap:4px;padding:4px 1px}
+ #v-lineup .rm-ls-role{gap:4px;font-size:12px}
+ #v-lineup .rm-ls-role b{width:18px;height:20px;font-size:11px}
+ #v-lineup .rm-ls-row>select{font-size:12px!important;padding:2px!important}
+ #v-lineup .rm-ls-fit{font-size:10px;padding:3px 2px}
+ #v-lineup .rm-ls-pre-grid{grid-template-columns:minmax(0,1fr)}
+ #v-lineup .rm-ls-pre-list{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+ #v-lineup.rm-ls-custom #prematch-panel-lineup{max-width:100%;overflow-x:auto}
+ #v-lineup.rm-ls-custom #formation-order-legend{gap:2px 8px;font-size:11px}
+}
+
+/* Compact desktop spacing so the formation and pre-match comparison are easy to review together. */
+@media(min-width:761px){
+ #v-lineup.rm-ls-custom #rm-ls-layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);margin:6px 0 0}
+ #v-lineup.rm-ls-custom .rm-ls-row{min-height:28px;padding:1px 4px}
+ #v-lineup.rm-ls-custom .rm-ls-row>select{height:25px;padding:1px 5px!important}
+ #v-lineup.rm-ls-custom .rm-ls-role b{height:20px;width:21px}
+ #v-lineup .rm-ls-pitch{height:350px}
+ #v-lineup.rm-ls-custom #lineup-gamble-summary,
+ #v-lineup.rm-ls-custom #lineup-real-rating{margin:5px 0 0!important;font-size:12px;line-height:1.3}
+ #v-lineup #rm601-xi{padding-top:8px;padding-bottom:8px}
+ #v-lineup #rm601-xi .office-row{padding-top:2px;padding-bottom:2px}
+ #v-lineup #rm601-xi p{margin-top:4px;margin-bottom:4px}
+}
+#v-lineup .rm-ls-token{width:100%;max-width:124px;padding-left:1px;padding-right:1px}
+#v-lineup .rm-ls-token-role{white-space:normal;line-height:1;overflow:visible}
+#v-lineup.rm-ls-custom #lineup-count span.sub[data-nocase]{font-size:13px!important;font-weight:600}
+#v-lineup.rm-ls-custom #prematch-panel-lineup{margin-top:10px}
+
+@media(min-width:761px){
+ #v-lineup.rm-ls-custom .rm-ls-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 70px;min-height:26px;padding-top:0;padding-bottom:0}
+ #v-lineup .rm-ls-pitch{height:320px}
+ #v-lineup.rm-ls-custom #formation-order-legend{display:none!important}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-list{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:12px}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-list li{grid-template-columns:16px minmax(0,1fr) 8px;gap:1px 4px;padding:3px 0}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-list li b{grid-row:1/3}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-player{grid-column:2;grid-row:1}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-role{grid-column:2;grid-row:2;font-size:11px}
+ #v-lineup #rm-ls-prematch .rm-ls-dot{grid-column:3;grid-row:1/3}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-opp{display:flex;align-items:center;border-top:0;flex-wrap:wrap}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-opp .rm-ls-pre-head{align-self:stretch;padding:4px 8px}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-summary{display:flex;gap:12px;padding:4px 9px;flex:1}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-summary>div{border:0;padding:0;gap:5px}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-summary>div:first-child{display:none}
+ #v-lineup #rm-ls-prematch .rm-ls-pre-matchups{display:none}
+}
+@media(min-width:761px){
+ #v-lineup.rm-ls-custom #rm-ls-layout{margin-top:0}
+ #v-lineup.rm-ls-custom #prematch-panel-lineup{margin-top:6px;padding-top:6px;padding-bottom:6px}
+ #v-lineup #rm-ls-prematch{margin-bottom:0}
+ #v-lineup.rm-ls-custom #rm-ls-layout > #lineup-slots-box #rm-ls-swap-help{margin-top:3px}
+}
+#v-lineup .rm-ls-token{padding:3px 1px!important;min-width:0!important;width:100%!important}
+#v-lineup .rm-ls-token-name,#v-lineup .rm-ls-token-role{letter-spacing:0!important;display:block;width:100%;text-align:center}
+@media(max-width:760px){
+ #v-lineup .rm-ls-pitch{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #v-lineup .rm-ls-cell{padding:1px}
+ #v-lineup .rm-ls-token-name{font-size:11px!important;line-height:1.05!important;white-space:nowrap!important;overflow-wrap:normal;overflow:hidden;text-overflow:ellipsis}
+ #v-lineup .rm-ls-token-role{font-size:9px!important;line-height:1!important;white-space:normal!important;overflow-wrap:normal}
+}
+
+</style>
 </head><body class="rm-startup">
 <title>RetroMatch</title>
 <style>
@@ -83885,7 +84053,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v639'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v640'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -117590,11 +117758,699 @@ try {
     setMode: function(m){ mode = m; userChoseMode = true; if (m === 'custom') ensureDraft(); render(); },
     getMode: function(){ return mode; },
     evaluateVsTacticsOfDay: evaluateVsTacticsOfDay,
-    presetAsTactic: presetAsTactic
+    presetAsTactic: presetAsTactic,
+    presetLabel: currentPresetLabel,
+    syncLineupPlayers: function(act){
+      if (!act || !draft || draft.id !== act.id || !Array.isArray(draft.tokens)) return;
+      draft.tokens.forEach(function(t){
+        var c = act.cells.filter(function(x){ return x.band === t.band && x.ch === t.ch && x.role === t.role; })[0];
+        if (c) t.playerId = c.playerId;
+      });
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook);
   else hook();
+})();
+
+
+/* RetroMatch: Lineup screen synced to the active custom tactic */
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function safe(fn, d){ try { var v = fn(); return v == null ? d : v; } catch(e){ return d; } }
+  function clean(s){ return String(s == null ? '' : s).replace(/[\u2013\u2014]/g, '-'); }
+  function esc(s){ return clean(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function same(a, b){ return a != null && b != null && String(a) === String(b); }
+  function active(){ return safe(function(){ return window.RM_CT && window.RM_CT.active(); }, null); }
+  function player(id){
+    if (id == null || typeof squad === 'undefined' || !squad) return null;
+    for (var i = 0; i < squad.length; i++) if (squad[i] && same(squad[i].id, id)) return squad[i];
+    return null;
+  }
+  function isGK(p){ return !!p && (p.slot === 'GK' || /goalkeeper/i.test(p.pos || '')); }
+  function surname(p){ if (!p) return 'Unassigned'; var a = String(p.n || p.name || '').trim().split(/\s+/); return a[a.length - 1] || 'Player'; }
+  function naturalPos(p){ return p ? clean(safe(function(){ return displayPosOf(p); }, p.pos || p.slot || '')) : ''; }
+  function html(el, h){
+    if (!el) return;
+    if (el._rmLsHtml === h && el.firstChild === el._rmLsFirst) return;
+    el.innerHTML = h;
+    el._rmLsHtml = h;
+    el._rmLsFirst = el.firstChild;
+  }
+  function make(tag, id, cls){
+    var e = document.createElement(tag);
+    if (id) e.id = id;
+    if (cls) e.className = cls;
+    e.setAttribute('data-nocase', '1');
+    return e;
+  }
+
+  var MOVE = {
+    sweeper:[0,0], libero:[0,-1], cb:[0,0], stopper:[0,-0.55], fullback:[0,-0.25],
+    wingback:[0.25,-1.35], sit:[0,0], central:[0,-0.55], box:[0.15,-1.15],
+    playmaker:[0,-0.45], wide:[0,0.65], winger:[0.3,-1.1], inside:[-0.85,-0.85],
+    target:[0,0.35], poacher:[0.35,-0.8], deep:[0,0.9]
+  };
+  var selected = null, busy = false, lastState = '', swapMessage = '';
+
+  function roleName(c, i){
+    if (i === 0) return 'Goalkeeper';
+    if (!c) return clean(safe(function(){ return slotDisplayName(formationSlotLabels[i]); }, ''));
+    var side = c.ch < 2 ? 'Left' : c.ch > 2 ? 'Right' : '';
+    switch(c.role){
+      case 'fullback': return side ? side + ' Full-back' : 'Full-back';
+      case 'wingback': return side ? side + ' Wing-back' : 'Wing-back';
+      case 'cb': return 'Centre-back';
+      case 'wide': return side ? side + ' Midfielder' : 'Wide Midfielder';
+      case 'winger': return side ? side + ' Winger' : 'High Winger';
+      case 'inside': return side ? side + ' Inside Forward' : 'Inside Forward';
+      default: return clean(window.RM_CT.roleLabel(c.role));
+    }
+  }
+
+  function fit(p, i, c){
+    if (!p) return {key:'none', label:'Empty', title:'No player selected'};
+    var key;
+    if (i === 0) key = isGK(p) ? 'natural' : 'out';
+    else if (isGK(p)) key = 'out';
+    else {
+      var cost = safe(function(){ return v451PosCost(p, formationSlotLabels[i]); }, null);
+      if (cost){
+        if (cost.raw <= 0.001) key = 'natural';
+        else if (cost.raw <= 0.25) key = 'good';
+        else key = 'out';
+      } else if (c){
+        var line = window.RM_CT.cellLine(c);
+        var order = {FB:0, HB:1, FWD:2};
+        var d = Math.abs((order[p.slot] == null ? 3 : order[p.slot]) - order[line]);
+        key = d === 0 ? 'natural' : d === 1 ? 'good' : 'out';
+      } else key = 'good';
+    }
+    var label = key === 'natural' ? 'Natural' : key === 'good' ? 'Good fit' : 'Out of pos';
+    return {key:key, label:label, title:clean(p.n) + ': natural position ' + naturalPos(p)};
+  }
+  function badge(f){
+    if (f.key === 'none') return '';
+    return '<span class="rm-ls-fit rm-ls-' + f.key + '" data-fit="' + f.key + '" title="' + esc(f.title) + '">' + f.label + '</span>';
+  }
+
+  function model(){
+    var act = active();
+    if (!act) return null;
+    var m = window.RM_CT.cellShirtMap(act);
+    if (!m) return null;
+    var chosen = (typeof lineup !== 'undefined' && Array.isArray(lineup)) ? lineup : [];
+    var full = chosen.length === 11;
+    var rows = [], used = [];
+    for (var i = 0; i < 11; i++){
+      var entry = i > 0 ? m.byShirt[i] : null;
+      var c = entry ? entry.cell : null;
+      var s = (typeof lineupSlots !== 'undefined' && lineupSlots) ? lineupSlots[i] : null;
+      var p = s ? player(s.playerId) : null;
+      if (p && (!chosen.some(function(id){ return same(id, p.id); }) || used.some(function(x){ return same(x, p.id); }))) p = null;
+      if (p) used.push(p.id);
+      rows.push({i:i, cell:c, cellIdx:entry ? entry.cellIdx : -1, slot:formationSlotLabels[i], role:roleName(c, i), player:p});
+    }
+    /* Partial selection: preview the remaining players without changing saved shirt assignments. */
+    if (!full){
+      var rest = chosen.map(player).filter(function(p){ return p && !used.some(function(id){ return same(id, p.id); }); });
+      while (rest.length){
+        var best = null;
+        rest.forEach(function(p, pi){
+          rows.forEach(function(r, ri){
+            if (r.player) return;
+            var sc;
+            if (ri === 0) sc = isGK(p) ? 100 : -10;
+            else if (isGK(p)) sc = -10;
+            else {
+              sc = window.RM_CT.playerCellFit(p, r.cell) * 10;
+              if (p.slot === window.RM_CT.cellLine(r.cell)) sc += 5;
+              if (r.cell.playerId != null && same(r.cell.playerId, p.id)) sc += 1;
+            }
+            if (!best || sc > best.sc) best = {pi:pi, ri:ri, sc:sc};
+          });
+        });
+        if (!best) break;
+        rows[best.ri].player = rest.splice(best.pi, 1)[0];
+      }
+    }
+    rows.forEach(function(r){ r.fit = fit(r.player, r.i, r.cell); });
+    return {act:act, map:m, rows:rows, full:full, shape:window.RM_CT.shapeOf(act)};
+  }
+
+  function presetLabel(){
+    var f = safe(function(){ return tactics.formation; }, '235');
+    var label = safe(function(){ return window.RM_TS && window.RM_TS.presetLabel && window.RM_TS.presetLabel(); }, '');
+    if (!label) label = safe(function(){ return ERA_SHAPE_NAME[eraPitchShapeKey()]; }, '') || safe(function(){ return formationName(f); }, f);
+    return clean(label);
+  }
+  function titleOf(md){ return clean(md.act.name) + ' (' + md.shape + ' CUSTOM)'; }
+
+  function subRule(){
+    if (!safe(function(){ return subsAllowed(); }, false)) return 'NO SUBSTITUTES ARE PERMITTED IN LEAGUE MATCHES.';
+    var n = safe(function(){ return subsAllowedCount(); }, 1);
+    if (n <= 0) return 'NO SUBSTITUTES ARE PERMITTED IN THIS MATCH.';
+    var f = safe(function(){ return fixtures[fixtureIdx]; }, null);
+    var cup = !!(f && (f.isCup || f.isLCup || f.isPlayOff || f.isEuroCup || f.isCWC || f.isFairs));
+    var txt = n + (n === 1 ? ' SUBSTITUTE PERMITTED' : ' SUBSTITUTES PERMITTED') + (cup ? ' IN THIS MATCH.' : ' IN LEAGUE MATCHES.');
+    if (!safe(function(){ return subAnyReasonAllowed(); }, true)) txt += ' INJURY REPLACEMENTS ONLY.';
+    return txt;
+  }
+
+  function inLive(){ return safe(function(){ return !!live && !live.finished && currentView === 'match'; }, false); }
+
+  /* The engine gives pinned custom cells priority. Keep those pins aligned with the shirt order shown here. */
+  function commitAssignments(){
+    var act = active();
+    if (!act || inLive()) return false;
+    if (typeof lineup === 'undefined' || lineup.length !== 11 || !Array.isArray(lineupSlots) || lineupSlots.length !== 11) return false;
+    if (!lineupSlots.every(function(s){ return s && player(s.playerId) && lineup.some(function(id){ return same(id, s.playerId); }); })) return false;
+    var m = window.RM_CT.cellShirtMap(act), changed = false;
+    if (!m) return false;
+    for (var i = 1; i <= 10; i++){
+      var c = m.byShirt[i].cell, id = lineupSlots[i].playerId;
+      if (!same(c.playerId, id)){ c.playerId = id; changed = true; }
+    }
+    if (changed && window.RM_TS && typeof window.RM_TS.syncLineupPlayers === 'function') window.RM_TS.syncLineupPlayers(act);
+    return changed;
+  }
+
+  function stateSig(){
+    var act = active();
+    return JSON.stringify([
+      act ? [act.id, act.rev, act.name, act.cells.map(function(c){ return [c.band, c.ch, c.role]; })] : ['preset', safe(function(){ return tactics.formation; }, '')],
+      safe(function(){ return lineup; }, []),
+      safe(function(){ return lineupSlots.map(function(s){ return s && s.playerId; }); }, [])
+    ]);
+  }
+
+  function mount(){
+    var v = $('v-lineup'); if (!v) return false;
+    if (!$('rm-ls-banner')){
+      var banner = make('section', 'rm-ls-banner', 'rm-ls');
+      banner.setAttribute('aria-label', 'Active tactic');
+      var old = $('rm-ctd-lineup-open') || $('lineup-era-blurb');
+      if (old && old.parentNode) old.parentNode.insertBefore(banner, old);
+      else v.insertBefore(banner, v.firstChild);
+      banner.addEventListener('click', function(e){
+        var b = e.target.closest && e.target.closest('#rm-ls-open-tactics');
+        if (!b) return;
+        e.preventDefault();
+        commitAssignments();
+        var act = active();
+        if (act && window.RM_TS && window.RM_TS.syncLineupPlayers) window.RM_TS.syncLineupPlayers(act);
+        gotoView('tactics');
+        if (window.RM_TS) window.RM_TS.setMode(active() ? 'custom' : 'presets');
+        var shell = $('rm-ts-shell');
+        if (shell) shell.scrollIntoView({block:'start'});
+      });
+    }
+    var box = $('lineup-slots-box');
+    if (box && !$('rm-ls-layout')){
+      var layout = make('div', 'rm-ls-layout', '');
+      layout.removeAttribute('data-nocase');
+      box.parentNode.insertBefore(layout, box);
+      var pitch = make('div', 'rm-ls-pitch-panel', 'rm-ls');
+      layout.appendChild(box);
+      layout.appendChild(pitch);
+      pitch.addEventListener('click', onSwapClick);
+      box.addEventListener('click', onSwapClick);
+    }
+    return true;
+  }
+
+  function renderBanner(md){
+    var b = $('rm-ls-banner'); if (!b) return;
+    var y = safe(function(){ return eraTacticsYear(); }, 1986);
+    b.setAttribute('data-era', y < 1966 ? 'early' : y < 1981 ? 'middle' : y < 1992 ? 'eighties' : 'modern');
+    b.setAttribute('data-kind', md ? 'custom' : 'preset');
+    var title, pill;
+    if (md){
+      title = titleOf(md);
+      var xi = md.rows.map(function(r){ return r.player; }).filter(Boolean);
+      var comp = window.RM_CT.compile(md.act, xi);
+      var fam = typeof md.act.familiarity === 'number' ? Math.round(md.act.familiarity) : 20;
+      pill = 'FAMILIARITY ' + fam + '% | EXECUTION ' + Math.round(comp.exec.overall * 100) + '%';
+    } else {
+      title = presetLabel() + ' (ERA PRESET)';
+      pill = 'READY FOR MATCHDAY';
+    }
+    html(b,
+      '<div class="rm-ls-banner-top"><div class="rm-ls-banner-main"><div class="rm-ls-title"><span class="rm-ls-kicker">ACTIVE TACTIC:</span> <span id="rm-ls-active-name">' + esc(title) + '</span></div>' +
+      '<span class="rm-ls-pill" id="rm-ls-familiarity">' + esc(pill) + '</span></div>' +
+      '<button type="button" id="rm-ls-open-tactics">OPEN TACTICS BOARD</button></div>' +
+      '<div class="rm-ls-rules"><b id="rm-ls-subs">' + esc(subRule()) + '</b> Click a name to pick him, or View to check his Player File.</div>');
+  }
+
+  function pitchHTML(md){
+    var ins = md.act.instructions || {};
+    var lineY = ins.line === 'deep' ? 490 : (!ins.line || ins.line === 'standard') ? 445 : 390;
+    var h = '<div class="rm-ls-pitch-head"><b>' + esc(md.shape) + ' CUSTOM</b><span>Attacking up the pitch</span></div>';
+    h += '<div class="rm-ls-pitch" id="rm-ls-pitch" role="group" aria-label="' + esc(md.shape + ' custom formation') + '">';
+    h += '<svg class="rm-ls-lines" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true"><defs>' +
+      '<marker id="rm-ls-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff"/></marker></defs>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="1.6"><rect x="5" y="5" width="490" height="590"/><path d="M5 300H495"/><circle cx="250" cy="300" r="48"/>' +
+      '<path d="M125 5V83H375V5M190 5H310V34H190ZM125 595V517H375V595M190 595H310V566H190Z"/></g>' +
+      '<path d="M8 ' + lineY + 'H492" stroke="#bde8ff" stroke-width="1.6" stroke-dasharray="7 6" opacity=".82"/>';
+    md.rows.forEach(function(r){
+      var c = r.cell; if (!c) return;
+      var mv = MOVE[c.role]; if (!mv || (!mv[0] && !mv[1])) return;
+      var cx = (c.ch + .5) * 100, cy = (5 - c.band + .5) * 100;
+      var dx = mv[0] * (c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0) * 55, dy = mv[1] * 48;
+      h += '<line class="rm-ls-arrow" data-shirt="' + (r.i + 1) + '" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="' + (selected === r.i ? '#ffe200' : '#fff') + '" stroke-width="2" stroke-opacity=".85" marker-end="url(#rm-ls-arr)"/>';
+    });
+    h += '</svg>';
+    for (var b = 5; b >= 0; b--){
+      for (var ch = 0; ch < 5; ch++){
+        var r = null;
+        md.rows.forEach(function(x){ if (x.cell && x.cell.band === b && x.cell.ch === ch) r = x; });
+        h += '<div class="rm-ls-cell' + (b === 0 && (ch === 0 || ch === 4) ? ' rm-ls-disabled' : '') + '" data-band="' + b + '" data-ch="' + ch + '">';
+        if (r){
+          var shortRole = clean(window.RM_CT.roleLabel(r.cell.role));
+          h += '<button type="button" class="rm-ls-token rm-ls-edge-' + r.fit.key + (selected === r.i ? ' sel' : '') + '" data-ls-swap="' + r.i + '" data-player="' + esc(r.player ? r.player.id : '') + '" title="' + esc((r.i + 1) + '. ' + (r.player ? r.player.n : 'Unassigned') + ': ' + r.role + (r.player ? ' (' + r.fit.label + ')' : '')) + '"' + (md.full ? '' : ' disabled') + '>' +
+            '<span class="rm-ls-token-name">' + esc(surname(r.player)) + '</span>' +
+            '<span class="rm-ls-token-role">' + esc(shortRole) + '</span></button>';
+        }
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+    var g = md.rows[0];
+    h += '<div class="rm-ls-gk"><button type="button" class="rm-ls-gk-btn' + (selected === 0 ? ' sel' : '') + '" data-ls-swap="0" data-player="' + esc(g.player ? g.player.id : '') + '"' + (md.full ? '' : ' disabled') + '><b>1 GOALKEEPER</b> ' + esc(g.player ? g.player.n : 'Unassigned') + '</button>' + badge(g.fit) + '</div>';
+    h += '<div class="rm-ls-key"><span><i class="rm-ls-natural"></i>Natural</span><span><i class="rm-ls-good"></i>Good fit</span><span><i class="rm-ls-out"></i>Out of pos</span><span>Arrows: player movement</span></div>';
+    return h;
+  }
+
+  function renderSlots(md){
+    var box = $('lineup-slots-box'); if (!box) return;
+    var legend = $('formation-order-legend');
+    if (!md){
+      var partial = $('rm-ls-partial'); if (partial) partial.remove();
+      var help = $('rm-ls-swap-help'); if (help) help.remove();
+      box.querySelectorAll('.rm-ls-preset-fit').forEach(function(e){ e.remove(); });
+      if (typeof lineup !== 'undefined' && lineup.length === 11){
+        box.querySelectorAll('select[data-idx]').forEach(function(sel){
+          var i = parseInt(sel.dataset.idx, 10), s = lineupSlots[i], p = s && player(s.playerId);
+          if (!p) return;
+          var f = fit(p, i, null);
+          var sp = make('span', '', 'rm-ls-fit rm-ls-preset-fit rm-ls-' + f.key);
+          sp.setAttribute('data-fit', f.key);
+          sp.textContent = f.label;
+          sp.title = f.title;
+          sel.insertAdjacentElement('afterend', sp);
+        });
+      }
+      return;
+    }
+    if (legend){
+      var lh = md.rows.map(function(r){ return '<span><b>' + (r.i + 1) + '</b> ' + esc(r.role) + '</span>'; }).join(' ');
+      html(legend, lh);
+      legend.setAttribute('data-nocase', '1');
+    }
+    if (md.full){
+      var oldPartial = $('rm-ls-partial'); if (oldPartial) oldPartial.remove();
+      box.querySelectorAll('select[data-idx]').forEach(function(sel){
+        var i = parseInt(sel.dataset.idx, 10), r = md.rows[i]; if (!r) return;
+        var row = sel.parentNode;
+        row.classList.add('rm-ls-row');
+        row.setAttribute('data-ls-row', String(i));
+        row.setAttribute('data-nocase', '1');
+        row.classList.toggle('rm-ls-row-sel', selected === i);
+        var label = row.querySelector('.rm-ls-role');
+        if (!label){
+          var orig = row.firstElementChild;
+          label = make('button', '', 'rm-ls-role');
+          label.type = 'button';
+          label.setAttribute('data-ls-swap', String(i));
+          if (orig && orig !== sel){ orig.replaceWith(label); } else row.insertBefore(label, sel);
+        }
+        var roleH = '<b>' + (i + 1) + '</b><span>' + esc(r.role) + '</span>';
+        html(label, roleH);
+        label.title = 'Click to swap ' + r.role + ' with another player';
+        sel.setAttribute('aria-label', (i + 1) + ' ' + r.role);
+        var warn = row.querySelector('.gamble-warn');
+        if (warn){
+          warn.hidden = true;
+          r.fit.title += '. ' + clean(warn.textContent.trim());
+        }
+        var fb = row.querySelector('.rm-ls-fit');
+        var fh = badge(r.fit);
+        if (fb){
+          if (fb.outerHTML !== fh){
+            var tmp = document.createElement('template'); tmp.innerHTML = fh;
+            if (tmp.content.firstChild) fb.replaceWith(tmp.content.firstChild); else fb.remove();
+          }
+        } else if (fh) sel.insertAdjacentHTML('afterend', fh);
+      });
+    } else {
+      var ph = '<div id="rm-ls-partial" class="rm-ls" data-nocase="1"><p class="rm-ls-partial-note">Selected ' + lineup.length + ' / 11. Pick the rest of your eleven to confirm.</p>' +
+        md.rows.map(function(r){
+          return '<div class="rm-ls-row"><span class="rm-ls-role"><b>' + (r.i + 1) + '</b><span>' + esc(r.role) + '</span></span><span class="rm-ls-partial-player">' + esc(r.player ? r.player.n : 'Empty') + '</span>' + badge(r.fit) + '</div>';
+        }).join('') + '</div>';
+      html(box, ph);
+    }
+    var summary = $('lineup-gamble-summary');
+    if (summary && md.full){
+      var out = md.rows.filter(function(r){ return r.fit.key === 'out'; }).length;
+      var good = md.rows.filter(function(r){ return r.fit.key === 'good'; }).length;
+      var original = summary.textContent;
+      var at = original.search(/TEAM STRENGTH/i);
+      if (at >= 0 && !summary.hasAttribute('data-ls-adjusted')){
+        var parts = [];
+        if (out) parts.push(out + (out === 1 ? ' player out of position' : ' players out of position'));
+        if (good) parts.push(good + (good === 1 ? ' player in a good but not natural position' : ' players in good but not natural positions'));
+        summary.setAttribute('data-nocase','1');
+        var rest = clean(original.slice(at)).toLowerCase(); rest = rest.charAt(0).toUpperCase() + rest.slice(1); summary.textContent = 'Warning: ' + parts.join(', ') + '. ' + rest;
+        summary.setAttribute('data-ls-adjusted','1');
+      }
+    }
+    var helpEl = $('rm-ls-swap-help');
+    if (!helpEl){
+      helpEl = make('div', 'rm-ls-swap-help', 'rm-ls');
+      helpEl.setAttribute('role', 'status');
+      box.appendChild(helpEl);
+    }
+    var msg = selected != null && md.rows[selected]
+      ? 'Swapping ' + (selected + 1) + ' ' + md.rows[selected].role + ': click another player or role. Click again to cancel.'
+      : (swapMessage || (md.full ? 'Click two roles or pitch players to swap them, or use the player menus.' : ''));
+    if (helpEl.textContent !== msg) helpEl.textContent = msg;
+  }
+
+  function opponentInfo(){
+    var f = safe(function(){ return fixtures[fixtureIdx]; }, null);
+    if (!f || !f.opp) return null;
+    var shape = safe(function(){ return formationName(clubFormation(f.opp)); }, '');
+    return {name:clean(f.opp), shape:clean(shape)};
+  }
+
+  function renderPrematch(md){
+    var panel = $('prematch-panel-lineup'); if (!panel) return;
+    var body = panel.querySelector('.prematch-body'); if (!body) return;
+    var existing = $('rm-ls-prematch');
+    if (!md){
+      if (existing) existing.remove();
+      var head = body.querySelector('table thead tr th:nth-child(2)');
+      if (head && !head.querySelector('.rm-ls-pre-preset')){
+        var tag = make('span', '', 'rm-ls-pre-preset');
+        tag.textContent = presetLabel() + ' (ERA PRESET)';
+        head.appendChild(tag);
+      } else if (head){
+        var t = head.querySelector('.rm-ls-pre-preset'), txt = presetLabel() + ' (ERA PRESET)';
+        if (t.textContent !== txt) t.textContent = txt;
+      }
+      return;
+    }
+    body.querySelectorAll('.rm-ls-pre-preset').forEach(function(e){ e.remove(); });
+    var opp = opponentInfo();
+    var h = '<div class="rm-ls-pre-grid"><div class="rm-ls-pre-side rm-ls-pre-us"><div class="rm-ls-pre-head"><b>' + esc(safe(function(){ return ourClubName; }, 'Our team')) + '</b><span id="rm-ls-pre-tactic">' + esc(titleOf(md)) + '</span></div><ol class="rm-ls-pre-list">';
+    md.rows.forEach(function(r){
+      h += '<li data-ls-pre="' + r.i + '"><b>' + (r.i + 1) + '</b><span class="rm-ls-pre-player">' + esc(r.player ? r.player.n : 'Empty') + '</span><span class="rm-ls-pre-role">' + esc(r.role) + '</span><i class="rm-ls-dot rm-ls-' + r.fit.key + '" title="' + esc(r.fit.label) + '"></i></li>';
+    });
+    h += '</ol></div><div class="rm-ls-pre-side rm-ls-pre-opp"><div class="rm-ls-pre-head"><b>' + esc(opp ? opp.name : 'Next opponent') + '</b><span>' + esc(opp ? (opp.shape || 'Opposition') : 'No fixture') + '</span></div>';
+    var counts = {natural:0, good:0, out:0};
+    md.rows.forEach(function(r){ if (counts[r.fit.key] != null) counts[r.fit.key]++; });
+    h += '<div class="rm-ls-pre-summary"><div><b>Our shape</b><span>' + esc(md.shape) + ' custom tactic</span></div>' +
+      '<div><b>Position fit</b><span>' + counts.natural + ' Natural, ' + counts.good + ' Good fit, ' + counts.out + ' Out of pos</span></div>' +
+      '<div><b>Familiarity</b><span>' + Math.round(md.act.familiarity || 0) + '%</span></div></div>';
+    var matchups = safe(function(){
+      var xi = md.rows.map(function(r){ return r.player; }).filter(Boolean);
+      return window.RM_TS.evaluateVsTacticsOfDay(md.act, window.RM_CT.compile(md.act, xi), eraTacticsYear(), false);
+    }, null);
+    if (Array.isArray(matchups) && matchups.length){
+      h += '<div class="rm-ls-pre-matchups"><b>Vs. tactics of the day</b>';
+      matchups.slice(0, 3).forEach(function(x){
+        var name = x.name || x.opp || x.label || x.title || '';
+        var verdict = x.verdict && typeof x.verdict === 'object' ? (x.verdict.label || x.verdict.text || '') : (x.verdict || '');
+        if (name) h += '<div><span>' + esc(name) + '</span><span>' + esc(verdict) + '</span></div>';
+      });
+      h += '</div>';
+    }
+    h += '</div></div>';
+    if (!existing){
+      existing = make('div', 'rm-ls-prematch', 'rm-ls');
+      body.insertBefore(existing, body.firstChild);
+    } else if (body.firstChild !== existing){
+      body.insertBefore(existing, body.firstChild);
+    }
+    html(existing, h);
+
+    var rows = body.querySelectorAll(':scope > table tr');
+    rows.forEach(function(tr){
+      var first = tr.children[0]; if (!first) return;
+      var k = first.textContent.trim().toUpperCase();
+      if (k === 'FORMATION AND STYLE'){
+        var note = tr.querySelector('.prematch-note');
+        if (note && !note.querySelector('.rm-ls-note')){
+          var original = note.textContent;
+          var idx = original.indexOf('They play ');
+          var tail = idx >= 0 ? original.slice(idx) : '';
+          var txt = 'You are playing ' + titleOf(md) + ', with ' + Math.round(md.act.familiarity || 0) + '% familiarity. ';
+          note.innerHTML = '<span class="rm-ls-note" data-nocase="1">' + esc(txt + tail) + '</span>';
+        }
+      }
+      if (k === 'POSITIONAL FIT'){
+        var fitNote = tr.querySelector('.prematch-note');
+        if (fitNote && !fitNote.querySelector('.rm-ls-note')){
+          var ft = fitNote.textContent;
+          var fm = ft.match(/^(\d+) (?:men are|man is) out of position:/i);
+          if (fm){
+            var outs = md.rows.filter(function(r){ return r.fit.key === 'out'; }).length;
+            var goods = md.rows.filter(function(r){ return r.fit.key === 'good'; }).length;
+            var prefix = outs + ' out of position, ' + goods + ' good fit:';
+            fitNote.innerHTML = '<span class="rm-ls-note" data-nocase="1">' + esc(prefix + ft.slice(fm[0].length)) + '</span>';
+          }
+        }
+      }
+      if (k === 'FACTOR'){
+        var th = tr.children[1];
+        if (th && !th.querySelector('.rm-ls-pre-th')){
+          var sp = make('span', '', 'rm-ls-pre-th');
+          sp.textContent = md.shape + ' CUSTOM';
+          th.appendChild(sp);
+        }
+      }
+    });
+  }
+
+  function renderCount(md){
+    var el = $('lineup-count'); if (!el || !md) return;
+    var subs = el.querySelectorAll('span.sub');
+    var n = {def:0, mid:0, att:0};
+    md.rows.forEach(function(r){ if (r.cell){ var l = window.RM_CT.cellLine(r.cell); if (l === 'FB') n.def++; else if (l === 'HB') n.mid++; else n.att++; } });
+    var txt = '(' + md.shape + ' CUSTOM: 1 GK, ' + n.def + ' DEF, ' + n.mid + ' MID, ' + n.att + ' ATT)';
+    subs.forEach(function(s){
+      if (/SUGGESTS|CUSTOM:/i.test(s.textContent) && s.textContent !== txt){ s.setAttribute('data-nocase','1'); s.textContent = txt; }
+    });
+  }
+
+  function renderCoach(md){
+    var box = $('rm601-xi'); if (!box) return;
+    var desc = box.querySelector('.box-title + p');
+    if (!desc) return;
+    if (desc._rmLsOriginal == null) desc._rmLsOriginal = desc.textContent;
+    if (md){
+      var txt = 'Best eleven and fittest eleven pick and arrange players for ' + titleOf(md) + '.';
+      if (desc.textContent !== txt){ desc.setAttribute('data-nocase','1'); desc.textContent = txt; }
+    } else if (desc.hasAttribute('data-nocase')){
+      desc.textContent = desc._rmLsOriginal;
+      desc.removeAttribute('data-nocase');
+    }
+  }
+
+  function arrangeSubstitutes(md){
+    var sb = $('substitute-box'), pre = $('prematch-panel-lineup'), layout = $('rm-ls-layout');
+    if (!sb || !pre || !layout) return;
+    if (md){
+      if (pre.nextElementSibling !== sb) pre.insertAdjacentElement('afterend', sb);
+    } else if (sb.parentNode !== layout.parentNode){
+      layout.insertAdjacentElement('afterend', sb);
+    }
+  }
+
+  var observers = [];
+  function sync(){
+    if (busy) return;
+    busy = true;
+    try {
+      if (!mount()) return;
+      var v = $('v-lineup'), md = model();
+      v.classList.toggle('rm-ls-custom', !!md);
+      if (!md || !md.full) selected = null;
+      renderBanner(md);
+      renderCount(md);
+      renderCoach(md);
+      renderSlots(md);
+      var pp = $('rm-ls-pitch-panel');
+      if (pp){
+        if (md) html(pp, pitchHTML(md));
+        else if (pp.firstChild){ pp.innerHTML = ''; pp._rmLsHtml = ''; pp._rmLsFirst = null; }
+      }
+      renderPrematch(md);
+      arrangeSubstitutes(md);
+    } finally {
+      observers.forEach(function(o){ o.takeRecords(); });
+      busy = false;
+    }
+  }
+
+  function swap(a, b){
+    if (!active() || lineup.length !== 11 || lineupSlots.length !== 11 || a === b) return;
+    if (!lineupSlots[a] || !lineupSlots[b]) return;
+    var box = $('lineup-slots-box');
+    var sel = box && box.querySelector('select[data-idx="' + a + '"]');
+    var target = lineupSlots[b].playerId;
+    if (sel && target != null){
+      sel.value = String(target);
+      sel.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+  }
+
+  function afterUserChange(){
+    if (!active()) { sync(); return; }
+    commitAssignments();
+    safe(function(){ renderPreMatchPanels(); return true; }, false);
+    sync();
+    safe(function(){ maybeAutosave(); return true; }, false);
+  }
+
+  function onSwapClick(e){
+    var b = e.target.closest && e.target.closest('[data-ls-swap]');
+    if (!b || b.disabled || !active()) return;
+    var i = parseInt(b.getAttribute('data-ls-swap'), 10);
+    swapMessage = '';
+    if (selected == null){ selected = i; sync(); return; }
+    if (selected === i){ selected = null; sync(); return; }
+    var a = selected;
+    selected = null;
+    var pa = player(lineupSlots[a].playerId), pb = player(lineupSlots[i].playerId);
+    swap(a, i);
+    swapMessage = 'Swapped ' + clean(pa ? pa.n : 'player') + ' and ' + clean(pb ? pb.n : 'player') + '.';
+    afterUserChange();
+  }
+
+  function refreshIfNeeded(force){
+    if (!$('v-lineup')) return;
+    var sig = stateSig();
+    if (force || sig !== lastState){
+      selected = null;
+      swapMessage = '';
+      {
+        busy = true;
+        try {
+          renderLineup();
+          renderLineupCount();
+          renderFormationOrderLegend();
+          eraPitchRender();
+        } finally { busy = false; }
+      }
+    }
+    if (active()) commitAssignments();
+    sync();
+    lastState = stateSig();
+  }
+
+  function wrap(name, after, before){
+    var orig;
+    try { orig = window[name]; } catch(e){ orig = null; }
+    if (typeof orig !== 'function') return;
+    var w = function(){
+      if (before) before.apply(this, arguments);
+      var r = orig.apply(this, arguments);
+      if (!busy) after.apply(this, arguments);
+      return r;
+    };
+    try { Object.keys(orig).forEach(function(k){ w[k] = orig[k]; }); } catch(e){}
+    window[name] = w;
+    return w;
+  }
+
+  function install(){
+    if (!mount()) return;
+    var v = $('v-lineup');
+
+    wrap('renderLineupSlots', function(){ sync(); lastState = stateSig(); });
+    wrap('renderLineup', function(){ schedule(); });
+    wrap('renderFormationOrderLegend', function(){ sync(); });
+    wrap('updateLineupEraBlurb', function(){ sync(); });
+    wrap('eraPitchRender', function(){ if (v.classList.contains('active')) schedule(); });
+    wrap('renderPreMatchPanels', function(){ sync(); }, function(){
+      // The original dropdown is removed when its change handler redraws the list,
+      // so commit here before the pre-match comparison reads the custom assignments.
+      if (active() && currentView === 'lineup') commitAssignments();
+    });
+    wrap('rm601RenderXI', function(){ schedule(); });
+    wrap('rm601ApplyXI', function(){
+      if (active()){ selected = null; swapMessage = ''; afterUserChange(); }
+    });
+    wrap('gotoView', function(name){
+      if (currentView === 'lineup') refreshIfNeeded(false);
+    });
+
+    v.addEventListener('change', function(e){
+      if (e.target && e.target.matches && e.target.matches('#lineup-slots-box select[data-idx]') && active()){
+        selected = null;
+        swapMessage = '';
+        afterUserChange();
+      }
+    });
+    v.addEventListener('click', function(e){
+      if (e.target && e.target.closest && e.target.closest('#lineup-body .selrow') && active()){
+        selected = null; swapMessage = '';
+        afterUserChange();
+      }
+    });
+    var confirm = $('btn-confirm-lineup');
+    if (confirm) confirm.addEventListener('click', function(){
+      if (active()){
+        refreshIfNeeded(false);
+        commitAssignments();
+      }
+    }, true);
+
+    var pending = false;
+    function schedule(){
+      if (pending) return;
+      pending = true;
+      Promise.resolve().then(function(){
+        pending = false;
+        if (v.classList.contains('active')) sync();
+      });
+    }
+    var mo = new MutationObserver(function(records){
+      if (busy || !v.classList.contains('active')) return;
+      var relevant = records.some(function(r){
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentNode;
+        if (!t || !t.closest) return false;
+        return !!t.closest('#lineup-slots-box,#formation-order-legend,#prematch-panel-lineup,#lineup-count,#rm601-xi');
+      });
+      if (relevant) schedule();
+    });
+    mo.observe(v, {childList:true, subtree:true, characterData:true});
+    observers.push(mo);
+    var vo = new MutationObserver(function(){
+      if (v.classList.contains('active') && stateSig() !== lastState) refreshIfNeeded(false);
+    });
+    vo.observe(v, {attributes:true, attributeFilter:['class']});
+
+    ['activate','deactivate','importState','resetFresh','saveSlot','renameSlot'].forEach(function(k){
+      var ct = window.RM_CT; if (!ct || typeof ct[k] !== 'function') return;
+      var orig = ct[k];
+      ct[k] = function(){
+        var r = orig.apply(this, arguments);
+        selected = null; swapMessage = '';
+        if (v.classList.contains('active')) refreshIfNeeded(false);
+        return r;
+      };
+    });
+
+    sync();
+    lastState = stateSig();
+  }
+
+  window.RM_LS = {sync:sync, model:model, swap:swap, commitAssignments:commitAssignments, refresh:refreshIfNeeded};
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  else install();
 })();
 
 </script>
