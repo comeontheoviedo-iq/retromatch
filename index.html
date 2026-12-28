@@ -85016,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v646'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v647'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -116031,20 +116031,28 @@ try {
 
   function buildCustomPlan(tactic, xi){
     var comp = ctCompile(tactic, xi);
+    var L = (typeof live !== 'undefined' && live) ? live : null;
+    var oppClub = (L && L.f && L.f.opp) || ((typeof fixtures !== 'undefined' && fixtures && fixtures[fixtureIdx]) ? fixtures[fixtureIdx].opp : null);
     var opp = safe(function(){
-      if (typeof live !== 'undefined' && live && live.f && typeof v427OppFacts === 'function'){
-        var os = typeof clubFormation === 'function' ? clubFormation(live.f.opp) : '';
-        return v427OppFacts(os, [], live.oppSquad || []);
-      }
-      return v427OppFacts('', [], []);
+      var os = (oppClub && typeof clubFormation === 'function') ? clubFormation(oppClub) : '';
+      if (typeof rmWrShapeOf === 'function') os = rmWrShapeOf(os);
+      var tk = (oppClub && typeof v410ActiveWrinkleKey === 'function') ? v410ActiveWrinkleKey('club', oppClub) : null;
+      var oppXI = (L && L.oppSquad) || ((typeof clubSquads !== 'undefined' && oppClub && clubSquads[oppClub]) ? clubSquads[oppClub].slice().sort(function(a, b){ return (b.ca || 0) - (a.ca || 0); }).slice(0, 11) : []);
+      return v427OppFacts(os, (tk && tk.keys) || [], oppXI);
     }, {});
+    var ctx = {minute:L ? (L.minute || 0) : 0, defStyle:comp.styles.defStyle, defStyle2:comp.styles.defStyle2,
+      markClosely:!!oppClub && typeof markCloselyThisMatch !== 'undefined' && !!markCloselyThisMatch && typeof scoutingPrep !== 'undefined' && !!scoutingPrep && scoutingPrep.oppName === oppClub};
     var items = [], seenK = {};
     for (var i = 0; i < comp.cells.length; i++){
       var c = comp.cells[i], p = comp.cellPlayers[i];
       var pk = roleToPlanKey(c.role, c.ch);
       if (!pk || seenK[pk]) continue;
       seenK[pk] = 1;
-      var one = safe(function(){ return v427PlanOne(pk, p ? [p] : xi, opp, comp.exec.overall); }, null);
+      var one = safe(function(){
+        var o = {k:pk};
+        var man = p || v427RoleMan(Array.isArray(xi) ? xi : [], o, 'us');
+        return v427PlanOne(o, 'us', man, opp, ctx);
+      }, null);
       if (!one) continue;
       /* New-signing appearance ramp: 0.85 + 0.05 * apps up to 1.0 on positive role effect */
       var apps = (p && tactic.playerApps && tactic.playerApps[p.id]) ? tactic.playerApps[p.id] : 0;
@@ -116065,9 +116073,10 @@ try {
       lg += items[j].lg * weights[j];
       la += items[j].la * weights[j];
     }
-    var cap = safe(function(){ return typeof PLAN_RATIO_CAP === 'number' ? PLAN_RATIO_CAP : 0.09; }, 0.09);
-    var gf = clamp(Math.exp(lg), 1 - cap, 1 + cap);
-    var ga = clamp(Math.exp(la), 1 - cap, 1 + cap);
+    var cap = safe(function(){ return typeof PLAN_RATIO_CAP === 'number' ? PLAN_RATIO_CAP : Math.exp(0.0875 / 0.94); }, Math.exp(0.0875 / 0.94));
+    var rawGf = Math.exp(lg), rawGa = Math.exp(la);
+    var vol = clamp(Math.sqrt(rawGf * rawGa), 0.97, 1.03), ratio = clamp(rawGf / rawGa, 1 / cap, cap);
+    var gf = vol * Math.sqrt(ratio), ga = vol / Math.sqrt(ratio);
     return { gf: gf, ga: ga, tb: tb, cr: cr, keys: Object.keys(seenK), items: items, custom: true };
   }
 
