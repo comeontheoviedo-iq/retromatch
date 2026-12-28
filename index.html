@@ -85016,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v645'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v646'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -115768,6 +115768,11 @@ try {
       }
       if (type === 'WG' && (r === 'central' || r === 'box' || r === 'sit') &&
           (val(p,'tackling') >= 14 || val(p,'passing') >= 14)) cost = Math.min(cost,0.2);
+      /* v646: a defender or central midfielder with strong passing and pace is a natural Libero */
+      if (r === 'libero' && type !== 'GK' &&
+          (['FB','WB','DM','CM','HB','SW','CB','DF','WH'].indexOf(type) >= 0 ||
+           FIT_TABLE[type].split(' ')[FIT_COLS.indexOf('sw')] === 'G') &&
+          val(p,'passing') >= 15 && val(p,'pace') >= 14) cost = 0;
       best = Math.min(best,cost);
     });
     return best;
