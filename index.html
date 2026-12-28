@@ -85016,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v644'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v645'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -117842,6 +117842,23 @@ try {
       if (p && (!chosen.some(function(id){ return same(id, p.id); }) || used.some(function(x){ return same(x, p.id); }))) p = null;
       if (p) used.push(p.id);
       rows.push({i:i, cell:c, cellIdx:entry ? entry.cellIdx : -1, slot:slot, role:role, player:p});
+    }
+    /* Modern presets: #9 holds the line for #10, and #4 holds midfield while #8 runs.
+       Historical formations keep their wing-halves and inside-forwards. */
+    if (['235','wm','hungary1953'].indexOf(t.source) < 0){
+      var codes = rows.map(function(r){ return safe(function(){ return v451SlotLabel(r.slot, shape); }, ''); });
+      if ((codes[8] === 'ST' || codes[8] === 'CF') && (codes[9] === 'ST' || codes[9] === 'CF') &&
+          rows[8].cell.band >= 4 && rows[9].cell.band >= 4){
+        rows[8].cell.role = 'target';
+        rows[9].cell.role = 'poacher';
+      }
+      if (codes[3] === 'CM' || codes[3] === 'DM'){
+        if (rows[3].cell.band === 2 || rows[3].cell.band === 3) rows[3].cell.role = 'sit';
+      }
+      if (codes[7] === 'CM'){
+        if (rows[7].cell.band === 2 || rows[7].cell.band === 3) rows[7].cell.role = 'box';
+        else if (rows[7].cell.band === 4) rows[7].cell.role = 'playmaker';
+      }
     }
     if (lv){
       var onPitch = livePlayers(lv, rows);
