@@ -85016,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v643'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v644'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -117677,6 +117677,211 @@ try {
 })();
 
 
+/* RetroMatch: single source of truth for Era Preset pitches */
+(function(){
+  'use strict';
+  var base = null;
+  function safe(fn, d){ try { var v = fn(); return v == null ? d : v; } catch(e){ return d; } }
+  function clean(s){ return String(s == null ? '' : s).replace(/[\u2013\u2014]/g, '-'); }
+  function same(a, b){ return a != null && b != null && String(a) === String(b); }
+  function player(id){
+    if (id == null || typeof squad === 'undefined' || !squad) return null;
+    for (var i = 0; i < squad.length; i++) if (squad[i] && same(squad[i].id, id)) return squad[i];
+    return null;
+  }
+  function isGK(p){ return !!p && (p.slot === 'GK' || /goalkeeper/i.test(p.pos || '')); }
+  var MOVE = {
+    sweeper:[0,0], libero:[0,-1], cb:[0,0], stopper:[0,-0.55], fullback:[0,-0.25],
+    wingback:[0.25,-1.35], sit:[0,0], central:[0,-0.55], box:[0.15,-1.15],
+    playmaker:[0,-0.45], wide:[0,0.65], winger:[0.3,-1.1], inside:[-0.85,-0.85],
+    target:[0,0.35], poacher:[0.35,-0.8], deep:[0,0.9]
+  };
+  /* Display-only mapping from traditional era shirts 2-11 to the Tactics Studio grid.
+     Never changes lineup, lineupSlots, tactics or saved data. */
+  var PRESET_SHIRTS = {
+    '235':        ['1,3','1,1','3,3','3,2','3,1','5,4','5,3','5,2','5,1','5,0'],
+    wm:           ['1,4','1,0','3,3','1,2','3,1','5,4','4,3','5,2','4,1','5,0'],
+    hungary1953:  ['1,4','1,0','3,3','1,2','3,1','5,4','5,3','4,2','4,1','5,0'],
+    brazil424:    ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,3','5,1','5,0'],
+    catenaccio:   ['1,4','1,0','1,2','0,2','3,3','5,4','3,2','5,2','3,1','5,0'],
+    winglesswonders:['1,4','1,0','3,3','1,3','1,1','3,4','3,1','5,3','5,1','3,0'],
+    '433':        ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,2','2,2','5,0'],
+    '442sweeper': ['1,4','1,0','3,3','0,2','1,2','3,4','3,1','5,3','5,1','3,0'],
+    '433sweeper': ['1,4','1,0','3,3','0,2','1,2','5,4','3,1','5,2','3,2','5,0'],
+    '1432':       ['1,4','1,0','1,3','0,2','1,1','3,3','3,2','5,3','5,1','3,1'],
+    '352':        ['3,4','3,0','1,3','1,2','1,1','3,3','2,2','5,3','5,1','3,1'],
+    '352sweeper': ['3,4','3,0','1,3','0,2','1,1','3,3','2,2','5,3','5,1','3,1'],
+    '442diamond': ['1,4','1,0','2,2','1,3','1,1','3,3','4,2','5,3','5,1','3,1'],
+    '4141':       ['1,4','1,0','2,2','1,3','1,1','4,4','4,3','5,2','4,1','4,0'],
+    '4231':       ['1,4','1,0','2,3','1,3','1,1','4,4','2,1','5,2','4,2','4,0']
+  };
+  var PRESET_NAMES = {
+    GK:'Goalkeeper', RB:'Right Full-back', LB:'Left Full-back', CB:'Centre-back', SW:'Sweeper',
+    CM:'Centre Midfield', RM:'Right Midfielder', LM:'Left Midfielder',
+    RW:'Right Winger', LW:'Left Winger', ST:'Striker', CF:'Centre-forward',
+    DM:'Defensive Midfield', AM:'Attacking Midfield',
+    RWB:'Right Wing-back', LWB:'Left Wing-back',
+    RH:'Right-half', CH:'Centre-half', LH:'Left-half',
+    OR:'Outside-right', IR:'Inside-right', IL:'Inside-left', OL:'Outside-left'
+  };
+
+
+  function shapeFor(fk){
+    if (fk === 'lamaquina') return '424';
+    var cur = safe(function(){ return tactics && tactics.formation; }, null);
+    if (String(fk) === String(cur)) return eraPitchShapeKey();
+    if (fk === '442sweeper' || fk === '433sweeper' || fk === '1432' || fk === '352sweeper') return fk;
+    if (typeof FORMATION_TIMELINE !== 'undefined' && FORMATION_TIMELINE && FORMATION_TIMELINE[fk]) return FORMATION_TIMELINE[fk].shape;
+    return fk === 'wm' ? 'wm' : 'pyr';
+  }
+
+  function arrow(c){
+    if (!c || c.band == null || c.ch == null || c.vacated) return null;
+    var mv = MOVE[c.role];
+    if (!mv || (!mv[0] && !mv[1])) return null;
+    var cx = (c.ch + .5) * 100, cy = (5 - c.band + .5) * 100;
+    var dx = mv[0] * (c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0) * 55, dy = mv[1] * 48;
+    return {x1:cx, y1:cy, x2:cx + dx, y2:cy + dy};
+  }
+
+  function label(c, fallback){
+    if (c && c.presetLabel && c.presetCell === [c.band, c.ch, c.role].join(':')) return c.presetLabel;
+    return fallback;
+  }
+
+  function strip(c){
+    var o = {band:c.band, ch:c.ch, role:c.role, playerId:c.playerId};
+    if (Object.prototype.hasOwnProperty.call(c, 'vacated')) o.vacated = c.vacated;
+    return o;
+  }
+
+  function livePlayers(lv, rows){
+    var xi = (lv.ourXI || []).filter(Boolean), used = {}, out = [];
+    function take(i, p){
+      if (!p || used[String(p.id)] || out[i]) return false;
+      out[i] = p; used[String(p.id)] = 1; return true;
+    }
+    var tracked = rows.map(function(r){
+      var s = typeof lineupSlots !== 'undefined' && lineupSlots ? lineupSlots[r.i] : null;
+      var id = s ? s.playerId : null;
+      var p = player(id);
+      return {id:id, name:p ? p.n : null};
+    });
+    (lv.mx || []).forEach(function(e){
+      if (!e || e.k !== 'sub' || !e.us || !e.x) return;
+      if (tracked.some(function(t){ return same(t.id, e.id); })) return;
+      for (var i = 0; i < tracked.length; i++){
+        var t = tracked[i];
+        if (t.name != null && t.name === e.x.off && !xi.some(function(p){ return same(p.id, t.id); })){
+          tracked[i] = {id:e.id, name:e.n};
+          break;
+        }
+      }
+    });
+    tracked.forEach(function(t, i){
+      take(i, xi.filter(function(p){ return same(p.id, t.id); })[0]);
+    });
+    /* A replacement keeps the shirt of the player it replaced. */
+    if ((lv.ourXI || []).length === 11){
+      lv.ourXI.forEach(function(p, i){
+        if (p && !used[String(p.id)] && !out[i]) take(i, p);
+      });
+    }
+    xi.forEach(function(p){
+      if (used[String(p.id)]) return;
+      var order = [];
+      if (isGK(p)) order.push(0);
+      for (var i = 1; i < 11; i++) order.push(i);
+      if (!isGK(p)) order.push(0);
+      for (var j = 0; j < order.length; j++) if (take(order[j], p)) break;
+    });
+    return out;
+  }
+
+  function get(formKey, lv){
+    if (!base || !window.RM_CT) return null;
+    var fk = formKey || safe(function(){ return tactics && tactics.formation; }, null);
+    if (!fk) return null;
+    var t = base(fk);
+    if (!t || !t.cells || t.cells.length !== 10) return null;
+    if (t.source === 'catenaccio'){
+      t.cells = [[1,4,'fullback'],[1,0,'fullback'],[1,2,'cb'],[0,2,'libero'],[3,3,'box'],
+                 [5,4,'winger'],[3,2,'sit'],[5,2,'target'],[3,1,'central'],[5,0,'winger']]
+        .map(function(c){ return {band:c[0],ch:c[1],role:c[2],playerId:null}; });
+    }
+    var positions = PRESET_SHIRTS[t.source];
+    if (!positions) return null;
+    var byShirt = {}, byCell = {};
+    var cells = positions.map(function(pos, k){
+      var found = t.cells.filter(function(c){ return c.band + ',' + c.ch === pos; })[0];
+      if (!found) return null;
+      var c = {band:found.band, ch:found.ch, role:found.role, playerId:null};
+      byShirt[k + 1] = {cell:c, cellIdx:k};
+      byCell[k] = k + 1;
+      return c;
+    });
+    if (cells.some(function(c){ return !c; })) return null;
+    t.cells = cells;
+    var shape = safe(function(){ return shapeFor(fk); }, '');
+    var chosen = (typeof lineup !== 'undefined' && Array.isArray(lineup)) ? lineup : [];
+    var full = chosen.length === 11;
+    var rows = [], used = [];
+    for (var i = 0; i < 11; i++){
+      var entry = i > 0 ? byShirt[i] : null;
+      var c = entry ? entry.cell : null;
+      var slot = formationSlotLabels[i];
+      var code = safe(function(){ return v451SlotLabel(slot, shape); }, '');
+      var role = PRESET_NAMES[code] || clean(safe(function(){ return slotDisplayName(slot, shape); }, slot));
+      if (code === 'SW' && c && c.role === 'libero') role = 'Libero';
+      if (t.source === '235' || t.source === 'wm' || t.source === 'hungary1953'){
+        if (code === 'RB') role = 'Right-back';
+        if (code === 'LB') role = 'Left-back';
+      }
+      var s = (typeof lineupSlots !== 'undefined' && lineupSlots) ? lineupSlots[i] : null;
+      var p = s ? player(s.playerId) : null;
+      if (p && (!chosen.some(function(id){ return same(id, p.id); }) || used.some(function(x){ return same(x, p.id); }))) p = null;
+      if (p) used.push(p.id);
+      rows.push({i:i, cell:c, cellIdx:entry ? entry.cellIdx : -1, slot:slot, role:role, player:p});
+    }
+    if (lv){
+      var onPitch = livePlayers(lv, rows);
+      rows.forEach(function(r){ r.player = onPitch[r.i] || null; });
+    } else if (!full){
+      var rest = chosen.map(player).filter(function(p){ return p && !used.some(function(id){ return same(id, p.id); }); });
+      while (rest.length){
+        var best = null;
+        rest.forEach(function(p, pi){
+          rows.forEach(function(r, ri){
+            if (r.player) return;
+            var sc;
+            if (ri === 0) sc = isGK(p) ? 100 : -10;
+            else if (isGK(p)) sc = -10;
+            else sc = -10 * safe(function(){ return v451PosCost(p, r.slot).raw; }, 1);
+            if (!best || sc > best.sc) best = {pi:pi, ri:ri, sc:sc};
+          });
+        });
+        if (!best) break;
+        rows[best.ri].player = rest.splice(best.pi, 1)[0];
+      }
+    }
+    rows.forEach(function(r){
+      if (r.cell){
+        r.cell.playerId = r.player ? r.player.id : null;
+        r.cell.shirt = r.i + 1;
+        r.cell.presetLabel = r.role;
+        r.cell.presetCell = [r.cell.band, r.cell.ch, r.cell.role].join(':');
+      }
+    });
+    t.keeperId = rows[0].player ? rows[0].player.id : null;
+    return {act:t, preset:true, map:{byShirt:byShirt, byCell:byCell}, rows:rows, full:full};
+  }
+
+  window.RM_PRESET = {
+    register:function(fn){ base = fn; },
+    get:get, arrow:arrow, label:label, strip:strip, MOVE:MOVE
+  };
+})();
+
 /* RetroMatch Tactics Studio: Redesigned #v-tactics around the Tactics Designer structure */
 (function(){
   'use strict';
@@ -117850,11 +118055,10 @@ try {
   function famLabel(f){ return f < 35 ? 'New' : f < 70 ? 'Learning' : f < 90 ? 'Familiar' : 'Settled'; }
 
   /* Build a synthetic tactic object for the active Era Preset so RM_CT.compile can evaluate it */
-  function presetAsTactic(formKey){
+  function basePresetAsTactic(formKey){
     var pk = presetKey(formKey || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders'));
     var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
     var cells = p[2].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
-    assignBest(cells);
     var ins = defIns();
     var app = safe(function(){ return tactics && tactics.approach; }, 'balanced');
     if (['defensive','balanced','attacking'].indexOf(app) >= 0) ins.approach = app;
@@ -117876,6 +118080,12 @@ try {
       instructions: ins,
       familiarity: 100
     };
+  }
+
+  window.RM_PRESET.register(basePresetAsTactic);
+  function presetAsTactic(formKey){
+    var md = window.RM_PRESET.get(formKey);
+    return md ? md.act : basePresetAsTactic(formKey);
   }
 
   /* Engine-grounded VS. TACTICS OF THE DAY assessment */
@@ -118035,16 +118245,29 @@ try {
   var suppressClick = false;
 
   function makeDraftFromPreset(key){
-    var pk = presetKey(key);
+    var fk = key || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+    var pk = presetKey(fk);
     var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
-    var tokens = p[2].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
-    assignBest(tokens);
+    var preset = presetAsTactic(fk);
+    var tokens = clone(preset.cells);
+    if (tokens.some(function(t){ return t.playerId == null; })){
+      /* Only an incomplete lineup needs additional players for a new custom draft. */
+      var used = {};
+      tokens.forEach(function(t){ if (t.playerId != null) used[String(t.playerId)] = 1; });
+      if (preset.keeperId != null) used[String(preset.keeperId)] = 1;
+      var pool = players().filter(function(pl){ return !isGK(pl) && !used[String(pl.id)]; });
+      tokens.forEach(function(t){
+        if (t.playerId != null || !pool.length) return;
+        pool.sort(function(a, b){ return fitScore(b, t) - fitScore(a, t); });
+        t.playerId = pool.shift().id;
+      });
+    }
     return {
       id: null,
       name: p[0].slice(0, 24),
       source: pk,
       tokens: tokens,
-      instructions: defIns(),
+      instructions: clone(preset.instructions),
       familiarity: 20
     };
   }
@@ -118119,7 +118342,7 @@ try {
   }
 
   /* Render Pitch Grid (shared visual language for both Era Presets & Custom Tactics) */
-  function renderPitchHTML(tokens, ins, editable, selIdx){
+  function renderPitchHTML(tokens, ins, editable, selIdx, preset){
     var lineY = ins.line === 'deep' ? 490 : ins.line === 'standard' ? 445 : 390;
     var h = '<div class="ts-pitch-wrap"><div class="ts-pitch" data-edit="' + (editable ? '1' : '0') + '">';
     h += '<svg class="ts-lines" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">' +
@@ -118138,14 +118361,10 @@ try {
     var arrows = '';
     tokens.forEach(function(t, idx){
       if (!t || t.band == null || t.ch == null) return;
-      var rd = R[t.role];
-      if (!rd || (!rd[3] && !rd[4])) return;
-      var cx = (t.ch + 0.5) * 100;
-      var cy = (5 - t.band + 0.5) * 100;
-      var dx = rd[3] * (t.ch < 2 ? -1 : t.ch > 2 ? 1 : 0) * 55;
-      var dy = rd[4] * 48;
+      var ar = window.RM_PRESET.arrow(t);
+      if (!ar) return;
       var on = editable && idx === selIdx;
-      arrows += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="' + (on ? '#ffe200' : '#ffffff') + '" stroke-width="' + (on ? '2.8' : '2') + '" stroke-opacity="' + (on ? '.95' : '.72') + '" marker-end="url(#' + (on ? 'ts-arr-on' : 'ts-arr') + ')"/>';
+      arrows += '<line x1="' + ar.x1 + '" y1="' + ar.y1 + '" x2="' + ar.x2 + '" y2="' + ar.y2 + '" stroke="' + (on ? '#ffe200' : '#ffffff') + '" stroke-width="' + (on ? '2.8' : '2') + '" stroke-opacity="' + (on ? '.95' : '.72') + '" marker-end="url(#' + (on ? 'ts-arr-on' : 'ts-arr') + ')"/>';
     });
     h += '<svg class="ts-arrows" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true">' + arrows + '</svg>';
 
@@ -118162,7 +118381,7 @@ try {
           var p = findPlayer(t.playerId);
           var fb = fitBadge(p, t);
           var isSel = editable && tokIdx === selIdx;
-          var rLabel = (R[t.role] && R[t.role][0]) || t.role;
+          var rLabel = window.RM_PRESET.label(t, (R[t.role] && R[t.role][0]) || t.role);
           if (editable){
             h += '<button type="button" class="ts-token' + (isSel ? ' sel' : '') + '" data-ts-token="' + tokIdx + '" title="' + esc(surname(p) + ' - ' + rLabel) + '">' +
               '<span class="ts-fit-dot ts-fit-' + fb.key + '"></span>' +
@@ -118182,7 +118401,7 @@ try {
     }
     h += '</div>';
 
-    var gk = keeper();
+    var gk = preset ? findPlayer(preset.keeperId) : keeper();
     h += '<div class="ts-gk-bar"><span><b>GK (FIXED)</b> ' + esc(gk ? (gk.n || gk.name) : 'No keeper selected') + '</span><span>Attacking up the pitch</span></div>';
 
     if (editable){
@@ -118518,7 +118737,7 @@ try {
       h += '</div></div>';
 
       h += '<div class="ts-panel">';
-      h += renderPitchHTML(presetTac.cells, presetTac.instructions, false, -1);
+      h += renderPitchHTML(presetTac.cells, presetTac.instructions, false, -1, presetTac);
       h += '<div class="ts-pitch-foot">' +
         '<span>' + (act ? 'Currently using custom tactic "' + esc(act.name) + '". Click any Era Preset above to switch back.' : 'Out-of-the-box ' + esc(seasonLabel(y)) + ' shape. Takes effect from the next match.') + '</span>' +
         '<button type="button" class="ts-btn primary" data-ts-act="customise-preset">Customise This Shape -&gt;</button>' +
@@ -118663,7 +118882,7 @@ try {
       id: (existingIdx >= 0 && explicitIdx == null) ? draft.id : null,
       name: String(draft.name).trim(),
       source: draft.source || 'scratch',
-      cells: clone(draft.tokens),
+      cells: draft.tokens.map(window.RM_PRESET.strip),
       instructions: clone(draft.instructions),
       familiarity: draft.familiarity || 20
     };
@@ -119050,8 +119269,22 @@ try {
     }
   }
 
+  var lastPresetSync = '';
+  function refreshPreset(){
+    if (!shell || mode !== 'presets') return;
+    var sig = JSON.stringify([
+      safe(function(){ return [tactics.formation, tactics.approach, tactics.defStyle, tactics.atkStyle, tactics.style]; }, []),
+      safe(function(){ return lineup; }, []),
+      safe(function(){ return lineupSlots.map(function(s){ return s && s.playerId; }); }, [])
+    ]);
+    if (sig === lastPresetSync) return;
+    lastPresetSync = sig;
+    render();
+  }
+
   window.RM_TS = {
     render: render,
+    refreshPreset: refreshPreset,
     setMode: function(m){ mode = m; userChoseMode = true; if (m === 'custom') ensureDraft(); render(); },
     getMode: function(){ return mode; },
     evaluateVsTacticsOfDay: evaluateVsTacticsOfDay,
@@ -119103,12 +119336,7 @@ try {
     return e;
   }
 
-  var MOVE = {
-    sweeper:[0,0], libero:[0,-1], cb:[0,0], stopper:[0,-0.55], fullback:[0,-0.25],
-    wingback:[0.25,-1.35], sit:[0,0], central:[0,-0.55], box:[0.15,-1.15],
-    playmaker:[0,-0.45], wide:[0,0.65], winger:[0.3,-1.1], inside:[-0.85,-0.85],
-    target:[0,0.35], poacher:[0.35,-0.8], deep:[0,0.9]
-  };
+  var MOVE = window.RM_PRESET.MOVE;
   var selected = null, busy = false, lastState = '', swapMessage = '';
 
   function roleName(c, i){
@@ -119155,107 +119383,15 @@ try {
     return '<span class="rm-ls-fit rm-ls-' + f.key + '" data-fit="' + f.key + '" title="' + esc(f.title) + '">' + f.label + '</span>';
   }
 
-  /* Display-only mapping from traditional era shirts 2-11 to the Tactics Studio grid.
-     Never changes lineup, lineupSlots, tactics or saved data. */
-  var PRESET_SHIRTS = {
-    '235':        ['1,3','1,1','3,3','3,2','3,1','5,4','5,3','5,2','5,1','5,0'],
-    wm:           ['1,4','1,0','3,3','1,2','3,1','5,4','4,3','5,2','4,1','5,0'],
-    hungary1953:  ['1,4','1,0','3,3','1,2','3,1','5,4','5,3','4,2','4,1','5,0'],
-    brazil424:    ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,3','5,1','5,0'],
-    catenaccio:   ['1,4','1,0','1,2','0,2','3,3','5,4','3,2','5,2','3,1','5,0'],
-    winglesswonders:['1,4','1,0','3,3','1,3','1,1','3,4','3,1','5,3','5,1','3,0'],
-    '433':        ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,2','2,2','5,0'],
-    '442sweeper': ['1,4','1,0','3,3','0,2','1,2','3,4','3,1','5,3','5,1','3,0'],
-    '433sweeper': ['1,4','1,0','3,3','0,2','1,2','5,4','3,1','5,2','3,2','5,0'],
-    '1432':       ['1,4','1,0','1,3','0,2','1,1','3,3','3,2','5,3','5,1','3,1'],
-    '352':        ['3,4','3,0','1,3','1,2','1,1','3,3','2,2','5,3','5,1','3,1'],
-    '352sweeper': ['3,4','3,0','1,3','0,2','1,1','3,3','2,2','5,3','5,1','3,1'],
-    '442diamond': ['1,4','1,0','2,2','1,3','1,1','3,3','4,2','5,3','5,1','3,1'],
-    '4141':       ['1,4','1,0','2,2','1,3','1,1','4,4','4,3','5,2','4,1','4,0'],
-    '4231':       ['1,4','1,0','2,3','1,3','1,1','4,4','2,1','5,2','4,2','4,0']
-  };
-  var PRESET_NAMES = {
-    GK:'Goalkeeper', RB:'Right Full-back', LB:'Left Full-back', CB:'Centre-back', SW:'Sweeper',
-    CM:'Centre Midfield', RM:'Right Midfielder', LM:'Left Midfielder',
-    RW:'Right Winger', LW:'Left Winger', ST:'Striker', CF:'Centre-forward',
-    DM:'Defensive Midfield', AM:'Attacking Midfield',
-    RWB:'Right Wing-back', LWB:'Left Wing-back',
-    RH:'Right-half', CH:'Centre-half', LH:'Left-half',
-    OR:'Outside-right', IR:'Inside-right', IL:'Inside-left', OL:'Outside-left'
-  };
-
   function presetModel(){
-    if (!window.RM_TS || typeof window.RM_TS.presetAsTactic !== 'function' || !window.RM_CT) return null;
-    var fk = safe(function(){ return tactics && tactics.formation; }, null);
-    if (!fk) return null;
-    var t = window.RM_TS.presetAsTactic(fk);
-    if (!t || !t.cells || t.cells.length !== 10) return null;
+    if (!window.RM_PRESET || !window.RM_CT) return null;
+    var md = window.RM_PRESET.get(safe(function(){ return tactics && tactics.formation; }, null));
+    if (!md) return null;
     var label = presetLabel();
-    t.name = label;
-    /* The older sweeper preset has four defenders and three forwards in the match engine.
-       Draw those actual shirt positions on the same grid, without changing the tactics board. */
-    if (t.source === 'catenaccio'){
-      t.cells = [[1,4,'fullback'],[1,0,'fullback'],[1,2,'cb'],[0,2,'libero'],[3,3,'box'],
-                 [5,4,'winger'],[3,2,'sit'],[5,2,'target'],[3,1,'central'],[5,0,'winger']]
-        .map(function(c){ return {band:c[0],ch:c[1],role:c[2],playerId:null}; });
-    }
-    var positions = PRESET_SHIRTS[t.source];
-    var byShirt = {}, byCell = {};
-    if (positions){
-      positions.forEach(function(pos, k){
-        t.cells.forEach(function(c, ci){
-          if (c.band + ',' + c.ch === pos){
-            byShirt[k + 1] = {cell:c, cellIdx:ci};
-            byCell[ci] = k + 1;
-          }
-        });
-      });
-    }
-    var m = Object.keys(byShirt).length === 10 ? {byShirt:byShirt, byCell:byCell} : window.RM_CT.cellShirtMap(t);
-    if (!m) return null;
-    var chosen = (typeof lineup !== 'undefined' && Array.isArray(lineup)) ? lineup : [];
-    var full = chosen.length === 11;
-    var rows = [], used = [];
-    for (var i = 0; i < 11; i++){
-      var entry = i > 0 ? m.byShirt[i] : null;
-      var c = entry ? entry.cell : null;
-      var slot = formationSlotLabels[i];
-      var code = safe(function(){ return v451SlotLabel(slot, eraPitchShapeKey()); }, '');
-      var role = PRESET_NAMES[code] || clean(safe(function(){ return slotDisplayName(slot); }, slot));
-      if (code === 'SW' && c && c.role === 'libero') role = 'Libero';
-      if (t.source === '235' || t.source === 'wm' || t.source === 'hungary1953'){
-        if (code === 'RB') role = 'Right-back';
-        if (code === 'LB') role = 'Left-back';
-      }
-      var s = (typeof lineupSlots !== 'undefined' && lineupSlots) ? lineupSlots[i] : null;
-      var p = s ? player(s.playerId) : null;
-      if (p && (!chosen.some(function(id){ return same(id, p.id); }) || used.some(function(x){ return same(x, p.id); }))) p = null;
-      if (p) used.push(p.id);
-      rows.push({i:i, cell:c, cellIdx:entry ? entry.cellIdx : -1, slot:slot, role:role, player:p});
-    }
-    if (!full){
-      var rest = chosen.map(player).filter(function(p){ return p && !used.some(function(id){ return same(id, p.id); }); });
-      while (rest.length){
-        var best = null;
-        rest.forEach(function(p, pi){
-          rows.forEach(function(r, ri){
-            if (r.player) return;
-            var sc;
-            if (ri === 0) sc = isGK(p) ? 100 : -10;
-            else if (isGK(p)) sc = -10;
-            else sc = -10 * safe(function(){ return v451PosCost(p, r.slot).raw; }, 1);
-            if (!best || sc > best.sc) best = {pi:pi, ri:ri, sc:sc};
-          });
-        });
-        if (!best) break;
-        rows[best.ri].player = rest.splice(best.pi, 1)[0];
-      }
-    }
-    rows.forEach(function(r){
-      r.fit = fit(r.player, r.i, null);
-      if (r.cell) r.cell.playerId = r.player ? r.player.id : null;
-    });
-    return {act:t, preset:true, map:m, rows:rows, full:full, shape:label};
+    md.act.name = label;
+    md.shape = label;
+    md.rows.forEach(function(r){ r.fit = fit(r.player, r.i, null); });
+    return md;
   }
 
   function model(){
@@ -119419,10 +119555,8 @@ try {
       '<path d="M8 ' + lineY + 'H492" stroke="#bde8ff" stroke-width="1.6" stroke-dasharray="7 6" opacity=".82"/>';
     md.rows.forEach(function(r){
       var c = r.cell; if (!c) return;
-      var mv = MOVE[c.role]; if (!mv || (!mv[0] && !mv[1])) return;
-      var cx = (c.ch + .5) * 100, cy = (5 - c.band + .5) * 100;
-      var dx = mv[0] * (c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0) * 55, dy = mv[1] * 48;
-      h += '<line class="rm-ls-arrow" data-shirt="' + (r.i + 1) + '" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + dx) + '" y2="' + (cy + dy) + '" stroke="' + (selected === r.i ? '#ffe200' : '#fff') + '" stroke-width="2" stroke-opacity=".85" marker-end="url(#rm-ls-arr)"/>';
+      var ar = window.RM_PRESET.arrow(c); if (!ar) return;
+      h += '<line class="rm-ls-arrow" data-shirt="' + (r.i + 1) + '" x1="' + ar.x1 + '" y1="' + ar.y1 + '" x2="' + ar.x2 + '" y2="' + ar.y2 + '" stroke="' + (selected === r.i ? '#ffe200' : '#fff') + '" stroke-width="2" stroke-opacity=".85" marker-end="url(#rm-ls-arr)"/>';
     });
     h += '</svg>';
     for (var b = 5; b >= 0; b--){
@@ -119691,6 +119825,10 @@ try {
       }
       renderPrematch(md);
       arrangeSubstitutes(md);
+      if (md && md.preset){
+        if (window.RM_TS && window.RM_TS.refreshPreset) window.RM_TS.refreshPreset();
+        if (window.RM_CB && window.RM_CB.refreshPreset) window.RM_CB.refreshPreset();
+      }
     } finally {
       observers.forEach(function(o){ o.takeRecords(); });
       busy = false;
@@ -120105,17 +120243,19 @@ try {
   }
 
   function buildDraftFromPreset(formKey, outfield){
-    var pk = presetKey(formKey || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders'));
-    var p = PRESET_SHAPES[pk] || PRESET_SHAPES.winglesswonders;
-    var cells = p[1].map(function(x){ return { band:x[0], ch:x[1], role:x[2], playerId:null }; });
-    cells = assignLivePlayersToCells(cells, outfield);
+    var fk = formKey || safe(function(){ return tactics && tactics.formation; }, 'winglesswonders');
+    var aliases = {'424':'brazil424', '442':'winglesswonders', diamond442:'442diamond'};
+    var md = window.RM_PRESET.get(aliases[fk] || fk, liveObj());
+    var cells = clone(md.act.cells);
+    cells.forEach(function(c){ c.vacated = c.playerId == null; });
     return {
       mode: 'preset',
       slotId: null,
-      source: formKey || pk,
-      name: p[0],
+      source: fk,
+      name: md.act.name,
       familiarity: 100,
       cells: cells,
+      keeperId: md.act.keeperId,
       instructions: insFromCurrentTactics(),
       dirty: false
     };
@@ -120148,6 +120288,10 @@ try {
 
   function shirtMapForDraft(draft){
     var out = {};
+    if (draft.mode === 'preset' && !draft.dirty && draft.cells.every(function(c){ return c && c.shirt; })){
+      draft.cells.forEach(function(c, i){ out[i] = c.shirt; });
+      return out;
+    }
     if (window.RM_CT && window.RM_CT.cellShirtMap){
       var m = window.RM_CT.cellShirtMap({ cells: draft.cells });
       if (m && m.byCell){
@@ -120308,17 +120452,13 @@ try {
     var arrows = '';
     (cells || []).forEach(function(c){
       if (!c || c.vacated) return;
-      var def = R[c.role];
-      if (!def || (def[3] === 0 && def[4] === 0)) return;
-      var x1 = (c.ch + 0.5) * 20;
-      var y1 = (5 - c.band + 0.5) * (88 / 6) + 2;
-      var dirX = c.ch < 2 ? -1 : c.ch > 2 ? 1 : 0;
-      var dx = def[3] * dirX * 9;
-      var dy = def[4] * 7.5;
-      var x2 = clamp(x1 + dx, 4, 96);
-      var y2 = clamp(y1 + dy, 3, 88);
-      if (Math.hypot(x2 - x1, y2 - y1) < 2) return;
-      arrows += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(245,215,110,0.58)" stroke-width="0.9" stroke-dasharray="2.2,1.6" marker-end="url(#cb-arrow)"/>';
+      var ar = window.RM_PRESET.arrow(c);
+      if (!ar) return;
+      var x1 = ar.x1 / 5;
+      var y1 = ar.y1 / 600 * 88 + 2;
+      var x2 = ar.x2 / 5;
+      var y2 = ar.y2 / 600 * 88 + 2;
+      arrows += '<line x1="' + x1.toFixed(4) + '" y1="' + y1.toFixed(4) + '" x2="' + x2.toFixed(4) + '" y2="' + y2.toFixed(4) + '" stroke="rgba(245,215,110,0.58)" stroke-width="0.9" stroke-dasharray="2.2,1.6" marker-end="url(#cb-arrow)"/>';
     });
     return '<svg class="cb-pitch-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
       + '<defs><marker id="cb-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="rgba(245,215,110,0.72)"/></marker></defs>'
@@ -120421,7 +120561,7 @@ try {
           var isSel = (occIdx === state.selectedIdx);
           var isSwapTgt = state.swapMode && !isSel;
           var shirtNo = shirts[occIdx] || (occIdx + 2);
-          var roleNm = (R[c.role] && R[c.role][0]) || c.role;
+          var roleNm = window.RM_PRESET.label(c, (R[c.role] && R[c.role][0]) || c.role);
           var badges = '';
           if (st.booked) badges += '<span class="cb-dot-yel" title="Yellow card"></span>';
           if (st.tired) badges += '<span class="cb-dot-legs" title="Legs tiring"></span>';
@@ -120439,7 +120579,7 @@ try {
     }
 
     // GK chip
-    var gk = pitch.gk;
+    var gk = draft.mode === 'preset' ? (draft.keeperId != null ? byId[String(draft.keeperId)] || null : null) : pitch.gk;
     var gkSt = playerStatusObj(gk);
     var gkHtml = '<div class="cb-gk-row"><div class="cb-gk-chip">'
       + '<span class="cb-shirt">1</span>'
@@ -120804,7 +120944,7 @@ try {
         name: draft.name || ('Live ' + shapeStr),
         rev: (baseSlot ? (baseSlot.rev || 1) : 1) + 100,
         source: draft.source || 'live',
-        cells: clone(draft.cells),
+        cells: draft.cells.map(function(c){ return c.presetLabel ? window.RM_PRESET.strip(c) : clone(c); }),
         instructions: clone(ins),
         familiarity: clamp(Math.round((draft.familiarity || 60) - (draft.mode === 'preset' ? 5 : 0)), 20, 100),
         playerApps: baseSlot ? clone(baseSlot.playerApps || {}) : {},
@@ -120965,8 +121105,18 @@ try {
     }
   }, 450);
 
+  function refreshPreset(){
+    if (!state.open || !state.draft || state.draft.mode !== 'preset' || state.draft.dirty || !liveObj()) return;
+    var fresh = buildDraftFromPreset(state.draft.source, currentOnPitch().outfield);
+    if (JSON.stringify(fresh.cells) === JSON.stringify(state.draft.cells) && String(fresh.keeperId) === String(state.draft.keeperId)) return;
+    state.draft.cells = fresh.cells;
+    state.draft.keeperId = fresh.keeperId;
+    renderModal();
+  }
+
   window.RM_CB = {
     open: openModal,
+    refreshPreset: refreshPreset,
     close: function(){ closeModal(false); },
     isOpen: function(){ return state.open; },
     getDraft: function(){ return state.draft ? clone(state.draft) : null; }
