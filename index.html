@@ -85016,7 +85016,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v642'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v643'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -119071,7 +119071,7 @@ try {
 })();
 
 
-/* RetroMatch: Lineup screen synced to the active custom tactic */
+/* RetroMatch: Unified Lineup screen for Era Presets and custom tactics */
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
@@ -119155,9 +119155,112 @@ try {
     return '<span class="rm-ls-fit rm-ls-' + f.key + '" data-fit="' + f.key + '" title="' + esc(f.title) + '">' + f.label + '</span>';
   }
 
+  /* Display-only mapping from traditional era shirts 2-11 to the Tactics Studio grid.
+     Never changes lineup, lineupSlots, tactics or saved data. */
+  var PRESET_SHIRTS = {
+    '235':        ['1,3','1,1','3,3','3,2','3,1','5,4','5,3','5,2','5,1','5,0'],
+    wm:           ['1,4','1,0','3,3','1,2','3,1','5,4','4,3','5,2','4,1','5,0'],
+    hungary1953:  ['1,4','1,0','3,3','1,2','3,1','5,4','5,3','4,2','4,1','5,0'],
+    brazil424:    ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,3','5,1','5,0'],
+    catenaccio:   ['1,4','1,0','1,2','0,2','3,3','5,4','3,2','5,2','3,1','5,0'],
+    winglesswonders:['1,4','1,0','3,3','1,3','1,1','3,4','3,1','5,3','5,1','3,0'],
+    '433':        ['1,4','1,0','3,3','1,3','1,1','5,4','3,1','5,2','2,2','5,0'],
+    '442sweeper': ['1,4','1,0','3,3','0,2','1,2','3,4','3,1','5,3','5,1','3,0'],
+    '433sweeper': ['1,4','1,0','3,3','0,2','1,2','5,4','3,1','5,2','3,2','5,0'],
+    '1432':       ['1,4','1,0','1,3','0,2','1,1','3,3','3,2','5,3','5,1','3,1'],
+    '352':        ['3,4','3,0','1,3','1,2','1,1','3,3','2,2','5,3','5,1','3,1'],
+    '352sweeper': ['3,4','3,0','1,3','0,2','1,1','3,3','2,2','5,3','5,1','3,1'],
+    '442diamond': ['1,4','1,0','2,2','1,3','1,1','3,3','4,2','5,3','5,1','3,1'],
+    '4141':       ['1,4','1,0','2,2','1,3','1,1','4,4','4,3','5,2','4,1','4,0'],
+    '4231':       ['1,4','1,0','2,3','1,3','1,1','4,4','2,1','5,2','4,2','4,0']
+  };
+  var PRESET_NAMES = {
+    GK:'Goalkeeper', RB:'Right Full-back', LB:'Left Full-back', CB:'Centre-back', SW:'Sweeper',
+    CM:'Centre Midfield', RM:'Right Midfielder', LM:'Left Midfielder',
+    RW:'Right Winger', LW:'Left Winger', ST:'Striker', CF:'Centre-forward',
+    DM:'Defensive Midfield', AM:'Attacking Midfield',
+    RWB:'Right Wing-back', LWB:'Left Wing-back',
+    RH:'Right-half', CH:'Centre-half', LH:'Left-half',
+    OR:'Outside-right', IR:'Inside-right', IL:'Inside-left', OL:'Outside-left'
+  };
+
+  function presetModel(){
+    if (!window.RM_TS || typeof window.RM_TS.presetAsTactic !== 'function' || !window.RM_CT) return null;
+    var fk = safe(function(){ return tactics && tactics.formation; }, null);
+    if (!fk) return null;
+    var t = window.RM_TS.presetAsTactic(fk);
+    if (!t || !t.cells || t.cells.length !== 10) return null;
+    var label = presetLabel();
+    t.name = label;
+    /* The older sweeper preset has four defenders and three forwards in the match engine.
+       Draw those actual shirt positions on the same grid, without changing the tactics board. */
+    if (t.source === 'catenaccio'){
+      t.cells = [[1,4,'fullback'],[1,0,'fullback'],[1,2,'cb'],[0,2,'libero'],[3,3,'box'],
+                 [5,4,'winger'],[3,2,'sit'],[5,2,'target'],[3,1,'central'],[5,0,'winger']]
+        .map(function(c){ return {band:c[0],ch:c[1],role:c[2],playerId:null}; });
+    }
+    var positions = PRESET_SHIRTS[t.source];
+    var byShirt = {}, byCell = {};
+    if (positions){
+      positions.forEach(function(pos, k){
+        t.cells.forEach(function(c, ci){
+          if (c.band + ',' + c.ch === pos){
+            byShirt[k + 1] = {cell:c, cellIdx:ci};
+            byCell[ci] = k + 1;
+          }
+        });
+      });
+    }
+    var m = Object.keys(byShirt).length === 10 ? {byShirt:byShirt, byCell:byCell} : window.RM_CT.cellShirtMap(t);
+    if (!m) return null;
+    var chosen = (typeof lineup !== 'undefined' && Array.isArray(lineup)) ? lineup : [];
+    var full = chosen.length === 11;
+    var rows = [], used = [];
+    for (var i = 0; i < 11; i++){
+      var entry = i > 0 ? m.byShirt[i] : null;
+      var c = entry ? entry.cell : null;
+      var slot = formationSlotLabels[i];
+      var code = safe(function(){ return v451SlotLabel(slot, eraPitchShapeKey()); }, '');
+      var role = PRESET_NAMES[code] || clean(safe(function(){ return slotDisplayName(slot); }, slot));
+      if (code === 'SW' && c && c.role === 'libero') role = 'Libero';
+      if (t.source === '235' || t.source === 'wm' || t.source === 'hungary1953'){
+        if (code === 'RB') role = 'Right-back';
+        if (code === 'LB') role = 'Left-back';
+      }
+      var s = (typeof lineupSlots !== 'undefined' && lineupSlots) ? lineupSlots[i] : null;
+      var p = s ? player(s.playerId) : null;
+      if (p && (!chosen.some(function(id){ return same(id, p.id); }) || used.some(function(x){ return same(x, p.id); }))) p = null;
+      if (p) used.push(p.id);
+      rows.push({i:i, cell:c, cellIdx:entry ? entry.cellIdx : -1, slot:slot, role:role, player:p});
+    }
+    if (!full){
+      var rest = chosen.map(player).filter(function(p){ return p && !used.some(function(id){ return same(id, p.id); }); });
+      while (rest.length){
+        var best = null;
+        rest.forEach(function(p, pi){
+          rows.forEach(function(r, ri){
+            if (r.player) return;
+            var sc;
+            if (ri === 0) sc = isGK(p) ? 100 : -10;
+            else if (isGK(p)) sc = -10;
+            else sc = -10 * safe(function(){ return v451PosCost(p, r.slot).raw; }, 1);
+            if (!best || sc > best.sc) best = {pi:pi, ri:ri, sc:sc};
+          });
+        });
+        if (!best) break;
+        rows[best.ri].player = rest.splice(best.pi, 1)[0];
+      }
+    }
+    rows.forEach(function(r){
+      r.fit = fit(r.player, r.i, null);
+      if (r.cell) r.cell.playerId = r.player ? r.player.id : null;
+    });
+    return {act:t, preset:true, map:m, rows:rows, full:full, shape:label};
+  }
+
   function model(){
     var act = active();
-    if (!act) return null;
+    if (!act) return presetModel();
     var m = window.RM_CT.cellShirtMap(act);
     if (!m) return null;
     var chosen = (typeof lineup !== 'undefined' && Array.isArray(lineup)) ? lineup : [];
@@ -119205,7 +119308,8 @@ try {
     if (!label) label = safe(function(){ return ERA_SHAPE_NAME[eraPitchShapeKey()]; }, '') || safe(function(){ return formationName(f); }, f);
     return clean(label);
   }
-  function titleOf(md){ return clean(md.act.name) + ' (' + md.shape + ' CUSTOM)'; }
+  function titleOf(md){ return md.preset ? clean(md.act.name) + ' (ERA PRESET)' : clean(md.act.name) + ' (' + md.shape + ' CUSTOM)'; }
+  function kindOf(md){ return md.preset ? 'ERA PRESET' : 'CUSTOM'; }
 
   function subRule(){
     if (!safe(function(){ return subsAllowed(); }, false)) return 'NO SUBSTITUTES ARE PERMITTED IN LEAGUE MATCHES.';
@@ -119239,7 +119343,7 @@ try {
   function stateSig(){
     var act = active();
     return JSON.stringify([
-      act ? [act.id, act.rev, act.name, act.cells.map(function(c){ return [c.band, c.ch, c.role]; })] : ['preset', safe(function(){ return tactics.formation; }, '')],
+      act ? [act.id, act.rev, act.name, act.cells.map(function(c){ return [c.band, c.ch, c.role]; })] : ['preset', safe(function(){ return tactics.formation; }, ''), safe(function(){ return eraTacticsYear(); }, ''), safe(function(){ return [tactics.approach, tactics.defStyle, tactics.atkStyle, tactics.style]; }, [])],
       safe(function(){ return lineup; }, []),
       safe(function(){ return lineupSlots.map(function(s){ return s && s.playerId; }); }, [])
     ]);
@@ -119284,9 +119388,9 @@ try {
     var b = $('rm-ls-banner'); if (!b) return;
     var y = safe(function(){ return eraTacticsYear(); }, 1986);
     b.setAttribute('data-era', y < 1966 ? 'early' : y < 1981 ? 'middle' : y < 1992 ? 'eighties' : 'modern');
-    b.setAttribute('data-kind', md ? 'custom' : 'preset');
+    b.setAttribute('data-kind', md && !md.preset ? 'custom' : 'preset');
     var title, pill;
-    if (md){
+    if (md && !md.preset){
       title = titleOf(md);
       var xi = md.rows.map(function(r){ return r.player; }).filter(Boolean);
       var comp = window.RM_CT.compile(md.act, xi);
@@ -119294,7 +119398,7 @@ try {
       pill = 'FAMILIARITY ' + fam + '% | EXECUTION ' + Math.round(comp.exec.overall * 100) + '%';
     } else {
       title = presetLabel() + ' (ERA PRESET)';
-      pill = 'READY FOR MATCHDAY';
+      pill = 'ERA STANDARD (100%) | READY FOR MATCHDAY';
     }
     html(b,
       '<div class="rm-ls-banner-top"><div class="rm-ls-banner-main"><div class="rm-ls-title"><span class="rm-ls-kicker">ACTIVE TACTIC:</span> <span id="rm-ls-active-name">' + esc(title) + '</span></div>' +
@@ -119306,8 +119410,8 @@ try {
   function pitchHTML(md){
     var ins = md.act.instructions || {};
     var lineY = ins.line === 'deep' ? 490 : (!ins.line || ins.line === 'standard') ? 445 : 390;
-    var h = '<div class="rm-ls-pitch-head"><b>' + esc(md.shape) + ' CUSTOM</b><span>Attacking up the pitch</span></div>';
-    h += '<div class="rm-ls-pitch" id="rm-ls-pitch" role="group" aria-label="' + esc(md.shape + ' custom formation') + '">';
+    var h = '<div class="rm-ls-pitch-head"><b>' + esc(md.shape + ' ' + kindOf(md)) + '</b><span>Attacking up the pitch</span></div>';
+    h += '<div class="rm-ls-pitch" id="rm-ls-pitch" role="group" aria-label="' + esc(md.shape + (md.preset ? ' era preset formation' : ' custom formation')) + '">';
     h += '<svg class="rm-ls-lines" viewBox="0 0 500 600" preserveAspectRatio="none" aria-hidden="true"><defs>' +
       '<marker id="rm-ls-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff"/></marker></defs>' +
       '<g fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="1.6"><rect x="5" y="5" width="490" height="590"/><path d="M5 300H495"/><circle cx="250" cy="300" r="48"/>' +
@@ -119327,7 +119431,7 @@ try {
         md.rows.forEach(function(x){ if (x.cell && x.cell.band === b && x.cell.ch === ch) r = x; });
         h += '<div class="rm-ls-cell' + (b === 0 && (ch === 0 || ch === 4) ? ' rm-ls-disabled' : '') + '" data-band="' + b + '" data-ch="' + ch + '">';
         if (r){
-          var shortRole = clean(window.RM_CT.roleLabel(r.cell.role));
+          var shortRole = md.preset ? r.role : clean(window.RM_CT.roleLabel(r.cell.role));
           h += '<button type="button" class="rm-ls-token rm-ls-edge-' + r.fit.key + (selected === r.i ? ' sel' : '') + '" data-ls-swap="' + r.i + '" data-player="' + esc(r.player ? r.player.id : '') + '" title="' + esc((r.i + 1) + '. ' + (r.player ? r.player.n : 'Unassigned') + ': ' + r.role + (r.player ? ' (' + r.fit.label + ')' : '')) + '"' + (md.full ? '' : ' disabled') + '>' +
             '<span class="rm-ls-token-name">' + esc(surname(r.player)) + '</span>' +
             '<span class="rm-ls-token-role">' + esc(shortRole) + '</span></button>';
@@ -119345,24 +119449,7 @@ try {
   function renderSlots(md){
     var box = $('lineup-slots-box'); if (!box) return;
     var legend = $('formation-order-legend');
-    if (!md){
-      var partial = $('rm-ls-partial'); if (partial) partial.remove();
-      var help = $('rm-ls-swap-help'); if (help) help.remove();
-      box.querySelectorAll('.rm-ls-preset-fit').forEach(function(e){ e.remove(); });
-      if (typeof lineup !== 'undefined' && lineup.length === 11){
-        box.querySelectorAll('select[data-idx]').forEach(function(sel){
-          var i = parseInt(sel.dataset.idx, 10), s = lineupSlots[i], p = s && player(s.playerId);
-          if (!p) return;
-          var f = fit(p, i, null);
-          var sp = make('span', '', 'rm-ls-fit rm-ls-preset-fit rm-ls-' + f.key);
-          sp.setAttribute('data-fit', f.key);
-          sp.textContent = f.label;
-          sp.title = f.title;
-          sel.insertAdjacentElement('afterend', sp);
-        });
-      }
-      return;
-    }
+    if (!md) return;
     if (legend){
       var lh = md.rows.map(function(r){ return '<span><b>' + (r.i + 1) + '</b> ' + esc(r.role) + '</span>'; }).join(' ');
       html(legend, lh);
@@ -119411,7 +119498,22 @@ try {
       html(box, ph);
     }
     var summary = $('lineup-gamble-summary');
-    if (summary && md.full){
+    if (summary && md.full && md.preset && !summary.hasAttribute('data-ls-adjusted')){
+      var presetSummary = clean(summary.textContent).replace(/\s+/g, ' ').trim();
+      summary.setAttribute('data-nocase', '1');
+      summary.setAttribute('data-ls-adjusted', '1');
+      var pm = presetSummary.match(/TEAM STRENGTH DOWN (\d+)%.*?ABOUT -(\d+) ABILITY POINTS/i);
+      var po = md.rows.filter(function(r){ return r.fit.key === 'out'; }).length;
+      var pg = md.rows.filter(function(r){ return r.fit.key === 'good'; }).length;
+      var pp = [];
+      if (po) pp.push(po + (po === 1 ? ' player out of position' : ' players out of position'));
+      if (pg) pp.push(pg + (pg === 1 ? ' player in a good but not natural position' : ' players in good but not natural positions'));
+      if (pm){
+        var conceded = presetSummary.match(/GOALS CONCEDED UP (\d+)%/i);
+        summary.textContent = 'Warning: ' + (pp.length ? pp.join(', ') : 'positional fit') + '. Team strength down ' + pm[1] + '% (about -' + pm[2] + ' ability points)' +
+          (conceded ? ', goals conceded up ' + conceded[1] + '%' : '') + '. Swap them, or it costs you on the day.';
+      } else summary.textContent = presetSummary;
+    } else if (summary && md.full){
       var out = md.rows.filter(function(r){ return r.fit.key === 'out'; }).length;
       var good = md.rows.filter(function(r){ return r.fit.key === 'good'; }).length;
       var original = summary.textContent;
@@ -119470,12 +119572,13 @@ try {
     h += '</ol></div><div class="rm-ls-pre-side rm-ls-pre-opp"><div class="rm-ls-pre-head"><b>' + esc(opp ? opp.name : 'Next opponent') + '</b><span>' + esc(opp ? (opp.shape || 'Opposition') : 'No fixture') + '</span></div>';
     var counts = {natural:0, good:0, out:0};
     md.rows.forEach(function(r){ if (counts[r.fit.key] != null) counts[r.fit.key]++; });
-    h += '<div class="rm-ls-pre-summary"><div><b>Our shape</b><span>' + esc(md.shape) + ' custom tactic</span></div>' +
+    h += '<div class="rm-ls-pre-summary"><div><b>Our shape</b><span>' + esc(md.shape) + (md.preset ? ' era preset' : ' custom tactic') + '</span></div>' +
       '<div><b>Position fit</b><span>' + counts.natural + ' Natural, ' + counts.good + ' Good fit, ' + counts.out + ' Out of pos</span></div>' +
-      '<div><b>Familiarity</b><span>' + Math.round(md.act.familiarity || 0) + '%</span></div></div>';
+      (md.preset ? '<div><b>Familiarity</b><span>Era standard 100%</span></div>' :
+      '<div><b>Familiarity</b><span>' + Math.round(md.act.familiarity || 0) + '%</span></div>') + '</div>';
     var matchups = safe(function(){
       var xi = md.rows.map(function(r){ return r.player; }).filter(Boolean);
-      return window.RM_TS.evaluateVsTacticsOfDay(md.act, window.RM_CT.compile(md.act, xi), eraTacticsYear(), false);
+      return window.RM_TS.evaluateVsTacticsOfDay(md.act, window.RM_CT.compile(md.act, xi), eraTacticsYear(), !!md.preset);
     }, null);
     if (Array.isArray(matchups) && matchups.length){
       h += '<div class="rm-ls-pre-matchups"><b>Vs. tactics of the day</b>';
@@ -119505,7 +119608,7 @@ try {
           var original = note.textContent;
           var idx = original.indexOf('They play ');
           var tail = idx >= 0 ? original.slice(idx) : '';
-          var txt = 'You are playing ' + titleOf(md) + ', with ' + Math.round(md.act.familiarity || 0) + '% familiarity. ';
+          var txt = 'You are playing ' + titleOf(md) + (md.preset ? ', era standard 100%. ' : ', with ' + Math.round(md.act.familiarity || 0) + '% familiarity. ');
           note.innerHTML = '<span class="rm-ls-note" data-nocase="1">' + esc(txt + tail) + '</span>';
         }
       }
@@ -119526,7 +119629,7 @@ try {
         var th = tr.children[1];
         if (th && !th.querySelector('.rm-ls-pre-th')){
           var sp = make('span', '', 'rm-ls-pre-th');
-          sp.textContent = md.shape + ' CUSTOM';
+          sp.textContent = clean(md.shape + ' ' + kindOf(md));
           th.appendChild(sp);
         }
       }
@@ -119538,9 +119641,9 @@ try {
     var subs = el.querySelectorAll('span.sub');
     var n = {def:0, mid:0, att:0};
     md.rows.forEach(function(r){ if (r.cell){ var l = window.RM_CT.cellLine(r.cell); if (l === 'FB') n.def++; else if (l === 'HB') n.mid++; else n.att++; } });
-    var txt = '(' + md.shape + ' CUSTOM: 1 GK, ' + n.def + ' DEF, ' + n.mid + ' MID, ' + n.att + ' ATT)';
+    var txt = '(' + md.shape + ' ' + kindOf(md) + ': 1 GK, ' + n.def + ' DEF, ' + n.mid + ' MID, ' + n.att + ' ATT)';
     subs.forEach(function(s){
-      if (/SUGGESTS|CUSTOM:/i.test(s.textContent) && s.textContent !== txt){ s.setAttribute('data-nocase','1'); s.textContent = txt; }
+      if (/SUGGESTS|CUSTOM:|ERA PRESET:/i.test(s.textContent) && s.textContent !== txt){ s.setAttribute('data-nocase','1'); s.textContent = txt; }
     });
   }
 
@@ -119595,7 +119698,8 @@ try {
   }
 
   function swap(a, b){
-    if (!active() || lineup.length !== 11 || lineupSlots.length !== 11 || a === b) return;
+    if (!active() && inLive()) return;
+    if (!model() || lineup.length !== 11 || lineupSlots.length !== 11 || a === b) return;
     if (!lineupSlots[a] || !lineupSlots[b]) return;
     var box = $('lineup-slots-box');
     var sel = box && box.querySelector('select[data-idx="' + a + '"]');
@@ -119607,7 +119711,12 @@ try {
   }
 
   function afterUserChange(){
-    if (!active()) { sync(); return; }
+    if (!active()) {
+      safe(function(){ renderPreMatchPanels(); return true; }, false);
+      sync();
+      lastState = stateSig();
+      return;
+    }
     commitAssignments();
     safe(function(){ renderPreMatchPanels(); return true; }, false);
     sync();
@@ -119616,7 +119725,7 @@ try {
 
   function onSwapClick(e){
     var b = e.target.closest && e.target.closest('[data-ls-swap]');
-    if (!b || b.disabled || !active()) return;
+    if (!b || b.disabled || !model() || (!active() && inLive())) return;
     var i = parseInt(b.getAttribute('data-ls-swap'), 10);
     swapMessage = '';
     if (selected == null){ selected = i; sync(); return; }
@@ -119681,21 +119790,27 @@ try {
     });
     wrap('rm601RenderXI', function(){ schedule(); });
     wrap('rm601ApplyXI', function(){
-      if (active()){ selected = null; swapMessage = ''; afterUserChange(); }
+      selected = null; swapMessage = '';
+      if (active()) afterUserChange();
+      else { sync(); lastState = stateSig(); }
+    });
+    wrap('onFormationPicked', function(){
+      selected = null; swapMessage = '';
+      refreshIfNeeded(false);
     });
     wrap('gotoView', function(name){
       if (currentView === 'lineup') refreshIfNeeded(false);
     });
 
     v.addEventListener('change', function(e){
-      if (e.target && e.target.matches && e.target.matches('#lineup-slots-box select[data-idx]') && active()){
+      if (e.target && e.target.matches && e.target.matches('#lineup-slots-box select[data-idx]') && model()){
         selected = null;
         swapMessage = '';
         afterUserChange();
       }
     });
     v.addEventListener('click', function(e){
-      if (e.target && e.target.closest && e.target.closest('#lineup-body .selrow') && active()){
+      if (e.target && e.target.closest && e.target.closest('#lineup-body .selrow') && model()){
         selected = null; swapMessage = '';
         afterUserChange();
       }
