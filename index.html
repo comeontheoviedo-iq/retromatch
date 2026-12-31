@@ -1883,6 +1883,14 @@ html body.rm-live-match-mode #v-match #rm586-tabs .rm586-tab{padding:4px 14px !i
 html body.rm-live-match-mode #rm581-pop.rm621-pop-modal{position:fixed !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:min(860px,92vw) !important;max-height:88vh;overflow:auto;z-index:70;margin:0 !important;box-sizing:border-box;box-shadow:8px 8px 0 rgba(0,0,0,.45) !important}
 html body.rm-live-match-mode #rm581-pop.rm621-pop-modal[style*="display: none"],html body.rm-live-match-mode #rm581-pop.rm621-pop-modal[style*="display:none"]{display:none !important}
 }
+/* v648 : narrow-screen goal, red card and injury prompt, centred above its backdrop */
+@media (max-width:999.98px){
+html body.rm-live-match-mode #rm581-pop.rm621-pop-modal{display:block !important;position:fixed !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:92vw !important;max-width:860px !important;max-height:88vh !important;overflow:auto !important;margin:0 !important;box-sizing:border-box !important;padding:14px !important;z-index:10040 !important;font-size:15px !important}
+html body.rm-live-match-mode #rm581-pop.rm621-pop-modal p{display:block !important;margin:8px 0 !important;font-size:15px !important;line-height:1.4 !important}
+html body.rm-live-match-mode #rm581-pop.rm621-pop-modal p.im-row{display:grid !important;grid-template-columns:1fr 1fr !important;gap:8px !important;margin-top:12px !important}
+html body.rm-live-match-mode #rm581-pop.rm621-pop-modal p.im-row button.im-chip.im-chip.im-chip{min-height:42px !important;margin:0 !important;font-size:14px !important;white-space:normal !important}
+html body.rm-live-match-mode #rm581-pop.rm621-pop-modal[style*="display: none"],html body.rm-live-match-mode #rm581-pop.rm621-pop-modal[style*="display:none"]{display:none !important}
+}
 /* half-time : while a Shape/Subs/Instructions or Dugout pop-up is open on top, the talk steps aside */
 html body.rm-live-match-mode.rm-lt-panel-open #halftime-talk-box.rm621-ht-modal{visibility:hidden !important}
 html body.rm-live-match-mode.rm621-dugout-open #halftime-talk-box.rm621-ht-modal{visibility:hidden !important}
@@ -85016,7 +85024,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v647'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v648'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
@@ -121093,6 +121101,188 @@ try {
     }
   }
 
+  // On-demand Instructions reuses the existing goal-time prompt and its option functions.
+  var quick = null;
+  function quickVisible(){
+    var p = $('rm581-pop');
+    return !!(p && p.style.display !== 'none');
+  }
+  function quickBackdrop(on){
+    var p = $('rm581-pop'), bk = $('rm621-pop-back');
+    if (!bk && on){ bk = document.createElement('div'); bk.id = 'rm621-pop-back'; bk.hidden = true; document.body.appendChild(bk); }
+    if (p) p.classList.toggle('rm621-pop-modal', on);
+    if (bk) bk.hidden = !on;
+  }
+  function saveStyle(e, props){
+    if (!e) return function(){};
+    var old = {};
+    Object.keys(props).forEach(function(k){
+      old[k] = [e.style.getPropertyValue(k), e.style.getPropertyPriority(k)];
+      e.style.setProperty(k, props[k], 'important');
+    });
+    return function(){
+      Object.keys(old).forEach(function(k){
+        if (old[k][0]) e.style.setProperty(k, old[k][0], old[k][1]);
+        else e.style.removeProperty(k);
+      });
+    };
+  }
+  function releaseQuick(){
+    if (!quick) return null;
+    var q = quick; quick = null;
+    q.restore.forEach(function(fn){ fn(); });
+    return q;
+  }
+  function openQuickInstructions(){
+    var lv = liveObj();
+    if (!lv || !matchViewOn() || state.open || quickVisible()) return;
+    if (typeof rm581ShowPop !== 'function' || (typeof rm581Off === 'function' && rm581Off())) return;
+    hideQuickFeedback();
+    var running = liveRunning();
+    var half = (function(){ var b = $('btn-pause'); return !!(b && /2ND/i.test(b.textContent || '')); })() || document.body.classList.contains('rm621-ht-open') || !!lv.halfShownWait || (typeof RM_POP !== 'undefined' && !!(RM_POP.htWait || RM_POP.pendingFinish));
+    rm581ShowPop('Touchline instructions');
+    var p = $('rm581-pop');
+    if (!p || !quickVisible()) return;
+    if (running){
+      stopTicking();
+      var pb = $('btn-pause');
+      if (pb && /^pause$/i.test(pb.textContent.trim())) pb.textContent = 'Resume';
+    }
+    quick = {lv:lv, running:running, half:half, restore:[]};
+    p.classList.toggle('rm621-pop-modal', true);
+    quickBackdrop(true);
+    var bk = $('rm621-pop-back');
+    var ht = document.body.classList.contains('rm621-ht-open');
+    var mobile = window.innerWidth < 1000;
+    if (mobile){
+      quick.restore.push(saveStyle(p, {
+        'display':'block', 'position':'fixed', 'left':'50%', 'top':'50%',
+        'transform':'translate(-50%,-50%)', 'width':'92vw', 'max-width':'860px',
+        'max-height':'88vh', 'overflow':'auto', 'margin':'0', 'box-sizing':'border-box',
+        'padding':'14px', 'z-index':'10040', 'font-size':'15px'
+      }));
+      Array.prototype.forEach.call(p.querySelectorAll('p'), function(e){
+        quick.restore.push(saveStyle(e, {'display':'block','margin':'8px 0','font-size':'15px','line-height':'1.4'}));
+      });
+      var row = p.querySelector('.im-row');
+      if (row){
+        quick.restore.push(saveStyle(row, {'display':'grid','grid-template-columns':'1fr 1fr','gap':'8px','margin-top':'12px'}));
+        Array.prototype.forEach.call(row.querySelectorAll('button'), function(e){
+          quick.restore.push(saveStyle(e, {'min-height':'42px','margin':'0','font-size':'14px','white-space':'normal'}));
+        });
+      }
+      quick.restore.push(saveStyle(bk, {'z-index':'10039'}));
+    } else if (ht){
+      quick.restore.push(saveStyle(p, {'z-index':'10040'}));
+      quick.restore.push(saveStyle(bk, {'z-index':'10039'}));
+    }
+  }
+  var quickFeedbackTimer = null;
+  function hideQuickFeedback(){
+    var f = $('rm648-instructions-feedback');
+    if (f) f.style.display = 'none';
+    if (quickFeedbackTimer) clearTimeout(quickFeedbackTimer);
+    quickFeedbackTimer = null;
+  }
+  function showQuickFeedback(message){
+    if (!message) return;
+    var f = $('rm648-instructions-feedback');
+    if (!f){
+      f = document.createElement('div');
+      f.id = 'rm648-instructions-feedback';
+      f.setAttribute('role','status');
+      f.setAttribute('aria-live','polite');
+      f.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:92vw;box-sizing:border-box;padding:8px 14px;background:#ffe000;color:#0a1020;border:2px solid #0a1020;box-shadow:3px 3px 0 rgba(0,0,0,.4);font-size:14px;font-weight:700;line-height:1.35;text-align:center;z-index:10041;pointer-events:none;';
+      document.body.appendChild(f);
+    }
+    f.textContent = message;
+    f.style.display = 'block';
+    if (quickFeedbackTimer) clearTimeout(quickFeedbackTimer);
+    quickFeedbackTimer = setTimeout(function(){ f.style.display = 'none'; quickFeedbackTimer = null; }, 4000);
+  }
+  function closeQuickInstructions(resumeAlways){
+    if (!quick) return;
+    var q = releaseQuick();
+    rm581HidePop();
+    quickBackdrop(false);
+    var lv = liveObj();
+    if (lv && lv === q.lv && !lv.finished && !q.half && !/2ND/i.test(($('btn-pause') || {}).textContent || '') && !lv.halfShownWait && !liveRunning()){
+      startTicking();
+      var pb = $('btn-pause');
+      if (pb && /^resume$/i.test(pb.textContent.trim())) pb.textContent = 'Pause';
+    }
+    syncLiveHudPill();
+  }
+  window.addEventListener('click', function(ev){
+    if (!quick) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var p = $('rm581-pop');
+    if (!quickVisible()){ releaseQuick(); return; }
+    if (t.id === 'rm621-pop-back'){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeQuickInstructions(false);
+      return;
+    }
+    if (!p.contains(t)) return;
+    var b = t.closest('button');
+    if (!b) return;
+    var action = b.getAttribute('data-rm581pop');
+    if (action === 'resume'){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeQuickInstructions(true);
+      return;
+    }
+    if (action === 'sub'){
+      // Open the live match Subs panel, preserving whether play was running.
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeQuickInstructions(false);
+      var subs = document.querySelector('#rm586-tabs [data-rm586t="subs"]');
+      if (subs) subs.click();
+      return;
+    }
+    if (b.hasAttribute('data-rm581shout') || b.hasAttribute('data-rm580pre')){
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var message = b.hasAttribute('data-rm581shout')
+        ? rm581Shout(b.getAttribute('data-rm581shout'))
+        : rm580ApplyPreset(b.getAttribute('data-rm580pre'));
+      closeQuickInstructions(false);
+      showQuickFeedback(message);
+    }
+  }, true);
+  window.addEventListener('keydown', function(ev){
+    if (!quick) return;
+    if (!quickVisible()){ releaseQuick(); return; }
+    if (ev.key === 'Escape' || ev.key === 'Esc'){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeQuickInstructions(false);
+    } else if (ev.key === ' ' || ev.code === 'Space'){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      closeQuickInstructions(true);
+    } else if (/^[1-7]$/.test(ev.key) && !(ev.target && /INPUT|SELECT|TEXTAREA/.test(ev.target.tagName || '')) && !ev.ctrlKey && !ev.metaKey && !ev.altKey){
+      var n = parseInt(ev.key, 10);
+      if (n <= 6){
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        var b = n <= 4
+          ? $('rm581-pop').querySelector('[data-rm581shout="' + RM581_SHOUTS[n-1][0] + '"]')
+          : $('rm581-pop').querySelector('[data-rm580pre="' + (n === 5 ? 'chase' : 'shut') + '"]');
+        if (b) b.click();
+      }
+    }
+  }, true);
+  setInterval(function(){
+    if (!quick) return;
+    if (!liveObj() || liveObj() !== quick.lv || !matchViewOn()){
+      rm581HidePop();
+      releaseQuick();
+      quickBackdrop(false);
+    } else if (!quickVisible()){
+      releaseQuick();
+      quickBackdrop(false);
+    }
+  }, 300);
+
   // Intercept live match tactics buttons in capture phase so Chalkboard opens instead of legacy modal
   document.addEventListener('click', function(ev){
     var t = ev.target;
@@ -121114,7 +121304,8 @@ try {
       if (which === 'shape' || which === 'instr'){
         ev.preventDefault();
         ev.stopImmediatePropagation();
-        openModal();
+        if (which === 'instr') openQuickInstructions();
+        else openModal();
         return;
       }
     }
@@ -121144,6 +121335,11 @@ try {
     state.draft.keeperId = fresh.keeperId;
     renderModal();
   }
+
+  window.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (t && t.closest && t.closest('#rm-lt-open, #rm586-tabs .rm586-tab, #rm581-report button')) hideQuickFeedback();
+  }, true);
 
   window.RM_CB = {
     open: openModal,
