@@ -31776,6 +31776,15 @@ function renderScoutingPrep(){
    pulled a man out of his normal game to man-mark a threat the side hasn't
    actually been drilled on, which just leaves your own shape looser for no
    return. See oppStrengthAvg() for where this is actually applied. */
+/* The fixture pointer already advances at full time. Refresh only the existing
+   preparation displays; advancing the week remains a separate action. */
+function refreshNextMatchPrep(){
+  if (typeof fixtures === 'undefined' || !Array.isArray(fixtures)) return;
+  if (typeof live !== 'undefined' && live && !live.rmIntl) return;
+  if (typeof renderScoutingPrep === 'function') renderScoutingPrep();
+  if (document.getElementById('training-note') && typeof refreshTrainingNote === 'function') refreshTrainingNote();
+  try { if (typeof renderTacticsOpp80s === 'function') renderTacticsOpp80s(); } catch (e) {}
+}
 function renderMarkClosely(next, dm, already){
   var check = document.getElementById('mark-closely-check'); if (!check) return;
   check.checked = markCloselyThisMatch;
@@ -50528,6 +50537,7 @@ function gotoView(name){
       if (_sb && typeof _sb.scrollIntoView === 'function') _sb.scrollIntoView({behavior:'smooth', block:'start'});
     } catch(e){}
   }
+  if (name === 'training' || name === 'tactics') refreshNextMatchPrep();
   if (typeof refreshMenuGroupActiveState === 'function') refreshMenuGroupActiveState();
 }
 function rmNavMidweek(){ /* vWLD */
@@ -80224,6 +80234,7 @@ function finishMatch(){
   live = null;
   if (pendingMidSeasonMove && !seasonEndPending) performClubMoveMidSeason(); /* a move accepted while this match was live */
   else if (pendingMidSeasonMove && seasonEndPending){ pendingClubMove = pendingMidSeasonMove; pendingMidSeasonMove = null; } /* that was the last match : hand over to the summer path instead */
+  refreshNextMatchPrep();
 }
 document.getElementById('btn-continue').addEventListener('click', function(){ gotoView('week'); });
 
@@ -85024,7 +85035,7 @@ function rm92DateFixes(on){
 }
 
 
-var RETROMATCH_VERSION = 'v648'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
+var RETROMATCH_VERSION = 'v649'; /* v633 : move-physics coherence (range & delivery height locked from build-up to finish) and suspenseful multi-beat goalkeeper save-rebound goals */
 
 migrateLegacySave(); /* v306 : the old single save becomes slot 1 before the title screen counts what is saved */
 refreshAutosaveIndicator();
